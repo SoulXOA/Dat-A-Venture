@@ -1,35 +1,27 @@
 # Mission design
 
-Every mission is written by me: the brief, the SQL, and the expected answer. Copy the template below into a new file per mission, e.g. `01-clean-sales-table.md`.
+Each mission is two JSON files, so mission text can be fixed without touching code (DECISIONS.md D7):
 
-## Template
+| File | What it holds | Who sees it |
+| --- | --- | --- |
+| `content/missions/mXX.json` | Title, Sarah's scenario, objective, explanation, sample data table, questions, hints | Sent to the player's browser |
+| `content/answer-keys/mXX.json` | Correct answers, feedback for common wrong answers, the worked explanation | **Server only**, never sent to the browser |
 
-~~~markdown
-# Mission N: <title>
+To add a mission, copy `m02.json` in both folders, edit, then register it in `lib/content.ts` and `lib/server/answer-keys.ts`. Run `npm test`: it checks that every question has an answer key and that multiple-choice answers match the options.
 
-**Role:** Junior Data Analyst | Data Analyst | Senior Data Analyst
-**From:** <colleague's name and job, e.g. "Priya, Sales Manager">
-**XP:** 10
+## Question types
 
-## The request
-<What the colleague asks, in their words. Slightly vague, like real requests.>
+| `type` | Answer key fields | Notes |
+| --- | --- | --- |
+| `choice` | `correct` (option id), `wrongFeedback` per wrong option | Explain *why* each wrong option is wrong |
+| `number` | `correct`, `tolerance` (e.g. 0.01 for money), `mistakes` | `$`, commas and spaces are ignored. List likely mistakes (the average instead of the total) with a tailored message |
+| `text` | `accepted` (list) | Case and extra spaces are ignored |
 
-## Tables you can use
-- `orders` (order_id, customer_id, order_date, amount, region)
+SQL questions arrive in Milestone 2.
 
-## Skills practised
-- <e.g. WHERE, COUNT, date filtering>
-
-## Expected answer
-```sql
--- my solution
-```
-Result: <the number or table the checker expects>
-
-## Hints (shown one at a time)
-1. ...
-2. ...
-
-## What I learned writing it
-<one or two lines for the journal>
-~~~
+## Writing checklist
+- The scenario is a request from Sarah, slightly vague like a real colleague.
+- The explanation teaches the idea *before* the question needs it.
+- Every question has a hint (shown after the first wrong try).
+- Wrong-answer feedback explains the mistake; never just "wrong".
+- Data is fictional, and nothing comes from a real workplace.

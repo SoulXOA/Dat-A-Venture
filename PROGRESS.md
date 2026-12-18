@@ -14,10 +14,11 @@ Where the build is right now. Update at the end of every session. Daily story an
 | 18 Dec | B01–B03: tools installed, app runs on Soul's PC, Sarah's message rewritten by Soul, deployed to Vercel | [analyst-quest-rose.vercel.app](https://analyst-quest-rose.vercel.app/) |
 
 ## In progress
-- Milestone 1 (B04–B10): content format, answer checker, join flow, mission map, Missions 1–2
+- Milestone 1 (B04–B10) built and checked in a browser (PR open): join flow, mission map, Missions 1–2, server-side answer checking, XP and levels, progress saved in the browser. Waiting on: Soul's review of Missions 1–2 text, merge, check on the live site.
 
 ## Known issues
-- None yet.
+- Progress is saved only in this browser until accounts arrive (Milestone 4). Clearing browser data resets it.
+- On phones the sample data table scrolls sideways.
 
 ## Next steps
 1. Soul reviews the text of Missions 1–2.

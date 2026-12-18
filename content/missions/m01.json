@@ -1,0 +1,63 @@
+{
+  "id": "m01",
+  "title": "Welcome to SoulMart",
+  "tier": 1,
+  "skills": ["datasets", "rows-and-columns"],
+  "scenario": "Morning! Before you touch any reports, I want you to get comfortable with how our data looks. Here's a small extract from our orders system. Take a look and tell me what you see.",
+  "objective": "Understand what a dataset is, and what rows and columns mean.",
+  "explanation": [
+    "A **dataset** is a table of information. Each **row** is one record: one thing that happened, like one order. Each **column** is one detail about that record, like its date or its price.",
+    "The first line, the **header**, holds the column names. It isn't data, so you don't count it as a row.",
+    "Before analysing anything, good analysts ask: what does one row represent? The answer is called the table's **grain**. Get it wrong and every number you calculate afterwards will be wrong too."
+  ],
+  "data": {
+    "caption": "SoulMart orders, sample extract",
+    "columns": ["order_id", "order_date", "store", "product", "quantity", "total"],
+    "rows": [
+      ["1001", "2026-11-02", "Adelaide CBD", "Wireless earbuds", "1", "$89.00"],
+      ["1002", "2026-11-02", "Melbourne Central", "Yoga mat", "2", "$59.90"],
+      ["1003", "2026-11-03", "Adelaide CBD", "Coffee beans 1kg", "3", "$74.85"],
+      ["1004", "2026-11-03", "Brisbane North", "Desk lamp", "1", "$45.00"],
+      ["1005", "2026-11-04", "Perth City", "Running shoes", "1", "$129.00"],
+      ["1006", "2026-11-04", "Melbourne Central", "Coffee beans 1kg", "1", "$24.95"]
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "prompt": "In this table, what does one row describe?",
+      "options": [
+        { "id": "a", "label": "One store" },
+        { "id": "b", "label": "One order" },
+        { "id": "c", "label": "One product" },
+        { "id": "d", "label": "One day of sales" }
+      ],
+      "hint": "Look for a column where every value is different. That usually tells you what each row is."
+    },
+    {
+      "id": "q2",
+      "type": "number",
+      "prompt": "How many rows of data are in the table?",
+      "hint": "Count the lines of data under the column names. The header line doesn't count."
+    },
+    {
+      "id": "q3",
+      "type": "number",
+      "prompt": "How many columns does the table have?",
+      "hint": "Count the names in the header line, from order_id to total."
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "prompt": "Sarah wants to know where each sale happened. Which column answers that?",
+      "options": [
+        { "id": "a", "label": "order_id" },
+        { "id": "b", "label": "order_date" },
+        { "id": "c", "label": "store" },
+        { "id": "d", "label": "total" }
+      ],
+      "hint": "\"Where\" is about a place. Which column holds place names?"
+    }
+  ]
+}

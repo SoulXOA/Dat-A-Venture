@@ -1,0 +1,63 @@
+{
+  "id": "m02",
+  "title": "The Sales Counter",
+  "tier": 1,
+  "skills": ["sum", "count", "average"],
+  "scenario": "The Adelaide CBD store manager says Monday was \"a good day\". Good isn't a number. Here are Monday's orders. I need the total revenue and the average order value, so we can compare stores properly.",
+  "objective": "Calculate totals, counts and averages, and use them to compare.",
+  "explanation": [
+    "**Total (sum):** add up every value. Total revenue is the money from all orders together.",
+    "**Count:** how many rows there are. Here, how many orders.",
+    "**Average (mean) = total ÷ count.** It tells you the size of a typical order, so you can compare stores of different sizes fairly.",
+    "In Excel these are `=SUM()`, `=COUNT()` and `=AVERAGE()`. In SQL, which you'll meet soon, they're `SUM()`, `COUNT()` and `AVG()`."
+  ],
+  "data": {
+    "caption": "Adelaide CBD orders, Monday",
+    "columns": ["order_id", "store", "total"],
+    "rows": [
+      ["2001", "Adelaide CBD", "$49.50"],
+      ["2002", "Adelaide CBD", "$18.00"],
+      ["2003", "Adelaide CBD", "$65.25"],
+      ["2004", "Adelaide CBD", "$30.00"],
+      ["2005", "Adelaide CBD", "$37.25"]
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "number",
+      "prompt": "What was the total revenue on Monday, in dollars?",
+      "hint": "Add up all five values in the total column."
+    },
+    {
+      "id": "q2",
+      "type": "number",
+      "prompt": "What was the average order value, in dollars?",
+      "hint": "Average = total revenue ÷ number of orders."
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "prompt": "Melbourne Central had 4 orders on Monday, worth $300 in total. Which store had the higher average order value?",
+      "options": [
+        { "id": "a", "label": "Adelaide CBD" },
+        { "id": "b", "label": "Melbourne Central" },
+        { "id": "c", "label": "They're the same" },
+        { "id": "d", "label": "Can't tell without more data" }
+      ],
+      "hint": "Work out Melbourne Central's average the same way: total ÷ number of orders."
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "prompt": "The Adelaide manager says: \"We had more orders than Melbourne, so we had the better day.\" What's the most accurate reply?",
+      "options": [
+        { "id": "a", "label": "Agreed. More orders means a better day." },
+        { "id": "b", "label": "You had more orders, but Melbourne made more revenue ($300 vs $200) with bigger orders on average." },
+        { "id": "c", "label": "Melbourne was better at everything." },
+        { "id": "d", "label": "The numbers can't be compared." }
+      ],
+      "hint": "Look at all three numbers for each store: count, total and average."
+    }
+  ]
+}

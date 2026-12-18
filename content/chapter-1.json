@@ -10,23 +10,92 @@
   "career": {
     "id": "data_analyst",
     "name": "Data Analyst",
+    "ranks": [
+      {
+        "title": "Data Intern",
+        "unlockedBy": null
+      },
+      {
+        "title": "Junior Data Analyst",
+        "unlockedBy": "m04"
+      },
+      {
+        "title": "Data Analyst",
+        "unlockedBy": "boss01"
+      }
+    ],
     "startingRank": "Data Intern"
   },
   "chapter": {
     "number": 1,
     "title": "Your First Job",
     "missions": [
-      { "id": "m01", "title": "Welcome to SoulMart", "objective": "Understand datasets, rows and columns", "xp": 10 },
-      { "id": "m02", "title": "The Sales Counter", "objective": "Calculate totals and averages", "xp": 25 },
-      { "id": "m03", "title": "The Missing Records", "objective": "Identify missing and duplicate data", "xp": 25 },
-      { "id": "m04", "title": "Product Detective", "objective": "Understand lookups", "xp": 25 },
-      { "id": "m05", "title": "Enter the Database", "objective": "Learn SQL SELECT", "xp": 25 },
-      { "id": "m06", "title": "The Adelaide Mystery", "objective": "Learn SQL WHERE", "xp": 25 },
-      { "id": "m07", "title": "Top Sellers", "objective": "Learn ORDER BY and LIMIT", "xp": 25 },
-      { "id": "m08", "title": "The Revenue Question", "objective": "Learn GROUP BY and SUM", "xp": 25 },
-      { "id": "m09", "title": "Customer Connection", "objective": "Learn SQL JOIN", "xp": 50 },
-      { "id": "m10", "title": "The Missing Orders", "objective": "Learn LEFT JOIN and NULL", "xp": 50 }
+      {
+        "id": "m01",
+        "title": "Welcome to SoulMart",
+        "objective": "Understand datasets, rows and columns",
+        "xp": 10
+      },
+      {
+        "id": "m02",
+        "title": "The Sales Counter",
+        "objective": "Calculate totals and averages",
+        "xp": 25
+      },
+      {
+        "id": "m03",
+        "title": "The Missing Records",
+        "objective": "Identify missing and duplicate data",
+        "xp": 25
+      },
+      {
+        "id": "m04",
+        "title": "Product Detective",
+        "objective": "Understand lookups",
+        "xp": 25
+      },
+      {
+        "id": "m05",
+        "title": "Enter the Database",
+        "objective": "Learn SQL SELECT",
+        "xp": 25
+      },
+      {
+        "id": "m06",
+        "title": "The Adelaide Mystery",
+        "objective": "Learn SQL WHERE",
+        "xp": 25
+      },
+      {
+        "id": "m07",
+        "title": "Top Sellers",
+        "objective": "Learn ORDER BY and LIMIT",
+        "xp": 25
+      },
+      {
+        "id": "m08",
+        "title": "The Revenue Question",
+        "objective": "Learn GROUP BY and SUM",
+        "xp": 25
+      },
+      {
+        "id": "m09",
+        "title": "Customer Connection",
+        "objective": "Learn SQL JOIN",
+        "xp": 50
+      },
+      {
+        "id": "m10",
+        "title": "The Missing Orders",
+        "objective": "Learn LEFT JOIN and NULL",
+        "xp": 50
+      }
     ],
-    "boss": { "id": "boss01", "title": "The Disappearing Revenue", "objective": "Investigate an 18% revenue drop in Adelaide", "xp": 250 }
+    "boss": {
+      "id": "boss01",
+      "title": "The Disappearing Revenue",
+      "objective": "Investigate an 18% revenue drop in Adelaide",
+      "xp": 250
+    }
   }
 }
