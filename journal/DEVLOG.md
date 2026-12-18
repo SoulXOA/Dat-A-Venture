@@ -19,6 +19,18 @@ Weekly recaps (public posts) are listed in [RECAPS.md](RECAPS.md).
 
 ---
 
+## Day 2 of 45 · Fri 18 Dec 2026
+
+**Built:** Adopted the master product brief and turned it into a backlog, decision log and Milestone 1 plan. Installed Node.js, Git, VS Code and GitHub Desktop, ran the app on my own PC, rewrote Sarah Mitchell's welcome message myself, and deployed it: [analyst-quest-rose.vercel.app](https://analyst-quest-rose.vercel.app/).
+
+**Learned:** Changing text in `content/chapter-1.json` updated the page without touching any code. That's why mission content lives in JSON, separate from the app.
+
+**Problem and fix:** `npm` wasn't recognised in the terminal straight after installing Node.js, because the terminal was opened before the install and still had the old PATH. Opening a fresh terminal fixed it.
+
+**Tomorrow:** Milestone 1: play Mission 1, earn XP, unlock Mission 2.
+
+---
+
 ## Day 1 of 45 · Thu 17 Dec 2026
 
 **Built:** Created this repo, README, product spec, roadmap and this journal.

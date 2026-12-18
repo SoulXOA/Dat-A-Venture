@@ -7,7 +7,7 @@
 - [x] Create this repo with README, spec and journal
 - [x] Write the one-page [product spec](PRODUCT_SPEC.md)
 - [x] Adopt the [project brief](PROJECT_BRIEF.md) and [review it](BRIEF_REVIEW.md)
-- [ ] Starter app running locally and live on Vercel ([SETUP.md](SETUP.md))
+- [x] Starter app running locally and live on Vercel ([SETUP.md](SETUP.md))
 
 ## Phase 2: Build sprint (19 Dec to 4 Jan) — goal: MVP v0.1 live
 Detailed items in [BACKLOG.md](../BACKLOG.md).
