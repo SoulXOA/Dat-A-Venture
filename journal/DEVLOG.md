@@ -33,10 +33,16 @@ Weekly recaps (public posts) are listed in [RECAPS.md](RECAPS.md).
 
 ## Day 1 of 45 · Thu 17 Dec 2026
 
-**Built:** Created this repo, README, product spec, roadmap and this journal.
+**Why I'm building this:** I finished my Master's in Data a year ago and have been applying for analyst jobs ever since, with no luck. The advice I got was mixed: some people said do more certifications, others said build projects. I finished a few certifications, but they were generic and repetitive, and I lost interest. I learn best when I'm engaged, the way I am when I'm playing a game. I know a lot of people learn the same way.
 
-**Learned:** _(fill in)_
+I also knew another simple dashboard wouldn't make me stand out. So I decided to take an entrepreneurial approach: build an app that gamifies learning data analytics, to solve the exact problem I'm living with. I looked around the market and couldn't find what I wanted. AI is everywhere now, and I want to use it as a strength. I'm not a developer, but I can come up with ideas and design the experience, and AI helps me turn them into reality. This project is my proof of work.
 
-**Problem and fix:** _(fill in)_
+**Learned:** Installed and learned the basics of Git, VS Code, Node.js, GitHub Desktop and Vercel.
+Cloned my Analyst Quest repo, ran the app locally, edited it, and made my first commit and push.
+Deployed it live on Vercel: https://analyst-quest-rose.vercel.app/
+
+**Problem and fix:** npm wasn't recognised in the VS Code terminal. I learned that the terminal has to be restarted after installing Node.js
+
+**How I feel:** nervous at first, because this was unfamiliar territory. When the app ran locally and then went live, I felt genuinely excited and proud of myself.
 
 **Tomorrow:** Sketch the 5 main screens.
