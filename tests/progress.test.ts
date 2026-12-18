@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { completeMission, currentRank, isProgress, isUnlocked, newProgress } from "@/lib/progress";
+import { completeMission, currentRank, isProgress, newProgress, recommendedNext } from "@/lib/progress";
 import { levelFromXp, titleForLevel, xpForLevel } from "@/lib/levels";
 
 const order = ["m01", "m02", "m03"];
@@ -25,17 +25,20 @@ describe("completing missions", () => {
   });
 });
 
-describe("unlocking", () => {
-  it("only the first mission is open at the start", () => {
-    const p = newProgress("Soul", "data_analyst");
-    expect(order.map((id) => isUnlocked(order, id, p))).toEqual([true, false, false]);
+describe("recommended next mission", () => {
+  it("is the first mission at the start", () => {
+    expect(recommendedNext(order, newProgress("Soul", "data_analyst"))).toBe("m01");
   });
-  it("finishing a mission opens the next one", () => {
-    const p = completeMission(newProgress("Soul", "data_analyst"), "m01", 10).progress;
-    expect(order.map((id) => isUnlocked(order, id, p))).toEqual([true, true, false]);
+  it("is the first unfinished mission, even after jumping ahead", () => {
+    const p = completeMission(newProgress("Soul", "data_analyst"), "m03", 25).progress;
+    expect(recommendedNext(order, p)).toBe("m01");
+    const q = completeMission(p, "m01", 10).progress;
+    expect(recommendedNext(order, q)).toBe("m02");
   });
-  it("unknown missions are never open", () => {
-    expect(isUnlocked(order, "m99", newProgress("Soul", "data_analyst"))).toBe(false);
+  it("is nothing once everything is finished", () => {
+    let p = newProgress("Soul", "data_analyst");
+    for (const id of order) p = completeMission(p, id, 10).progress;
+    expect(recommendedNext(order, p)).toBeUndefined();
   });
 });
 

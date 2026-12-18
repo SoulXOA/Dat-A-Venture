@@ -38,12 +38,12 @@ export function completeMission(
   };
 }
 
-/** A mission is unlocked when it's the first one, or the one before it is complete. */
-export function isUnlocked(order: string[], missionId: string, progress: Progress): boolean {
-  const index = order.indexOf(missionId);
-  if (index === -1) return false;
-  if (index === 0) return true;
-  return Boolean(progress.completed[order[index - 1]]);
+/**
+ * Every mission is open, so experienced players can jump ahead (DECISIONS.md D18).
+ * The map recommends the first mission the player hasn't finished yet.
+ */
+export function recommendedNext(order: string[], progress: Progress): string | undefined {
+  return order.find((id) => !progress.completed[id]);
 }
 
 /** The highest rank whose unlocking mission has been completed. */

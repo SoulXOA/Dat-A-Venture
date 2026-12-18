@@ -45,8 +45,8 @@ No sign-in, no database, no SQL engine yet. Just the loop, driven by JSON conten
 
 1. The home page shows SoulMart and a "Start your first day" button.
 2. The player enters a display name. Career select shows **Data Analyst** (selectable) and other careers as "Coming soon" (not selectable).
-3. The mission map lists Missions 1–10 and the boss; only Mission 1 is unlocked.
-4. Opening a locked mission (even by typing its URL) sends you back to the map.
+3. The mission map lists Missions 1–10 and the boss, all open, with the recommended next mission highlighted.
+4. ~~Opening a locked mission sends you back to the map.~~ Replaced 18 Dec by D18: any mission can be opened, so experienced players can jump ahead.
 5. Mission 1 shows scenario, objective, short explanation, a small data table and the question.
 6. A wrong answer shows what's wrong and a hint, allows another try, and gives no XP.
 7. A correct answer shows the explanation, "+10 XP" and unlocks Mission 2.
