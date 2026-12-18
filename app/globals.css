@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Analyst Quest brand colours. Use them in classes like bg-sky, text-ink, bg-ember. */
+@theme inline {
+  --color-sky: #4fb3e8;
+  --color-ink: #10223a;
+  --color-ember: #ff7a1a;
+  --color-mist: #eef7fd;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-outfit);
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-ink);
+}
+
+/* Respect people who ask their device for less motion (accessibility). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

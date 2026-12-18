@@ -1,57 +1,65 @@
 # Data model
 
-Draft for day 5 (21 Dec). Replace with the final ER diagram once built.
+Player data lives in Supabase (Postgres). Game content (careers, companies, missions, skills, achievements) lives in JSON files in `content/` and is referred to by text ids such as `m01` (see [DECISIONS.md](../DECISIONS.md) D7). Built in Milestone 4 (29–31 Dec); the long-term table list is in the [brief](PROJECT_BRIEF.md#11-database-design-long-term).
 
 ```mermaid
 erDiagram
-    PLAYERS ||--o{ ATTEMPTS : makes
-    MISSIONS ||--o{ ATTEMPTS : "is tried in"
-    ROLES ||--o{ MISSIONS : contains
-    PLAYERS ||--o{ DAILY_ACTIVITY : logs
-    PLAYERS ||--o{ EVENTS : generates
-    ROLES ||--o{ PLAYERS : "current role"
+    PROFILES ||--o{ MISSION_ATTEMPTS : makes
+    PROFILES ||--o{ MISSION_COMPLETIONS : earns
+    PROFILES ||--o{ REWARD_TRANSACTIONS : receives
+    PROFILES ||--o{ DAILY_ACTIVITY : logs
+    PROFILES ||--o{ USER_ACHIEVEMENTS : unlocks
+    PROFILES |o--o{ EVENTS : generates
 
-    PLAYERS {
-        uuid id
+    PROFILES {
+        uuid id PK "same as the sign-in user id"
         text display_name
-        int xp
-        int role_id
-        date created_at
+        text career_id "data_analyst"
+        timestamptz created_at
     }
-    ROLES {
-        int id
-        text title
-        int xp_to_promote
+    MISSION_ATTEMPTS {
+        uuid id PK
+        uuid user_id FK
+        text mission_id "from content JSON"
+        jsonb answer
+        bool is_correct
+        timestamptz created_at
     }
-    MISSIONS {
-        int id
-        int role_id
-        text title
-        text brief
-        text expected_sql
-        int xp_reward
+    MISSION_COMPLETIONS {
+        uuid user_id PK
+        text mission_id PK
+        timestamptz completed_at
     }
-    ATTEMPTS {
-        uuid id
-        uuid player_id
-        int mission_id
-        text submitted_sql
-        bool correct
-        timestamp attempted_at
+    REWARD_TRANSACTIONS {
+        uuid id PK
+        uuid user_id FK
+        int amount "XP"
+        text source_key "unique per user: mission:m01, practice:2026-12-20"
+        timestamptz created_at
     }
     DAILY_ACTIVITY {
-        uuid player_id
-        date activity_date
-        int xp_earned
+        uuid user_id PK
+        date activity_date PK
         bool freeze_used
     }
+    USER_ACHIEVEMENTS {
+        uuid user_id PK
+        text achievement_id PK
+        timestamptz earned_at
+    }
     EVENTS {
-        uuid id
-        uuid player_id
-        text event_name
+        uuid id PK
+        uuid user_id FK "null for guests"
+        text anonymous_id
+        text name
         jsonb properties
-        timestamp occurred_at
+        timestamptz created_at
     }
 ```
 
-**Streaks** are not stored; they're calculated from `DAILY_ACTIVITY` with a "gaps and islands" SQL query. That query is a portfolio piece in itself.
+## Rules
+- **No duplicate rewards:** `mission_completions` has primary key `(user_id, mission_id)` and `reward_transactions` is unique on `(user_id, source_key)`. The database itself refuses a second reward.
+- **Total XP** = `SUM(amount)` from `reward_transactions`. Level and rank are calculated from XP and completions, never typed in.
+- **Streaks** are not stored; they're calculated from `DAILY_ACTIVITY` with a "gaps and islands" SQL query. That query is a portfolio piece in itself.
+- **Row Level Security** on every table: a player can read only their own rows. Nothing that grants XP is writable from the browser; the server grades the answer and writes the attempt, completion and reward together.
+- **Migrations** for every change, committed in `supabase/migrations/`.

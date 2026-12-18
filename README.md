@@ -1,6 +1,6 @@
 # Analyst Quest
 
-**A game that teaches data analysis by putting you in the job.** You join a fictional retail company as a Junior Data Analyst, take requests from colleagues, answer them with real SQL on the company's data, and earn promotions to Data Analyst and Senior Data Analyst. A daily streak keeps you coming back, the way language apps do.
+**A game that teaches data analysis by putting you in the job.** You join SoulMart, a fictional Australian retailer, as a Data Intern. Your manager hands you real-world data problems, you solve them with spreadsheet thinking and then SQL on the company's data, and you earn XP and promotions to Junior Data Analyst and Data Analyst. A daily streak keeps you coming back, the way language apps do.
 
 > **Status:** in active development, building in public over 45 days (17 Dec 2026 to 30 Jan 2027).
 > MVP v0.1 target: 4 Jan 2027. Follow along in the [build journal](journal/DEVLOG.md).
@@ -20,26 +20,32 @@ I'm switching careers into data analytics, so this project is also my portfolio:
 
 | Analyst skill | Where it shows up in the project |
 | --- | --- |
-| **SQL** (filtering, joins, CTEs, window functions) | Every mission is solved in SQL; I wrote each mission's query and expected answer |
-| **Data cleaning and quality** | Junior missions use a deliberately messy sales table with duplicates and gaps |
-| **Data modelling** | The app's own database: players, roles, missions, attempts, streaks ([ER diagram](docs/DATA_MODEL.md)) |
+| **SQL** (SELECT, WHERE, GROUP BY, JOINs) | Missions 5 to 10 are solved in SQL that runs in the browser; I wrote each mission's query and expected answer |
+| **Data cleaning and quality** | Mission 3 uses a deliberately messy sales table with missing and duplicate records |
+| **Data modelling** | The app's own database: players, attempts, completions, an XP ledger, streaks, events ([ER diagram](docs/DATA_MODEL.md)) |
 | **Product metrics** | Streaks and retention computed in SQL ("gaps and islands"); event tracking built in from day one |
 | **Dashboards** (Power BI) | A dashboard of the app's real usage: active players, streak retention, mission drop-off |
-| **Statistics** | A senior mission on reading an A/B test, and a write-up on confidence intervals |
-| **Python** (pandas) | The script that generates the fictional company's datasets, plus an exploratory notebook on player data |
+| **Analytical reasoning** | The boss battle asks you to separate correlation from cause when SoulMart's Adelaide revenue drops 18% |
+| **Python** (pandas) | The script that generates SoulMart's synthetic data (with the story built in), plus an exploratory notebook on player data |
+| **Business analysis** | Product brief, prioritised backlog, decision log, acceptance criteria and test plan, all in this repo |
 | **Storytelling** | A case study analysing how real players use the app, with a recommendation |
 
 ## How the game works
 
-| Role | Missions | Skills |
-| --- | --- | --- |
-| Junior Data Analyst | 1 to 3: clean a messy sales table, count last month's orders, find duplicate customers | Filtering, aggregation, data quality |
-| Data Analyst | 4 to 6: revenue by region, top products, a KPI dashboard brief | Joins, KPIs, chart choice |
-| Senior Data Analyst | 7 to 9: read an A/B test, build a retention cohort, write a recommendation | Statistics, cohorts, storytelling |
+**Chapter 1: Your First Job at SoulMart.** Sarah Mitchell, your manager in the Business Intelligence team, gives you ten missions and then a boss battle.
 
-- **XP and levels** for every mission solved, and a **promotion screen** with a shareable card when you clear a role.
-- **Daily streak**: hit a daily goal (1 mission or 20 XP) to keep it alive, with one streak freeze a week.
-- **In-browser SQL editor** that runs your query and checks it against the expected result. No install needed.
+| Rank | Missions | Skills |
+| --- | --- | --- |
+| Data Intern | 1 to 4: datasets, totals and averages, missing and duplicate data, lookups | Spreadsheet thinking, data quality |
+| Junior Data Analyst | 5 to 10: SELECT, WHERE, ORDER BY, GROUP BY, JOIN, LEFT JOIN and NULL | SQL |
+| Boss: *The Disappearing Revenue* | Find out what the data can and can't say about an 18% revenue drop | Comparison, evidence-based conclusions |
+
+Beat the boss to be promoted to Data Analyst. Chapter 2 (statistics, cohorts, recommendations) comes after v0.1.
+
+- **XP and levels** for every mission solved (once per mission: replays are practice), and a **promotion card** at each new rank.
+- **Daily streak**: finish a mission or a Daily Practice to keep it alive, with one streak freeze a week.
+- **Real feedback**: wrong answers get an explanation and a hint, never just "try again".
+- **In-browser SQL** that runs your query on a small copy of SoulMart's data and checks the result, so any correct query passes. No install needed.
 
 ## Built with
 
@@ -47,11 +53,12 @@ I'm switching careers into data analytics, so this project is also my portfolio:
 | --- | --- | --- |
 | Web app | Next.js, hosted on Vercel | Fast to build, free to host, works on phones |
 | Sign-in and database | Supabase (Postgres) | Real SQL database for players, progress and events |
-| Running players' SQL | DuckDB-WASM | Runs SQL in the browser, so missions are instant and safe |
+| Language and styling | TypeScript, Tailwind CSS | Catches mistakes early; quick, consistent styling |
+| Running players' SQL | sql.js (SQLite in the browser) | Missions run instantly and safely, never touching the real database |
 | Data generation and analysis | Python, pandas | Builds the fictional company's data; analyses player behaviour |
 | Dashboard | Power BI | Reports on the app's own usage |
 
-_Stack may change as the build goes; the [roadmap](docs/ROADMAP.md) records decisions._
+_Why each choice was made is recorded in the [decision log](DECISIONS.md)._
 
 ## How this was built
 
@@ -59,6 +66,10 @@ I designed the game, the fictional company, every mission and its SQL, the data 
 
 ## Project docs
 
+- [Project brief](docs/PROJECT_BRIEF.md): the long-term product vision
+- [Brief review](docs/BRIEF_REVIEW.md): scope check, smallest playable loop, schema and risks
+- [Backlog](BACKLOG.md), [decisions](DECISIONS.md) and [progress](PROGRESS.md)
+- [Setup guide](docs/SETUP.md): how to run the app on your computer
 - [Product spec](docs/PRODUCT_SPEC.md): what the MVP is and isn't
 - [Roadmap](docs/ROADMAP.md): phases, milestones and what's done
 - [Data model](docs/DATA_MODEL.md): tables and how they relate
@@ -75,6 +86,6 @@ I'm **Sorabh Sharma (Soul)**, based in Adelaide and moving into data analytics f
 - GitHub: [SoulXOA](https://github.com/SoulXOA)
 - Email: soulsharma24@gmail.com
 - Portfolio: _(link coming)_
-- LinkedIn: _(link)_
+- LinkedIn: [sorabh-sharma](https://www.linkedin.com/in/sorabh-sharma/)
 
 I'm open to Junior Data Analyst, Data Analyst, BI and Reporting Analyst roles in Adelaide, on-site or remote.
