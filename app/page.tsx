@@ -1,6 +1,7 @@
 // The home page (the "/" address). Everything it shows about SoulMart and the
 // missions comes from content/chapter-1.json, not from this file, so missions
 // can be added or corrected without touching the code.
+import { StartButton } from "@/components/start-button";
 import chapterOne from "@/content/chapter-1.json";
 
 export default function Home() {
@@ -22,13 +23,7 @@ export default function Home() {
           A message from {company.manager}, your manager
         </h2>
         <p className="mt-3 leading-relaxed">{company.welcome}</p>
-        <button
-          type="button"
-          disabled
-          className="mt-5 rounded-full bg-ember px-6 py-3 font-semibold text-white opacity-60"
-        >
-          Start your first day (coming soon)
-        </button>
+        <StartButton />
       </section>
 
       <section aria-labelledby="map">

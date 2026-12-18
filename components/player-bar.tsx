@@ -1,0 +1,41 @@
+"use client";
+import Link from "next/link";
+import { ranks } from "@/lib/content";
+import { levelProgress, titleForLevel } from "@/lib/levels";
+import { currentRank, type Progress } from "@/lib/progress";
+
+// The strip at the top of the game: who you are, your rank, level and XP.
+export function PlayerBar({ progress }: { progress: Progress }) {
+  const { level, into, needed, fraction } = levelProgress(progress.xp);
+  return (
+    <header className="mb-8 rounded-2xl bg-ink p-5 text-white">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <Link href="/map" className="font-display text-lg font-bold text-sky hover:underline">
+          Analyst Quest
+        </Link>
+        <p className="text-sm text-white/80">
+          {progress.name} · <span className="font-semibold text-white">{currentRank(ranks, progress)}</span>
+        </p>
+      </div>
+      <div className="mt-4 flex items-center justify-between text-sm">
+        <span>
+          Level {level} · {titleForLevel(level)}
+        </span>
+        <span>{progress.xp} XP</span>
+      </div>
+      <div
+        className="mt-2 h-3 overflow-hidden rounded-full bg-white/15"
+        role="progressbar"
+        aria-label={`Level ${level} progress`}
+        aria-valuemin={0}
+        aria-valuemax={needed}
+        aria-valuenow={into}
+      >
+        <div className="h-full rounded-full bg-ember" style={{ width: `${Math.round(fraction * 100)}%` }} />
+      </div>
+      <p className="mt-1 text-xs text-white/70">
+        {needed - into} XP to level {level + 1}
+      </p>
+    </header>
+  );
+}

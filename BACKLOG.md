@@ -2,7 +2,7 @@
 
 Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Work top to bottom. P1 = must work, P2 = important, P3 = only if time. Anything new goes to [docs/LATER.md](docs/LATER.md) until v0.1 ships. Status lives in [PROGRESS.md](PROGRESS.md).
 
-## Milestone 0: Foundation (Fri 18 Dec)
+## Milestone 0: Foundation (Fri 18 Dec) ✅ done
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B01 | P1 | Install Node.js, Git, VS Code, GitHub Desktop | `node -v` prints a version |
