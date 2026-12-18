@@ -15,7 +15,7 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B04 | P1 | Content format: `content/` JSON for career, company, missions (questions + explanations) and server-only answer keys | Mission 1 and 2 load from JSON |
 | B05 | P1 | Answer checker for multiple choice, number and short text, with tests | `npm test` passes |
 | B06 | P1 | Join flow: name + career select (Data Analyst only, others "Coming soon") | Saved in browser |
-| B07 | P1 | Mission map with locked/unlocked missions | Only next mission opens |
+| B07 | P1 | Mission map, all missions open, recommended next highlighted (D18) | Any mission opens; "Next up" shown |
 | B08 | P1 | Mission screen: scenario, objective, explanation, data table, question, feedback + hint | Acceptance criteria 5–7 in [BRIEF_REVIEW](docs/BRIEF_REVIEW.md) |
 | B09 | P1 | XP, level and replay-without-XP | Criteria 7–9 |
 | B10 | P1 | Missions 1–2 written and approved by Soul | Playable on live URL |

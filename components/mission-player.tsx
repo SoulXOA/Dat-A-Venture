@@ -7,7 +7,7 @@ import { checkAnswer } from "@/app/actions";
 import { company, missionOrder, ranks } from "@/lib/content";
 import type { GradeResult } from "@/lib/grade";
 import { levelFromXp, titleForLevel } from "@/lib/levels";
-import { completeMission, currentRank, isUnlocked } from "@/lib/progress";
+import { completeMission, currentRank } from "@/lib/progress";
 import type { Mission } from "@/lib/types";
 import { useProgress } from "@/lib/use-progress";
 import { DataTable } from "./data-table";
@@ -35,20 +35,17 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
   const [isChecking, startChecking] = useTransition();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  const locked = progress ? !isUnlocked(order, mission.id, progress) : false;
-
-  // Not joined yet → join screen. Mission still locked → back to the map.
+  // Not joined yet → join screen first.
   useEffect(() => {
     if (progress === null) router.replace("/join");
-    else if (locked) router.replace("/map");
-  }, [progress, locked, router]);
+  }, [progress, router]);
 
   // Move keyboard and screen-reader focus to each new question.
   useEffect(() => {
     if (started) headingRef.current?.focus();
   }, [started, qIndex, outcome]);
 
-  if (!progress || locked) return <p className="p-8 text-center">Loading…</p>;
+  if (!progress) return <p className="p-8 text-center">Loading…</p>;
 
   const question = mission.questions[qIndex];
   const isLast = qIndex === mission.questions.length - 1;
