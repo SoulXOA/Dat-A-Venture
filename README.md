@@ -70,7 +70,7 @@ I designed the game, the fictional company, every mission and its SQL, the data 
 
 I'm **Sorabh Sharma (Soul)**, based in Adelaide and moving into data analytics from Operational Service Support in the Firearms Branch at SAPOL (South Australia Police). I work in SQL, Excel and Power BI.
 
-**GovHack 2024 winner: Equitax AI.** Equitax AI makes taxation simple for everyday people, built on open government data. It won the *AI Solutions to Real Life Problems* award, sponsored by Infosys. _(add project link)_
+**GovHack 2024 winner: Equitax AI.** Equitax AI is a multilingual voice and chat assistant that answers questions about Australian tax and superannuation, built by a team of 5 that I led. It won the *AI in Governance* award, sponsored by Infosys. [Team repo](https://github.com/SoulXOA/equitax-ai)
 
 - GitHub: [SoulXOA](https://github.com/SoulXOA)
 - Email: soulsharma24@gmail.com
