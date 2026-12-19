@@ -7,7 +7,7 @@ Fictional data for Analyst Quest's missions, made by [`scripts/generate_soulmart
 | `csv/stores.csv` | 25 | Stores across Australia, 3 in Adelaide |
 | `csv/products.csv` | 40 | Products in 6 categories |
 | `csv/customers.csv` | 300 | Customers and their home city |
-| `csv/orders.csv` | 847 | Orders in October and November 2026 |
+| `csv/orders.csv` | 851 | Orders in October and November 2026 |
 
 The same tables are in [`public/data/soulmart.sql`](../public/data/soulmart.sql), which the SQL missions load in the browser.
 

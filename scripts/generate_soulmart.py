@@ -69,11 +69,12 @@ assert len(products) == 40
 FIRST_NAMES = ["Olivia", "Noah", "Charlotte", "Jack", "Amelia", "William", "Isla", "Oliver", "Mia", "Leo",
                "Ava", "Henry", "Grace", "Lucas", "Chloe", "Thomas", "Zoe", "James", "Ruby", "Ethan",
                "Priya", "Arjun", "Mei", "Wei", "Aisha", "Omar", "Sofia", "Mateo", "Hana", "Kai"]
-cities = sorted({(s["city"], s["state"]) for s in stores})
+# Bigger cities (more stores) have more customers. Adelaide gets a little
+# extra so its stores have enough orders for the boss battle.
+city_pool = [(s["city"], s["state"]) for s in stores] + [("Adelaide", "SA")] * 2
 customers = []
 for cid in range(1, 301):
-    # Adelaide gets extra customers so its stores have enough orders to analyse.
-    city, state = rng.choice(cities + [("Adelaide", "SA")] * 4)
+    city, state = rng.choice(city_pool)
     joined = date(2025, 1, 1) + timedelta(days=rng.randrange(0, 640))
     customers.append({"customer_id": cid, "first_name": rng.choice(FIRST_NAMES),
                       "city": city, "state": state, "joined_date": joined.isoformat()})

@@ -1,0 +1,50 @@
+{
+  "id": "m08",
+  "title": "The Revenue Question",
+  "tier": 2,
+  "skills": ["sql-group-by", "sql-sum", "sql-count"],
+  "scenario": "Finance asked a simple question: how much did each store make? Last time someone answered it by copying 800 rows into a spreadsheet and it took a day. Show them how SQL does it in one query.",
+  "objective": "Summarise data with GROUP BY, SUM and COUNT.",
+  "explanation": [
+    "**Aggregate functions** turn many rows into one number: `COUNT(*)` counts rows, `SUM(total)` adds them up, `AVG(total)` averages them. It's the SQL version of Mission 2.",
+    "`SELECT SUM(total) FROM orders` gives one number for the whole table. To get one number **per store**, add **GROUP BY**: `SELECT store_id, SUM(total) FROM orders GROUP BY store_id`.",
+    "GROUP BY puts rows with the same value into one bucket, then the aggregate runs once per bucket. It works like a PivotTable in Excel.",
+    "The column you group by usually appears in SELECT too, so you can see which bucket each number belongs to. You can sort the result with ORDER BY, for example `ORDER BY SUM(total) DESC`."
+  ],
+  "tables": ["products", "orders"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "sql",
+      "prompt": "How many products are there in each category? Show the category and the number of products.",
+      "hint": "SELECT category, COUNT(*) FROM products GROUP BY ...",
+      "starter": "SELECT category, "
+    },
+    {
+      "id": "q2",
+      "type": "sql",
+      "prompt": "Show the total revenue for each store: store_id and the sum of total.",
+      "hint": "Group the orders by store_id and SUM the total column.",
+      "starter": "SELECT store_id, "
+    },
+    {
+      "id": "q3",
+      "type": "sql",
+      "prompt": "Which store earned the most? Show just one row: its store_id and its total revenue.",
+      "hint": "Take your last query, sort by SUM(total) biggest first, and keep one row.",
+      "starter": "SELECT store_id, SUM(total)\nFROM orders\nGROUP BY store_id\n"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "prompt": "In Excel, which tool does the same job as GROUP BY with SUM?",
+      "options": [
+        { "id": "a", "label": "Conditional formatting" },
+        { "id": "b", "label": "A PivotTable" },
+        { "id": "c", "label": "Freeze panes" },
+        { "id": "d", "label": "Spell check" }
+      ],
+      "hint": "Which Excel feature summarises rows into totals per category?"
+    }
+  ]
+}

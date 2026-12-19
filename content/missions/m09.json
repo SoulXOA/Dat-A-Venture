@@ -1,0 +1,43 @@
+{
+  "id": "m09",
+  "title": "Customer Connection",
+  "tier": 3,
+  "skills": ["sql-join"],
+  "scenario": "Store numbers mean nothing to the leadership team. They want store names and cities next to the revenue. Remember the product lookup you did on your first week? Time to do it in SQL, for every row at once.",
+  "objective": "Combine two tables with JOIN … ON.",
+  "explanation": [
+    "The orders table has a `store_id`, and the stores table has the name and city for each `store_id`. A **JOIN** puts matching rows side by side, like the lookup in Mission 4, but for the whole table at once.",
+    "`SELECT orders.order_id, stores.store_name FROM orders JOIN stores ON orders.store_id = stores.store_id`. **ON** says how the rows match: by the shared key.",
+    "When both tables have a column with the same name, write `table.column` so SQL knows which one you mean. Short nicknames (**aliases**) save typing: `FROM orders o JOIN stores s ON o.store_id = s.store_id`, then use `o.total` and `s.city`.",
+    "JOIN works with everything you know: WHERE, GROUP BY, ORDER BY and LIMIT all come after it."
+  ],
+  "tables": ["orders", "stores"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "sql",
+      "prompt": "Show every order's order_id next to the name of the store it came from (store_name).",
+      "hint": "FROM orders JOIN stores ON orders.store_id = stores.store_id",
+      "starter": "SELECT orders.order_id, stores.store_name\nFROM orders\nJOIN stores ON "
+    },
+    {
+      "id": "q2",
+      "type": "sql",
+      "prompt": "Show total revenue for each city: the city and the sum of the orders' totals.",
+      "hint": "JOIN orders to stores, then GROUP BY the city and SUM the total.",
+      "starter": "SELECT s.city, SUM(o.total)\nFROM orders o\nJOIN stores s ON "
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "prompt": "Looking at your result from the last question, which city earned the most?",
+      "options": [
+        { "id": "a", "label": "Adelaide" },
+        { "id": "b", "label": "Melbourne" },
+        { "id": "c", "label": "Perth" },
+        { "id": "d", "label": "Sydney" }
+      ],
+      "hint": "Add ORDER BY SUM(o.total) DESC to your query to see the biggest first."
+    }
+  ]
+}

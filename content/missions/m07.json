@@ -1,0 +1,50 @@
+{
+  "id": "m07",
+  "title": "Top Sellers",
+  "tier": 2,
+  "skills": ["sql-order-by", "sql-limit"],
+  "scenario": "The leadership team loves a top-three list. They want our most expensive products, our newest customers and our single biggest order. Sorted, please: nobody wants to scroll through 800 rows.",
+  "objective": "Sort results with ORDER BY and keep only the top rows with LIMIT.",
+  "explanation": [
+    "**ORDER BY** sorts the result by a column: `SELECT * FROM products ORDER BY unit_price`. Smallest first is the default (**ASC**, ascending).",
+    "Add **DESC** (descending) for biggest first: `ORDER BY unit_price DESC`. Dates sort the same way, so `ORDER BY joined_date DESC` puts the newest first.",
+    "**LIMIT** keeps only the first few rows: `LIMIT 3`. It always goes last.",
+    "The order matters: `SELECT ... FROM ... WHERE ... ORDER BY ... LIMIT ...`. In this mission the checker also looks at the **order** of your rows."
+  ],
+  "tables": ["products", "customers", "orders"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "prompt": "What does ORDER BY total DESC do?",
+      "options": [
+        { "id": "a", "label": "Keeps only orders with a total" },
+        { "id": "b", "label": "Sorts the rows from the biggest total to the smallest" },
+        { "id": "c", "label": "Sorts the rows from the smallest total to the biggest" },
+        { "id": "d", "label": "Deletes the total column" }
+      ],
+      "hint": "DESC is short for descending: going down."
+    },
+    {
+      "id": "q2",
+      "type": "sql",
+      "prompt": "Show SoulMart's 3 most expensive products, most expensive first. Show all columns.",
+      "hint": "ORDER BY unit_price DESC, then LIMIT 3.",
+      "starter": "SELECT * FROM products\n"
+    },
+    {
+      "id": "q3",
+      "type": "sql",
+      "prompt": "Show the 5 newest customers (by joined_date), newest first. Show only first_name and joined_date.",
+      "hint": "Choose the two columns after SELECT, then ORDER BY joined_date DESC LIMIT 5.",
+      "starter": "SELECT "
+    },
+    {
+      "id": "q4",
+      "type": "sql",
+      "prompt": "Find SoulMart's single biggest order by total. Show all columns.",
+      "hint": "Sort the orders by total, biggest first, and keep just one row.",
+      "starter": "SELECT * FROM orders\n"
+    }
+  ]
+}

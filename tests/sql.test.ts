@@ -75,4 +75,21 @@ describe("SoulMart data tells the boss-battle story", async () => {
   it("has customers who never ordered, for the LEFT JOIN mission", () => {
     expect(one("SELECT COUNT(*) FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_id IS NULL")).toBeGreaterThanOrEqual(20);
   });
+
+  // Facts that mission text states. If the data changes, these catch stale wording.
+  it("mission text matches the data", () => {
+    const m10 = JSON.parse(readFileSync(new URL("../content/answer-keys/m10.json", import.meta.url), "utf8"));
+    expect(one("SELECT COUNT(*) FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_id IS NULL")).toBe(m10.q3.correct);
+    expect(db.exec("SELECT s.city FROM orders o JOIN stores s ON s.store_id = o.store_id GROUP BY s.city ORDER BY SUM(o.total) DESC LIMIT 1")[0].values[0][0]).toBe("Sydney");
+    expect(db.exec("SELECT s.store_name FROM orders o JOIN stores s ON s.store_id = o.store_id GROUP BY s.store_id ORDER BY SUM(o.total) DESC LIMIT 1")[0].values[0][0]).toBe("Marion");
+    expect(one("SELECT total FROM orders ORDER BY total DESC LIMIT 1")).toBe(747);
+  });
+
+  it("ordered questions have no ties at the cut-off, so any correct query gives one order", () => {
+    // Top 3 prices, top 5 join dates and the top order must all be strictly decreasing, with no tie just past the LIMIT.
+    for (const [col, table, n] of [["unit_price", "products", 3], ["joined_date", "customers", 5], ["total", "orders", 1]] as const) {
+      const values = db.exec(`SELECT ${col} FROM ${table} ORDER BY ${col} DESC LIMIT ${n + 1}`)[0].values.map((r) => r[0]);
+      expect(new Set(values).size).toBe(values.length);
+    }
+  });
 });

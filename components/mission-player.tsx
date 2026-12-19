@@ -316,11 +316,14 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
 
             <div className="mt-5">
               {result?.correct ? (
-                <button type="button" onClick={next} className="rounded-full bg-ember px-6 py-3 font-semibold text-white">
+                // Separate keys stop React reusing this button as the submit button
+                // below, which would submit the next question's starter query.
+                <button key="next" type="button" onClick={next} className="rounded-full bg-ember px-6 py-3 font-semibold text-white">
                   {isLast ? "Finish mission" : "Next question"}
                 </button>
               ) : (
                 <button
+                  key="submit"
                   type="submit"
                   disabled={!answer.trim() || isChecking}
                   className="rounded-full bg-ink px-6 py-3 font-semibold text-white disabled:opacity-50"

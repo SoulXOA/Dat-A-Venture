@@ -1,0 +1,30 @@
+{
+  "q1": {
+    "type": "choice",
+    "correct": "b",
+    "wrongFeedback": {
+      "a": "Filtering rows is WHERE's job. ORDER BY only changes the order.",
+      "c": "That's ASC, the default. DESC goes the other way.",
+      "d": "ORDER BY never removes anything; it only sorts."
+    },
+    "explanation": "DESC sorts from biggest to smallest. Without it, SQL sorts smallest first (ASC)."
+  },
+  "q2": {
+    "type": "sql",
+    "solution": "SELECT * FROM products ORDER BY unit_price DESC LIMIT 3",
+    "ordered": true,
+    "explanation": "Headphones ($349), smart watch ($249) and cookware set ($199). Two of the top three are Electronics: remember that for the boss battle."
+  },
+  "q3": {
+    "type": "sql",
+    "solution": "SELECT first_name, joined_date FROM customers ORDER BY joined_date DESC LIMIT 5",
+    "ordered": true,
+    "explanation": "Dates written as YYYY-MM-DD sort correctly as text, so ORDER BY joined_date DESC puts the newest first."
+  },
+  "q4": {
+    "type": "sql",
+    "solution": "SELECT * FROM orders ORDER BY total DESC LIMIT 1",
+    "ordered": true,
+    "explanation": "ORDER BY total DESC LIMIT 1 is the classic way to find \"the biggest\" of anything. Three smart watches in one order: $747."
+  }
+}
