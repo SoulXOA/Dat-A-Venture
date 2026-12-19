@@ -16,8 +16,9 @@ To add a mission, copy `m02.json` in both folders, edit, then register it in `li
 | `choice` | `correct` (option id), `wrongFeedback` per wrong option | Explain *why* each wrong option is wrong |
 | `number` | `correct`, `tolerance` (e.g. 0.01 for money), `mistakes` | `$`, commas and spaces are ignored. List likely mistakes (the average instead of the total) with a tailored message |
 | `text` | `accepted` (list) | Case and extra spaces are ignored |
+| `sql` | `solution`, `ordered` (optional) | Mission also lists `tables`; question can have a `starter`. After adding or changing one, run `npm run data:expected` |
 
-SQL questions arrive in Milestone 2.
+SQL runs in the player's browser on SoulMart's data (`public/data/soulmart.sql`, made by `scripts/generate_soulmart.py`). Only the result is sent to the server, which compares it with the stored result of `solution`. Column names, column order and row order don't matter (unless `ordered: true`), so any correct query passes.
 
 ## Writing checklist
 - The scenario is a request from Sarah, slightly vague like a real colleague.

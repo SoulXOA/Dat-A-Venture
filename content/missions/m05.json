@@ -1,0 +1,43 @@
+{
+  "id": "m05",
+  "title": "Enter the Database",
+  "tier": 2,
+  "skills": ["sql-select"],
+  "scenario": "Welcome to the database! No more spreadsheet exports: you can ask it questions directly, in SQL. Let's start simple. I want to see our stores, and then a price list.",
+  "objective": "Write your first SQL queries with SELECT and FROM.",
+  "explanation": [
+    "A **database** holds many tables, like sheets in a workbook. **SQL** (Structured Query Language) is how you ask a database for data. A request is called a **query**.",
+    "Every query starts like this: `SELECT columns FROM table`. **SELECT** says which columns you want, **FROM** says which table they come from.",
+    "`SELECT * FROM stores` means \"every column from the stores table\": the `*` stands for all columns. To get only some columns, list them with commas: `SELECT store_name, city FROM stores`.",
+    "Capital letters are a habit, not a rule: `select` works too. Your query runs on a private copy of SoulMart's data, so you can't break anything. Experiment!"
+  ],
+  "tables": ["stores", "products"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "prompt": "What does SELECT * FROM stores give you?",
+      "options": [
+        { "id": "a", "label": "Only the first row of the stores table" },
+        { "id": "b", "label": "Every column and every row of the stores table" },
+        { "id": "c", "label": "The number of stores" },
+        { "id": "d", "label": "A list of all the tables" }
+      ],
+      "hint": "The * stands for \"all columns\", and there's nothing yet that limits the rows."
+    },
+    {
+      "id": "q2",
+      "type": "sql",
+      "prompt": "Show every column and every row of the stores table.",
+      "hint": "SELECT * FROM table_name",
+      "starter": "SELECT "
+    },
+    {
+      "id": "q3",
+      "type": "sql",
+      "prompt": "Sarah needs a price list. Show just each product's name and unit price from the products table.",
+      "hint": "List the two columns after SELECT, separated by a comma: product_name and unit_price.",
+      "starter": "SELECT "
+    }
+  ]
+}

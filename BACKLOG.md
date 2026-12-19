@@ -9,7 +9,7 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B02 | P1 | Starter Next.js + TypeScript + Tailwind app in the repo | `npm run dev` shows the SoulMart welcome page |
 | B03 | P1 | Deploy to Vercel | Public URL loads |
 
-## Milestone 1: The smallest playable loop (19–21 Dec)
+## Milestone 1: The smallest playable loop (19–21 Dec) ✅ done 18 Dec
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B04 | P1 | Content format: `content/` JSON for career, company, missions (questions + explanations) and server-only answer keys | Mission 1 and 2 load from JSON |
@@ -20,7 +20,7 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B09 | P1 | XP, level and replay-without-XP | Criteria 7–9 |
 | B10 | P1 | Missions 1–2 written and approved by Soul | Playable on live URL |
 
-## Milestone 2: Data and SQL (22–24 Dec)
+## Milestone 2: Data and SQL (22–24 Dec) ✅ built 19 Dec, in review
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B11 | P1 | Python script that generates the SoulMart extract (fixed seed, Adelaide drop built in) | CSVs + SQL file committed |

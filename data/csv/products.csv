@@ -1,0 +1,41 @@
+product_id,product_name,category,unit_price
+1,Wireless earbuds,Electronics,89.0
+2,Smart watch,Electronics,249.0
+3,Bluetooth speaker,Electronics,129.0
+4,Laptop stand,Electronics,59.0
+5,Phone charger,Electronics,29.0
+6,Noise-cancelling headphones,Electronics,349.0
+7,Tablet case,Electronics,39.0
+8,Desk lamp,Home,45.0
+9,Throw blanket,Home,49.0
+10,Scented candle,Home,19.0
+11,Cookware set,Home,199.0
+12,Bath towel set,Home,59.0
+13,Storage baskets,Home,35.0
+14,Coffee maker,Home,149.0
+15,Coffee beans 1kg,Grocery,24.95
+16,Olive oil 1L,Grocery,18.5
+17,Dark chocolate,Grocery,6.5
+18,Green tea 100 bags,Grocery,12.0
+19,Granola 750g,Grocery,9.95
+20,Honey 500g,Grocery,14.0
+21,Pasta pack,Grocery,4.5
+22,Yoga mat,Sports,29.95
+23,Running shoes,Sports,129.0
+24,Dumbbell set,Sports,89.0
+25,Water bottle,Sports,24.0
+26,Resistance bands,Sports,19.95
+27,Cycling helmet,Sports,79.0
+28,Rain jacket,Clothing,119.0
+29,Cotton t-shirt,Clothing,25.0
+30,Denim jeans,Clothing,79.0
+31,Wool beanie,Clothing,22.0
+32,Hoodie,Clothing,59.0
+33,Sneakers,Clothing,99.0
+34,Sunscreen SPF50,Beauty,16.95
+35,Face moisturiser,Beauty,32.0
+36,Shampoo,Beauty,12.5
+37,Lip balm,Beauty,5.95
+38,Hand cream,Beauty,9.5
+39,Perfume 50ml,Beauty,89.0
+40,Hair dryer,Beauty,69.0

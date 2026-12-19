@@ -1,0 +1,50 @@
+{
+  "q1": {
+    "type": "number",
+    "correct": 3,
+    "mistakes": [
+      { "value": 1, "feedback": "There's more than one. Check the order_date and total columns too, not just product." },
+      { "value": 2, "feedback": "Close. Look again at every column: product, order_date and total each have one blank." }
+    ],
+    "explanation": "3 rows: 3002 is missing its product, 3004 its date, and 3005 its total."
+  },
+  "q2": {
+    "type": "choice",
+    "correct": "c",
+    "wrongFeedback": {
+      "a": "3001 appears only once.",
+      "b": "3002 appears once. It has a missing product, which is a different problem.",
+      "d": "3006 appears only once."
+    },
+    "explanation": "Order 3003 appears twice, with exactly the same details. That's a duplicate record."
+  },
+  "q3": {
+    "type": "choice",
+    "correct": "b",
+    "wrongFeedback": {
+      "a": "The order did happen, so deleting both would lose a real sale.",
+      "c": "Keeping both would count the $29.95 twice and inflate the totals.",
+      "d": "That would invent an order that never happened."
+    },
+    "explanation": "Keep one copy and remove the extra. In Excel that's Data → Remove Duplicates. Later you'll do the same in SQL with DISTINCT."
+  },
+  "q4": {
+    "type": "number",
+    "correct": 6,
+    "mistakes": [
+      { "value": 7, "feedback": "That still counts order 3003 twice." },
+      { "value": 5, "feedback": "Only one copy of 3003 should go. The other rows are real orders, even the ones with blanks." }
+    ],
+    "explanation": "6 orders: 3001 to 3006. Rows with blanks are still real orders, so they stay."
+  },
+  "q5": {
+    "type": "choice",
+    "correct": "c",
+    "wrongFeedback": {
+      "a": "$0 isn't the truth either. It would make sales look lower than they were.",
+      "b": "Quietly deleting data hides the problem, and someone will trust a wrong total.",
+      "d": "That's a guess dressed up as data. Fine for some models, but not for a sales report."
+    },
+    "explanation": "Find out why it's missing and tell people. A note like \"1 order has no total, checking with the Marion store\" builds trust in your numbers."
+  }
+}

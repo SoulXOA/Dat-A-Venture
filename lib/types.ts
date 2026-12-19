@@ -5,11 +5,15 @@ export type ChoiceOption = { id: string; label: string };
 
 export type Question = {
   id: string;
-  type: "choice" | "number" | "text";
+  type: "choice" | "number" | "text" | "sql";
   prompt: string;
   options?: ChoiceOption[];
   hint: string;
+  /** SQL questions: text already in the editor when the question opens. */
+  starter?: string;
 };
+
+export type DataTableContent = { caption: string; columns: string[]; rows: string[][] };
 
 export type Mission = {
   id: string;
@@ -19,7 +23,11 @@ export type Mission = {
   scenario: string;
   objective: string;
   explanation: string[];
-  data?: { caption: string; columns: string[]; rows: string[][] };
+  data?: DataTableContent;
+  /** Extra tables shown under the first one, e.g. a lookup table. */
+  moreData?: DataTableContent[];
+  /** Database tables the player can query in SQL questions. */
+  tables?: string[];
   questions: Question[];
 };
 
@@ -42,8 +50,19 @@ export type AnswerKey =
       type: "text";
       accepted: string[];
       explanation: string;
+    }
+  | {
+      type: "sql";
+      /** A correct query. Its result is stored in content/answer-keys/sql-expected.json. */
+      solution: string;
+      /** true when the order of rows matters (ORDER BY missions). */
+      ordered?: boolean;
+      explanation: string;
     };
+
+/** A query result: column names and rows of values. */
+export type QueryResult = { columns: string[]; rows: (string | number | null)[][] };
 
 export type MissionSummary = { id: string; title: string; objective: string; xp: number };
 
-export type Rank = { title: string; unlockedBy: string | null };
+export type Rank = { title: string; unlockedBy: string | null; message?: string };
