@@ -1,0 +1,26 @@
+store_id,store_name,city,state
+1,Adelaide CBD,Adelaide,SA
+2,Glenelg,Adelaide,SA
+3,Marion,Adelaide,SA
+4,Melbourne Central,Melbourne,VIC
+5,Southbank,Melbourne,VIC
+6,Chadstone,Melbourne,VIC
+7,Docklands,Melbourne,VIC
+8,Geelong,Geelong,VIC
+9,Sydney CBD,Sydney,NSW
+10,Parramatta,Sydney,NSW
+11,Bondi,Sydney,NSW
+12,Chatswood,Sydney,NSW
+13,Newcastle,Newcastle,NSW
+14,Brisbane North,Brisbane,QLD
+15,Brisbane City,Brisbane,QLD
+16,Gold Coast,Gold Coast,QLD
+17,Cairns,Cairns,QLD
+18,Perth City,Perth,WA
+19,Fremantle,Perth,WA
+20,Joondalup,Perth,WA
+21,Hobart,Hobart,TAS
+22,Launceston,Launceston,TAS
+23,Canberra Centre,Canberra,ACT
+24,Darwin,Darwin,NT
+25,Townsville,Townsville,QLD

@@ -1,0 +1,664 @@
+{
+ "m05": {
+  "q2": {
+   "columns": [
+    "store_id",
+    "store_name",
+    "city",
+    "state"
+   ],
+   "rows": [
+    [
+     1,
+     "Adelaide CBD",
+     "Adelaide",
+     "SA"
+    ],
+    [
+     2,
+     "Glenelg",
+     "Adelaide",
+     "SA"
+    ],
+    [
+     3,
+     "Marion",
+     "Adelaide",
+     "SA"
+    ],
+    [
+     4,
+     "Melbourne Central",
+     "Melbourne",
+     "VIC"
+    ],
+    [
+     5,
+     "Southbank",
+     "Melbourne",
+     "VIC"
+    ],
+    [
+     6,
+     "Chadstone",
+     "Melbourne",
+     "VIC"
+    ],
+    [
+     7,
+     "Docklands",
+     "Melbourne",
+     "VIC"
+    ],
+    [
+     8,
+     "Geelong",
+     "Geelong",
+     "VIC"
+    ],
+    [
+     9,
+     "Sydney CBD",
+     "Sydney",
+     "NSW"
+    ],
+    [
+     10,
+     "Parramatta",
+     "Sydney",
+     "NSW"
+    ],
+    [
+     11,
+     "Bondi",
+     "Sydney",
+     "NSW"
+    ],
+    [
+     12,
+     "Chatswood",
+     "Sydney",
+     "NSW"
+    ],
+    [
+     13,
+     "Newcastle",
+     "Newcastle",
+     "NSW"
+    ],
+    [
+     14,
+     "Brisbane North",
+     "Brisbane",
+     "QLD"
+    ],
+    [
+     15,
+     "Brisbane City",
+     "Brisbane",
+     "QLD"
+    ],
+    [
+     16,
+     "Gold Coast",
+     "Gold Coast",
+     "QLD"
+    ],
+    [
+     17,
+     "Cairns",
+     "Cairns",
+     "QLD"
+    ],
+    [
+     18,
+     "Perth City",
+     "Perth",
+     "WA"
+    ],
+    [
+     19,
+     "Fremantle",
+     "Perth",
+     "WA"
+    ],
+    [
+     20,
+     "Joondalup",
+     "Perth",
+     "WA"
+    ],
+    [
+     21,
+     "Hobart",
+     "Hobart",
+     "TAS"
+    ],
+    [
+     22,
+     "Launceston",
+     "Launceston",
+     "TAS"
+    ],
+    [
+     23,
+     "Canberra Centre",
+     "Canberra",
+     "ACT"
+    ],
+    [
+     24,
+     "Darwin",
+     "Darwin",
+     "NT"
+    ],
+    [
+     25,
+     "Townsville",
+     "Townsville",
+     "QLD"
+    ]
+   ]
+  },
+  "q3": {
+   "columns": [
+    "product_name",
+    "unit_price"
+   ],
+   "rows": [
+    [
+     "Wireless earbuds",
+     89
+    ],
+    [
+     "Smart watch",
+     249
+    ],
+    [
+     "Bluetooth speaker",
+     129
+    ],
+    [
+     "Laptop stand",
+     59
+    ],
+    [
+     "Phone charger",
+     29
+    ],
+    [
+     "Noise-cancelling headphones",
+     349
+    ],
+    [
+     "Tablet case",
+     39
+    ],
+    [
+     "Desk lamp",
+     45
+    ],
+    [
+     "Throw blanket",
+     49
+    ],
+    [
+     "Scented candle",
+     19
+    ],
+    [
+     "Cookware set",
+     199
+    ],
+    [
+     "Bath towel set",
+     59
+    ],
+    [
+     "Storage baskets",
+     35
+    ],
+    [
+     "Coffee maker",
+     149
+    ],
+    [
+     "Coffee beans 1kg",
+     24.95
+    ],
+    [
+     "Olive oil 1L",
+     18.5
+    ],
+    [
+     "Dark chocolate",
+     6.5
+    ],
+    [
+     "Green tea 100 bags",
+     12
+    ],
+    [
+     "Granola 750g",
+     9.95
+    ],
+    [
+     "Honey 500g",
+     14
+    ],
+    [
+     "Pasta pack",
+     4.5
+    ],
+    [
+     "Yoga mat",
+     29.95
+    ],
+    [
+     "Running shoes",
+     129
+    ],
+    [
+     "Dumbbell set",
+     89
+    ],
+    [
+     "Water bottle",
+     24
+    ],
+    [
+     "Resistance bands",
+     19.95
+    ],
+    [
+     "Cycling helmet",
+     79
+    ],
+    [
+     "Rain jacket",
+     119
+    ],
+    [
+     "Cotton t-shirt",
+     25
+    ],
+    [
+     "Denim jeans",
+     79
+    ],
+    [
+     "Wool beanie",
+     22
+    ],
+    [
+     "Hoodie",
+     59
+    ],
+    [
+     "Sneakers",
+     99
+    ],
+    [
+     "Sunscreen SPF50",
+     16.95
+    ],
+    [
+     "Face moisturiser",
+     32
+    ],
+    [
+     "Shampoo",
+     12.5
+    ],
+    [
+     "Lip balm",
+     5.95
+    ],
+    [
+     "Hand cream",
+     9.5
+    ],
+    [
+     "Perfume 50ml",
+     89
+    ],
+    [
+     "Hair dryer",
+     69
+    ]
+   ]
+  }
+ },
+ "m06": {
+  "q1": {
+   "columns": [
+    "store_id",
+    "store_name",
+    "city",
+    "state"
+   ],
+   "rows": [
+    [
+     1,
+     "Adelaide CBD",
+     "Adelaide",
+     "SA"
+    ],
+    [
+     2,
+     "Glenelg",
+     "Adelaide",
+     "SA"
+    ],
+    [
+     3,
+     "Marion",
+     "Adelaide",
+     "SA"
+    ]
+   ]
+  },
+  "q2": {
+   "columns": [
+    "product_id",
+    "product_name",
+    "category",
+    "unit_price"
+   ],
+   "rows": [
+    [
+     2,
+     "Smart watch",
+     "Electronics",
+     249
+    ],
+    [
+     3,
+     "Bluetooth speaker",
+     "Electronics",
+     129
+    ],
+    [
+     6,
+     "Noise-cancelling headphones",
+     "Electronics",
+     349
+    ]
+   ]
+  },
+  "q3": {
+   "columns": [
+    "order_id",
+    "order_date",
+    "customer_id",
+    "store_id",
+    "product_id",
+    "quantity",
+    "total"
+   ],
+   "rows": [
+    [
+     10447,
+     "2026-11-02",
+     277,
+     1,
+     1,
+     2,
+     178
+    ],
+    [
+     10449,
+     "2026-11-03",
+     138,
+     1,
+     30,
+     1,
+     79
+    ],
+    [
+     10468,
+     "2026-11-04",
+     192,
+     1,
+     21,
+     1,
+     4.5
+    ],
+    [
+     10472,
+     "2026-11-04",
+     127,
+     1,
+     6,
+     2,
+     698
+    ],
+    [
+     10478,
+     "2026-11-05",
+     214,
+     1,
+     20,
+     1,
+     14
+    ],
+    [
+     10486,
+     "2026-11-05",
+     80,
+     1,
+     19,
+     2,
+     19.9
+    ],
+    [
+     10516,
+     "2026-11-07",
+     72,
+     1,
+     3,
+     1,
+     129
+    ],
+    [
+     10517,
+     "2026-11-07",
+     4,
+     1,
+     19,
+     1,
+     9.95
+    ],
+    [
+     10546,
+     "2026-11-09",
+     277,
+     1,
+     16,
+     1,
+     18.5
+    ],
+    [
+     10550,
+     "2026-11-10",
+     138,
+     1,
+     11,
+     2,
+     398
+    ],
+    [
+     10552,
+     "2026-11-10",
+     265,
+     1,
+     19,
+     1,
+     9.95
+    ],
+    [
+     10584,
+     "2026-11-13",
+     270,
+     1,
+     13,
+     3,
+     105
+    ],
+    [
+     10585,
+     "2026-11-13",
+     66,
+     1,
+     38,
+     3,
+     28.5
+    ],
+    [
+     10595,
+     "2026-11-13",
+     4,
+     1,
+     14,
+     1,
+     149
+    ],
+    [
+     10602,
+     "2026-11-13",
+     265,
+     1,
+     6,
+     1,
+     349
+    ],
+    [
+     10614,
+     "2026-11-15",
+     223,
+     1,
+     29,
+     1,
+     25
+    ],
+    [
+     10615,
+     "2026-11-15",
+     37,
+     1,
+     37,
+     1,
+     5.95
+    ],
+    [
+     10624,
+     "2026-11-15",
+     68,
+     1,
+     24,
+     1,
+     89
+    ],
+    [
+     10630,
+     "2026-11-16",
+     46,
+     1,
+     37,
+     1,
+     5.95
+    ],
+    [
+     10644,
+     "2026-11-17",
+     235,
+     1,
+     31,
+     1,
+     22
+    ],
+    [
+     10669,
+     "2026-11-18",
+     83,
+     1,
+     16,
+     2,
+     37
+    ],
+    [
+     10673,
+     "2026-11-18",
+     169,
+     1,
+     6,
+     1,
+     349
+    ],
+    [
+     10696,
+     "2026-11-20",
+     55,
+     1,
+     15,
+     1,
+     24.95
+    ],
+    [
+     10731,
+     "2026-11-23",
+     270,
+     1,
+     2,
+     1,
+     249
+    ],
+    [
+     10775,
+     "2026-11-25",
+     75,
+     1,
+     6,
+     1,
+     349
+    ],
+    [
+     10799,
+     "2026-11-27",
+     37,
+     1,
+     25,
+     3,
+     72
+    ],
+    [
+     10812,
+     "2026-11-28",
+     136,
+     1,
+     32,
+     2,
+     118
+    ],
+    [
+     10829,
+     "2026-11-29",
+     39,
+     1,
+     17,
+     1,
+     6.5
+    ],
+    [
+     10846,
+     "2026-11-30",
+     104,
+     1,
+     7,
+     1,
+     39
+    ]
+   ]
+  }
+ }
+}

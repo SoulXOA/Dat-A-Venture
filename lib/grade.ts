@@ -36,6 +36,11 @@ export function grade(key: AnswerKey, rawAnswer: string): GradeResult {
     return { correct: false, feedback: mistake?.feedback ?? "Not quite. Check your working and try again." };
   }
 
+  if (key.type === "sql") {
+    // SQL answers are checked with compareResults in lib/sql-compare.ts.
+    return { correct: false, feedback: "This question needs a SQL query." };
+  }
+
   const accepted = key.accepted.map(normaliseText);
   if (accepted.includes(normaliseText(answer))) return { correct: true, explanation: key.explanation };
   return { correct: false, feedback: "Not quite. Have another look." };

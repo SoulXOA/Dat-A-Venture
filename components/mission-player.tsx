@@ -3,22 +3,25 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { checkAnswer } from "@/app/actions";
+import { checkAnswer, checkSqlAnswer } from "@/app/actions";
 import { company, missionOrder, ranks } from "@/lib/content";
 import type { GradeResult } from "@/lib/grade";
 import { levelFromXp, titleForLevel } from "@/lib/levels";
 import { completeMission, currentRank } from "@/lib/progress";
-import type { Mission } from "@/lib/types";
+import { preloadDatabase, runQuery } from "@/lib/sql-runner";
+import type { Mission, QueryResult } from "@/lib/types";
 import { useProgress } from "@/lib/use-progress";
 import { DataTable } from "./data-table";
 import { PlayerBar } from "./player-bar";
+import { QueryResultTable } from "./query-result";
+import { SchemaPanel } from "./schema-panel";
 import { RichText } from "./rich-text";
 
 type Outcome = {
   xpGained: number;
   isReplay: boolean;
   levelUp: { level: number; title: string } | null;
-  promotion: string | null;
+  promotion: { title: string; message?: string } | null;
 };
 
 const order = missionOrder.map((m) => m.id);
@@ -32,6 +35,8 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
   const [result, setResult] = useState<GradeResult | null>(null);
   const [wrongTries, setWrongTries] = useState(0);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [queryResult, setQueryResult] = useState<QueryResult | null>(null);
+  const [queryError, setQueryError] = useState<string | null>(null);
   const [isChecking, startChecking] = useTransition();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -39,6 +44,12 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
   useEffect(() => {
     if (progress === null) router.replace("/join");
   }, [progress, router]);
+
+  // SQL missions: start downloading SoulMart's database straight away.
+  const hasSql = mission.questions.some((q) => q.type === "sql");
+  useEffect(() => {
+    if (hasSql) preloadDatabase();
+  }, [hasSql]);
 
   // Move keyboard and screen-reader focus to each new question.
   useEffect(() => {
@@ -51,21 +62,55 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
   const isLast = qIndex === mission.questions.length - 1;
   const nextMissionId = order[order.indexOf(mission.id) + 1];
 
+  // SQL: run the query in the browser and show the result. Returns it, or null on an error.
+  async function run(): Promise<QueryResult | null> {
+    const outcome = await runQuery(answer);
+    if (!outcome.ok) {
+      setQueryResult(null);
+      setQueryError(outcome.error);
+      return null;
+    }
+    setQueryError(null);
+    setQueryResult(outcome.result);
+    return outcome.result;
+  }
+
   function submit(event: React.FormEvent) {
     event.preventDefault();
     if (!answer.trim() || isChecking) return;
     startChecking(async () => {
-      const graded = await checkAnswer(mission.id, question.id, answer);
+      let graded: GradeResult;
+      if (question.type === "sql") {
+        const ran = await run();
+        if (!ran) {
+          setResult(null);
+          setWrongTries((n) => n + 1);
+          return;
+        }
+        graded = await checkSqlAnswer(mission.id, question.id, ran);
+      } else {
+        graded = await checkAnswer(mission.id, question.id, answer);
+      }
       setResult(graded);
       if (!graded.correct) setWrongTries((n) => n + 1);
     });
   }
 
+  function onCtrlEnter(event: React.KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      event.currentTarget.form?.requestSubmit();
+    }
+  }
+
   function next() {
     if (!progress) return;
     if (!isLast) {
+      const nextQuestion = mission.questions[qIndex + 1];
       setQIndex(qIndex + 1);
-      setAnswer("");
+      setAnswer(nextQuestion.starter ?? "");
+      setQueryResult(null);
+      setQueryError(null);
       setResult(null);
       setWrongTries(0);
       return;
@@ -78,7 +123,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
       xpGained: done.xpGained,
       isReplay: done.isReplay,
       levelUp: after.level > before.level ? { level: after.level, title: titleForLevel(after.level) } : null,
-      promotion: after.rank !== before.rank ? after.rank : null,
+      promotion: after.rank !== before.rank ? { title: after.rank, message: ranks.find((r) => r.title === after.rank)?.message } : null,
     });
   }
 
@@ -108,7 +153,10 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
           )}
           {outcome.promotion && (
             <p className="mt-3 rounded-xl bg-ink p-4 font-semibold text-white">
-              {company.manager}: &ldquo;Great work. You&apos;re promoted to {outcome.promotion}!&rdquo;
+              <span className="block text-sm uppercase tracking-widest text-sky">Promoted: {outcome.promotion.title}</span>
+              <span className="mt-1 block">
+                {company.manager}: &ldquo;{outcome.promotion.message ?? `Great work. You're promoted to ${outcome.promotion.title}!`}&rdquo;
+              </span>
             </p>
           )}
           <div className="mt-6 flex flex-wrap gap-3">
@@ -140,9 +188,14 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
             ))}
           </div>
           {mission.data && <DataTable data={mission.data} />}
+          {mission.moreData?.map((table) => <DataTable key={table.caption} data={table} />)}
+          {mission.tables && <SchemaPanel tables={mission.tables} />}
           <button
             type="button"
-            onClick={() => setStarted(true)}
+            onClick={() => {
+              setAnswer(mission.questions[0].starter ?? "");
+              setStarted(true);
+            }}
             className="rounded-full bg-ember px-6 py-3 font-semibold text-white"
           >
             Start the challenge
@@ -151,6 +204,8 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
       ) : (
         <section aria-label="Challenge" className="mt-6 space-y-6">
           {mission.data && <DataTable data={mission.data} />}
+          {mission.moreData?.map((table) => <DataTable key={table.caption} data={table} />)}
+          {question.type === "sql" && mission.tables && <SchemaPanel tables={mission.tables} />}
           <form onSubmit={submit} className="rounded-2xl bg-white p-6 ring-1 ring-ink/10">
             <p className="text-sm text-ink/70">
               Question {qIndex + 1} of {mission.questions.length}
@@ -179,6 +234,43 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
                   </label>
                 ))}
               </fieldset>
+            ) : question.type === "sql" ? (
+              <div className="mt-4">
+                <label htmlFor="answer" className="text-sm font-semibold">
+                  Your SQL query
+                </label>
+                <textarea
+                  id="answer"
+                  rows={5}
+                  spellCheck={false}
+                  autoCapitalize="off"
+                  autoComplete="off"
+                  value={answer}
+                  onChange={(e) => setAnswer(e.target.value)}
+                  onKeyDown={onCtrlEnter}
+                  readOnly={result?.correct}
+                  className="mt-1 block w-full rounded-xl bg-ink p-4 font-mono text-sm text-white ring-1 ring-ink/25 focus:ring-2 focus:ring-sky focus:outline-none"
+                />
+                <p className="mt-1 text-xs text-ink/60">Tip: press Ctrl + Enter to check.</p>
+                {!result?.correct && (
+                  <button
+                    type="button"
+                    onClick={() => startChecking(async () => void (await run()))}
+                    disabled={!answer.trim() || isChecking}
+                    className="mt-3 rounded-full px-5 py-2 text-sm font-semibold ring-1 ring-ink/25 disabled:opacity-50"
+                  >
+                    Run without checking
+                  </button>
+                )}
+                <div className="mt-4">
+                  {queryError && (
+                    <p className="rounded-xl bg-orange-50 p-3 text-sm ring-1 ring-ember/40">
+                      <strong>SQL error:</strong> {queryError}
+                    </p>
+                  )}
+                  {queryResult && <QueryResultTable result={queryResult} />}
+                </div>
+              </div>
             ) : (
               <div className="mt-4">
                 <label htmlFor="answer" className="text-sm font-semibold">
@@ -198,6 +290,11 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
             )}
 
             <div aria-live="polite" className="mt-4">
+              {!result && queryError && wrongTries >= 1 && (
+                <p className="text-sm">
+                  <strong>Hint:</strong> {question.hint}
+                </p>
+              )}
               {result?.correct === true && (
                 <div className="rounded-xl bg-green-50 p-4 ring-1 ring-green-700/30">
                   <p className="font-semibold text-green-800">✓ Correct</p>

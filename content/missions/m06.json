@@ -1,0 +1,38 @@
+{
+  "id": "m06",
+  "title": "The Adelaide Mystery",
+  "tier": 2,
+  "skills": ["sql-where"],
+  "scenario": "Something's going on in Adelaide. The numbers there feel off, but nobody has looked closely. Before we dig in, I need you to pull out just the Adelaide data, without the rest of the country getting in the way.",
+  "objective": "Filter rows with WHERE, using =, >, >= and AND.",
+  "explanation": [
+    "**WHERE** keeps only the rows that match a condition. It goes after FROM: `SELECT * FROM stores WHERE state = 'SA'`.",
+    "Text goes in **single quotes** and must match exactly: `'Adelaide'`, not `'adelaide'`. Numbers don't need quotes: `WHERE unit_price > 100`.",
+    "Comparisons: `=` equal, `>` more than, `<` less than, `>=` at least, `<=` at most. Join two conditions with **AND** when both must be true.",
+    "Dates in this database are written as text like `'2026-11-01'` (year-month-day), so `order_date >= '2026-11-01'` means \"on or after 1 November\"."
+  ],
+  "tables": ["stores", "products", "orders"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "sql",
+      "prompt": "Find SoulMart's stores in the city of Adelaide. Show all columns.",
+      "hint": "SELECT * FROM stores WHERE city = '...'",
+      "starter": "SELECT * FROM stores\nWHERE "
+    },
+    {
+      "id": "q2",
+      "type": "sql",
+      "prompt": "Show all Electronics products that cost more than $100. Show all columns.",
+      "hint": "Two conditions joined with AND: one on category, one on unit_price.",
+      "starter": "SELECT * FROM products\nWHERE "
+    },
+    {
+      "id": "q3",
+      "type": "sql",
+      "prompt": "Show all orders from the Adelaide CBD store (store_id 1) placed on or after 1 November 2026. Show all columns.",
+      "hint": "WHERE store_id = 1 AND order_date >= '2026-11-01'",
+      "starter": "SELECT * FROM orders\nWHERE "
+    }
+  ]
+}

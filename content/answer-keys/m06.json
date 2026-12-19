@@ -1,0 +1,17 @@
+{
+  "q1": {
+    "type": "sql",
+    "solution": "SELECT * FROM stores WHERE city = 'Adelaide'",
+    "explanation": "3 stores: Adelaide CBD, Glenelg and Marion. These are the stores in the mystery."
+  },
+  "q2": {
+    "type": "sql",
+    "solution": "SELECT * FROM products WHERE category = 'Electronics' AND unit_price > 100",
+    "explanation": "3 products: the smart watch, the Bluetooth speaker and the noise-cancelling headphones. AND keeps only rows where both conditions are true."
+  },
+  "q3": {
+    "type": "sql",
+    "solution": "SELECT * FROM orders WHERE store_id = 1 AND order_date >= '2026-11-01'",
+    "explanation": "These are Adelaide CBD's November orders. Keep them in mind: you'll compare them with October in the boss battle."
+  }
+}

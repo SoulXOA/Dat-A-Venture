@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { missionOrder, playableMissionIds, getMission } from "@/lib/content";
 import type { AnswerKey } from "@/lib/types";
 
+const sqlExpected = JSON.parse(readFileSync(new URL("../content/answer-keys/sql-expected.json", import.meta.url), "utf8"));
 const read = (path: string) => JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), "utf8"));
 
 describe("content", () => {
@@ -34,6 +35,10 @@ describe("content", () => {
           const key = keys[question.id];
           expect(key.type).toBe(question.type);
           expect(question.hint.length).toBeGreaterThan(0);
+          if (key.type === "sql") {
+            expect(sqlExpected[id]?.[question.id], "run npm run data:expected").toBeDefined();
+            expect(mission.tables?.length).toBeGreaterThan(0);
+          }
           if (key.type === "choice") {
             const optionIds = question.options!.map((o) => o.id);
             expect(optionIds).toContain(key.correct);

@@ -1,0 +1,76 @@
+{
+  "id": "m03",
+  "title": "The Missing Records",
+  "tier": 1,
+  "skills": ["data-quality", "missing-values", "duplicates"],
+  "scenario": "Finance and Sales gave me two different totals for last week, and nobody knows why. I pulled this export from our store system. Before anyone adds anything up, check it for problems.",
+  "objective": "Spot missing values and duplicate records, and decide what to do about them.",
+  "explanation": [
+    "Real data is messy. Two of the most common problems are **missing values** (an empty cell, called a **blank** in Excel and **NULL** in a database) and **duplicates** (the same record appearing more than once).",
+    "Both change your answers. A duplicate order gets counted and added twice, so totals come out too high. A blank total gets skipped, so totals come out too low. That's often why two teams' reports disagree.",
+    "Analysts check data **before** they analyse it. In Excel, filtering for (Blanks) and Data → Remove Duplicates help. And when a value is missing, don't guess: find out why, and say so in your report."
+  ],
+  "data": {
+    "caption": "Store system export, 5–6 Nov 2026",
+    "columns": ["order_id", "order_date", "store", "product", "total"],
+    "rows": [
+      ["3001", "2026-11-05", "Glenelg", "Desk lamp", "$45.00"],
+      ["3002", "2026-11-05", "Glenelg", "", "$19.00"],
+      ["3003", "2026-11-05", "Marion", "Yoga mat", "$29.95"],
+      ["3003", "2026-11-05", "Marion", "Yoga mat", "$29.95"],
+      ["3004", "", "Glenelg", "Hoodie", "$59.00"],
+      ["3005", "2026-11-06", "Marion", "Honey 500g", ""],
+      ["3006", "2026-11-06", "Adelaide CBD", "Rain jacket", "$119.00"]
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "number",
+      "prompt": "How many rows have at least one missing value?",
+      "hint": "Go along each row and look for an empty cell. Check every column, including date and total."
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "prompt": "Which order appears twice?",
+      "options": [
+        { "id": "a", "label": "3001" },
+        { "id": "b", "label": "3002" },
+        { "id": "c", "label": "3003" },
+        { "id": "d", "label": "3006" }
+      ],
+      "hint": "order_id should be unique: each order gets its own number. Look for a number that repeats."
+    },
+    {
+      "id": "q3",
+      "type": "choice",
+      "prompt": "Both copies of that order are identical. What should you do?",
+      "options": [
+        { "id": "a", "label": "Delete both copies" },
+        { "id": "b", "label": "Keep one copy and remove the other" },
+        { "id": "c", "label": "Keep both, it's what the system exported" },
+        { "id": "d", "label": "Give the second copy a new order_id" }
+      ],
+      "hint": "The order really happened, once."
+    },
+    {
+      "id": "q4",
+      "type": "number",
+      "prompt": "After removing the duplicate, how many orders are there?",
+      "hint": "Count the different order_id values."
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "prompt": "Order 3005 has no total. What's the best first step?",
+      "options": [
+        { "id": "a", "label": "Enter $0 so the column is complete" },
+        { "id": "b", "label": "Delete the row and say nothing" },
+        { "id": "c", "label": "Check the source (or ask the store) and flag it in your report" },
+        { "id": "d", "label": "Fill it with the average of the other totals" }
+      ],
+      "hint": "Which option keeps the numbers honest?"
+    }
+  ]
+}

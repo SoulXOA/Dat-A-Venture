@@ -17,11 +17,13 @@
       },
       {
         "title": "Junior Data Analyst",
-        "unlockedBy": "m04"
+        "unlockedBy": "m04",
+        "message": "You've earned it. From today you're a Junior Data Analyst, and I've given you access to our database. Time to learn SQL."
       },
       {
         "title": "Data Analyst",
-        "unlockedBy": "boss01"
+        "unlockedBy": "boss01",
+        "message": "You found what everyone else missed. Welcome to the team as a Data Analyst."
       }
     ],
     "startingRank": "Data Intern"
