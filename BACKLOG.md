@@ -20,7 +20,7 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B09 | P1 | XP, level and replay-without-XP | Criteria 7–9 |
 | B10 | P1 | Missions 1–2 written and approved by Soul | Playable on live URL |
 
-## Milestone 2: Data and SQL (22–24 Dec) ✅ built 19 Dec, in review
+## Milestone 2: Data and SQL (22–24 Dec) ✅ done 19 Dec
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B11 | P1 | Python script that generates the SoulMart extract (fixed seed, Adelaide drop built in) | CSVs + SQL file committed |
@@ -30,7 +30,7 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B15 | P1 | Promotion to Junior Data Analyst after Mission 4 | Promotion card shown |
 | B16 | P1 | Missions 5–6 (SELECT, WHERE) | Playable |
 
-## Milestone 3: Rest of Chapter 1 (26–28 Dec)
+## Milestone 3: Rest of Chapter 1 (26–28 Dec) ✅ built 19 Dec, in review
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B17 | P1 | Missions 7–10 (ORDER BY/LIMIT, GROUP BY/SUM, JOIN, LEFT JOIN/NULL) | Playable |

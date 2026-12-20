@@ -1,0 +1,54 @@
+{
+  "id": "m10",
+  "title": "The Missing Orders",
+  "tier": 3,
+  "skills": ["sql-left-join", "sql-null"],
+  "scenario": "Marketing wants to win back customers who signed up but never bought anything. Our usual JOIN reports can't see them, because there's nothing to match. Find them for me.",
+  "objective": "Use LEFT JOIN and IS NULL to find rows with no match.",
+  "explanation": [
+    "A plain JOIN only keeps rows that match in **both** tables. A customer with no orders has nothing to match, so they quietly disappear from the result.",
+    "A **LEFT JOIN** keeps **every** row from the first (left) table, matched or not: `FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id`.",
+    "Where there's no match, the columns from the right table are filled with **NULL**, meaning \"no value\". You met missing values in Mission 3: NULL is how a database shows them.",
+    "To find the unmatched rows, filter with `WHERE o.order_id IS NULL`. Always write `IS NULL`, not `= NULL`, because nothing is ever equal to NULL, not even NULL."
+  ],
+  "tables": ["customers", "orders"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "prompt": "What's the difference between JOIN and LEFT JOIN?",
+      "options": [
+        { "id": "a", "label": "There is none; LEFT is just a style choice" },
+        { "id": "b", "label": "LEFT JOIN keeps every row from the left table, even with no match" },
+        { "id": "c", "label": "LEFT JOIN only keeps rows with no match" },
+        { "id": "d", "label": "LEFT JOIN sorts the result from left to right" }
+      ],
+      "hint": "Think about what happens to a customer who never ordered."
+    },
+    {
+      "id": "q2",
+      "type": "sql",
+      "prompt": "Find the customers who have never placed an order. Show all the customer columns (customer_id, first_name, city, state, joined_date).",
+      "hint": "LEFT JOIN orders onto customers, then keep the rows WHERE o.order_id IS NULL. Use SELECT c.* to show only the customer columns.",
+      "starter": "SELECT c.*\nFROM customers c\nLEFT JOIN orders o ON "
+    },
+    {
+      "id": "q3",
+      "type": "number",
+      "prompt": "How many customers have never ordered?",
+      "hint": "Count the rows your last query returned (it's shown above the result table), or wrap it in COUNT(*)."
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "prompt": "Why should you write IS NULL instead of = NULL?",
+      "options": [
+        { "id": "a", "label": "= NULL is slower" },
+        { "id": "b", "label": "NULL means \"no value\", so nothing equals it, and = NULL never matches" },
+        { "id": "c", "label": "IS NULL is just more polite" },
+        { "id": "d", "label": "= NULL deletes the rows" }
+      ],
+      "hint": "Can an unknown value be equal to anything?"
+    }
+  ]
+}

@@ -48,7 +48,8 @@ export function compareResults(
   if (submitted.rows.length === 0 && expected.rows.length > 0) {
     return {
       correct: false,
-      feedback: "Your query returned no rows. Check your WHERE: text in quotes must match exactly, including capital letters.",
+      feedback:
+        "Your query returned no rows, so your WHERE condition is too strict. Text in quotes must match exactly, including capital letters.",
     };
   }
   if (submitted.columns.length !== expected.columns.length) {
@@ -60,7 +61,7 @@ export function compareResults(
   if (submitted.rows.length !== expected.rows.length) {
     return {
       correct: false,
-      feedback: `Your result has ${submitted.rows.length} row${submitted.rows.length === 1 ? "" : "s"}, but the answer has ${expected.rows.length}. Check your FROM and WHERE.`,
+      feedback: `Your result has ${submitted.rows.length} row${submitted.rows.length === 1 ? "" : "s"}, but the answer has ${expected.rows.length}. Check how you filter (WHERE), group (GROUP BY) or limit (LIMIT) the rows.`,
     };
   }
   const mine = submitted.rows.map(rowKey);

@@ -1,0 +1,22 @@
+{
+  "q1": {
+    "type": "sql",
+    "solution": "SELECT orders.order_id, stores.store_name FROM orders JOIN stores ON orders.store_id = stores.store_id",
+    "explanation": "Every order now shows a store name instead of a number. That's a JOIN: a lookup for every row at once."
+  },
+  "q2": {
+    "type": "sql",
+    "solution": "SELECT s.city, SUM(o.total) FROM orders o JOIN stores s ON o.store_id = s.store_id GROUP BY s.city",
+    "explanation": "One row per city. JOIN first to get the city, then GROUP BY it. You just combined two tables and summarised them in one query."
+  },
+  "q3": {
+    "type": "choice",
+    "correct": "d",
+    "wrongFeedback": {
+      "a": "Adelaide is close behind, but not first. Sort your result with ORDER BY to check.",
+      "b": "Melbourne is second. Sort your result with ORDER BY to check.",
+      "c": "Perth is further down. Sort your result with ORDER BY to check."
+    },
+    "explanation": "Sydney earned the most, with five stores. Adelaide has only three stores but is right behind it, which is why the drop there matters so much."
+  }
+}

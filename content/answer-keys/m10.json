@@ -1,0 +1,32 @@
+{
+  "q1": {
+    "type": "choice",
+    "correct": "b",
+    "wrongFeedback": {
+      "a": "They give different results when some rows have no match. That's the whole point of this mission.",
+      "c": "LEFT JOIN keeps the matched rows too. Adding WHERE ... IS NULL is what keeps only the unmatched ones.",
+      "d": "Joins don't sort anything. \"Left\" means the first table, the one before LEFT JOIN."
+    },
+    "explanation": "LEFT JOIN keeps every row from the left table and fills in NULL where there's no match."
+  },
+  "q2": {
+    "type": "sql",
+    "solution": "SELECT c.* FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_id IS NULL",
+    "explanation": "These customers signed up but never bought anything. A plain JOIN would never have shown them."
+  },
+  "q3": {
+    "type": "number",
+    "correct": 38,
+    "explanation": "38 of 300 customers (about 13%) have never ordered. That's a clear, measurable target for a marketing campaign."
+  },
+  "q4": {
+    "type": "choice",
+    "correct": "b",
+    "wrongFeedback": {
+      "a": "It isn't about speed: = NULL gives the wrong answer (no rows at all).",
+      "c": "SQL doesn't mind manners! = NULL simply never matches.",
+      "d": "A SELECT never deletes anything. = NULL just matches nothing."
+    },
+    "explanation": "NULL means \"unknown\", and an unknown is never equal to anything, so = NULL matches no rows. IS NULL is the special test for missing values."
+  }
+}

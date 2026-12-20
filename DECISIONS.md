@@ -4,6 +4,7 @@ Architecture and product decisions, newest first. Each one says what we chose, w
 
 | # | Date | Decision | Why | Revisit when |
 | --- | --- | --- | --- | --- |
+| D21 | 20 Dec 2026 | After 3 wrong tries a question offers "Show answer". Revealed questions earn no XP: a play earns mission XP × (questions solved ÷ questions). A replay can earn back the missing XP, never more than the mission's total | Soul: players stuck on a SQL question need a way forward, without being rewarded for it | Accounts arrive (Milestone 4): track reveals on the server |
 | D20 | 19 Dec 2026 | The sql.js WebAssembly file is committed in `public/` (copied from `node_modules/sql.js/dist/`) | Works the same on Vercel and Soul's PC with no extra build step | sql.js is upgraded: copy the new file |
 | D19 | 19 Dec 2026 | SQL answers: each solution's result is precomputed into `content/answer-keys/sql-expected.json` (`npm run data:expected`); a test fails if it's stale. Comparison ignores column names, column order and (unless `ordered`) row order | The server never runs SQL; any correct query passes | ORDER BY missions (set `ordered: true`) |
 | D18 | 18 Dec 2026 | All missions are open from the start; the map highlights the recommended next one. XP still once per mission; promotions still come from Mission 4 and the boss | Soul: experienced players should be able to jump straight to Mission 6, 9 or the boss. Simpler than a placement test (brief §22) | Playtesters skip lessons and get lost |

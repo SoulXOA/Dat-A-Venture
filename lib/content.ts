@@ -9,6 +9,10 @@ import m03 from "@/content/missions/m03.json";
 import m04 from "@/content/missions/m04.json";
 import m05 from "@/content/missions/m05.json";
 import m06 from "@/content/missions/m06.json";
+import m07 from "@/content/missions/m07.json";
+import m08 from "@/content/missions/m08.json";
+import m09 from "@/content/missions/m09.json";
+import m10 from "@/content/missions/m10.json";
 import schema from "@/content/soulmart-schema.json";
 import type { Mission, MissionSummary, Rank } from "./types";
 
@@ -24,6 +28,10 @@ const missions: Record<string, Mission> = {
   m04: m04 as Mission,
   m05: m05 as Mission,
   m06: m06 as Mission,
+  m07: m07 as Mission,
+  m08: m08 as Mission,
+  m09: m09 as Mission,
+  m10: m10 as Mission,
 };
 
 /** The SoulMart database tables and their columns, shown beside SQL questions. */

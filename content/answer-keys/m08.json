@@ -1,0 +1,27 @@
+{
+  "q1": {
+    "type": "sql",
+    "solution": "SELECT category, COUNT(*) FROM products GROUP BY category",
+    "explanation": "6 categories, with 6 or 7 products each. COUNT(*) counts the rows in each group."
+  },
+  "q2": {
+    "type": "sql",
+    "solution": "SELECT store_id, SUM(total) FROM orders GROUP BY store_id",
+    "explanation": "One row per store, 25 in all, each with its total revenue. One query instead of a day of copying and pasting."
+  },
+  "q3": {
+    "type": "sql",
+    "solution": "SELECT store_id, SUM(total) FROM orders GROUP BY store_id ORDER BY SUM(total) DESC LIMIT 1",
+    "explanation": "Store 3, Marion in Adelaide, earned the most. Interesting, given the Adelaide mystery: Adelaide's stores are busy, so a drop there really hurts."
+  },
+  "q4": {
+    "type": "choice",
+    "correct": "b",
+    "wrongFeedback": {
+      "a": "Conditional formatting colours cells; it doesn't summarise them.",
+      "c": "Freeze panes keeps headers visible while you scroll.",
+      "d": "Spell check fixes typos, not totals."
+    },
+    "explanation": "A PivotTable groups rows and totals them, just like GROUP BY with SUM. Same idea, different tool."
+  }
+}

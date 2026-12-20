@@ -15,26 +15,44 @@ export function newProgress(name: string, careerId: string): Progress {
 }
 
 /**
- * Marks a mission complete. XP is only given the first time (brief §5):
- * replaying a mission is practice, so the XP doesn't change.
+ * XP earned for one play of a mission. Questions where the player used
+ * "Show answer" earn nothing, so the mission's XP is shared out over the
+ * questions they solved themselves (DECISIONS.md D21).
+ */
+export function earnedXp(missionXp: number, questionCount: number, revealedCount: number): number {
+  if (questionCount <= 0) return 0;
+  const solved = Math.max(0, questionCount - revealedCount);
+  return Math.floor((missionXp * solved) / questionCount);
+}
+
+/**
+ * Marks a mission complete and adds XP. A mission never pays more than its
+ * full XP in total (brief §5): replays are practice, but a replay can earn
+ * back XP that was missed by using "Show answer" the first time.
  */
 export function completeMission(
   progress: Progress,
   missionId: string,
-  xp: number,
+  earned: number,
   now: Date = new Date(),
 ): { progress: Progress; xpGained: number; isReplay: boolean } {
-  if (progress.completed[missionId]) {
+  const previous = progress.completed[missionId];
+  const alreadyAwarded = previous?.xpAwarded ?? 0;
+  const xpGained = Math.max(0, earned - alreadyAwarded);
+  if (previous && xpGained === 0) {
     return { progress, xpGained: 0, isReplay: true };
   }
   return {
     progress: {
       ...progress,
-      xp: progress.xp + xp,
-      completed: { ...progress.completed, [missionId]: { completedAt: now.toISOString(), xpAwarded: xp } },
+      xp: progress.xp + xpGained,
+      completed: {
+        ...progress.completed,
+        [missionId]: { completedAt: previous?.completedAt ?? now.toISOString(), xpAwarded: alreadyAwarded + xpGained },
+      },
     },
-    xpGained: xp,
-    isReplay: false,
+    xpGained,
+    isReplay: Boolean(previous),
   };
 }
 

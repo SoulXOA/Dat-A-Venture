@@ -7,6 +7,10 @@ import m03 from "@/content/answer-keys/m03.json";
 import m04 from "@/content/answer-keys/m04.json";
 import m05 from "@/content/answer-keys/m05.json";
 import m06 from "@/content/answer-keys/m06.json";
+import m07 from "@/content/answer-keys/m07.json";
+import m08 from "@/content/answer-keys/m08.json";
+import m09 from "@/content/answer-keys/m09.json";
+import m10 from "@/content/answer-keys/m10.json";
 import sqlExpected from "@/content/answer-keys/sql-expected.json";
 import type { AnswerKey, QueryResult } from "@/lib/types";
 
@@ -17,6 +21,10 @@ const keys: Record<string, Record<string, AnswerKey>> = {
   m04: m04 as Record<string, AnswerKey>,
   m05: m05 as Record<string, AnswerKey>,
   m06: m06 as Record<string, AnswerKey>,
+  m07: m07 as Record<string, AnswerKey>,
+  m08: m08 as Record<string, AnswerKey>,
+  m09: m09 as Record<string, AnswerKey>,
+  m10: m10 as Record<string, AnswerKey>,
 };
 
 export function getAnswerKey(missionId: string, questionId: string): AnswerKey | undefined {
