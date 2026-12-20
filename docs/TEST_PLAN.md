@@ -65,6 +65,7 @@ Tick each box when it's done on https://analyst-quest-rose.vercel.app, then comm
 - [ ] Delete a test account → it can't log in again
 
 ## Known issues at v0.1
+- Before release: remove the temporary "Start over from the intro (test)" link (BACKLOG B39).
 - No "Forgot password?" yet.
 - Supabase's built-in email sends only a few emails an hour: fine for a small beta.
 - Streak days use Adelaide time for everyone.
