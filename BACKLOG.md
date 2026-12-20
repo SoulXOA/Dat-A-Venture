@@ -51,7 +51,6 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B36 | P2 | Staff badge, walk to desk, sit, camera into the screen → journey map | Lands on /map |
 | B37 | P2 | Reduced motion, keyboard-only and no-3D fallback | Checked in the browser |
 | B38 | P2 | Realistic Mixamo people and moves (D30) | Under 3 MB, loads only on /intro |
-| B39 | P1 | **Remove before v0.1:** the temporary "Start over from the intro (test)" link on the landing page (`components/start-button.tsx`) | Link gone |
 
 ## Milestone 4: Accounts and saved progress (29–31 Dec) ✅ done 20 Dec
 | ID | P | Item | Done when |
