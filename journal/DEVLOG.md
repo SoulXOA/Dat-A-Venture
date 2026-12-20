@@ -34,3 +34,13 @@ Deployed it live on Vercel: https://analyst-quest-rose.vercel.app/
 **How I feel:** nervous at first, because this was unfamiliar territory. When the app ran locally and then went live, I felt genuinely excited and proud of myself.
 
 **Tomorrow:** Sketch the 5 main screens.
+
+## Day 2 — 19 Dec 2026: Relearning SQL while building
+
+**What I learned:** I'm relearning SQL from beginner to advanced while I build the game. I also wrote a few original questions for the challenges, even though they blend in with the rest.
+
+**What I built/tested:** Missions 1–6 are live, and I've played through all of them. I found a bug: in Missions 5 and 6, pressing "Next question" checked my answer before I had typed anything. I reported it, and it's fixed in the next update.
+
+**How it felt:** It felt great to challenge myself by designing the challenges, not just answering them.
+
+**Next:** Missions 7–10 and the Chapter 1 boss.
