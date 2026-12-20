@@ -1,0 +1,81 @@
+{
+  "id": "boss01",
+  "title": "The Disappearing Revenue",
+  "tier": 4,
+  "skills": ["sql-join", "sql-group-by", "percent-change", "data-storytelling", "correlation-vs-cause"],
+  "scenario": "Emergency meeting. Adelaide's numbers for November look terrible and the regional director wants answers by Friday. Everyone has a theory: the weather, a competitor, the new uniforms. I don't want theories. I want to know what the data actually shows. Use everything you've learned and find out where the revenue went.",
+  "objective": "Investigate a revenue drop with SQL and report only what the evidence supports.",
+  "explanation": [
+    "This is your first real investigation. You'll use **JOIN** (Mission 9), **WHERE** (Mission 6) and **GROUP BY** (Mission 8) together, then turn the numbers into a conclusion.",
+    "Order dates look like `2026-10-04`. To group by month, take the first 7 characters: `substr(o.order_date, 1, 7)` gives `2026-10`. The starter queries already include it.",
+    "You can **GROUP BY two columns** at once, for example `GROUP BY p.category, month`. That gives one row for each category in each month.",
+    "**Percentage change** = (new − old) ÷ old × 100. A negative answer means a fall.",
+    "Most important of all: data can show **where** and **when** something changed. It rarely shows **why** on its own. A good analyst says what the evidence supports, and nothing more."
+  ],
+  "tables": ["stores", "products", "orders"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "sql",
+      "prompt": "Step 1: How big is the problem? Show Adelaide's total revenue for each month: the month and the sum of total.",
+      "hint": "JOIN orders to stores so you can filter WHERE s.city = 'Adelaide', then GROUP BY month.",
+      "starter": "SELECT substr(o.order_date, 1, 7) AS month, SUM(o.total) AS revenue\nFROM orders o\nJOIN stores s ON s.store_id = o.store_id\n"
+    },
+    {
+      "id": "q2",
+      "type": "number",
+      "prompt": "Step 2: By what percentage did Adelaide's revenue fall from October to November? Give a positive whole number (for example, 12 for a 12% fall).",
+      "hint": "(October − November) ÷ October × 100, then round to the nearest whole number."
+    },
+    {
+      "id": "q3",
+      "type": "sql",
+      "prompt": "Step 3: Where did it fall? Show Adelaide's revenue for each product category in each month: category, month and the sum of total.",
+      "hint": "Add a JOIN to products, then GROUP BY p.category, month.",
+      "starter": "SELECT p.category, substr(o.order_date, 1, 7) AS month, SUM(o.total) AS revenue\nFROM orders o\nJOIN stores s ON s.store_id = o.store_id\nJOIN products p ON p.product_id = o.product_id\n"
+    },
+    {
+      "id": "q4",
+      "type": "choice",
+      "prompt": "Looking at your result, which category lost the most revenue in Adelaide from October to November?",
+      "options": [
+        { "id": "a", "label": "Sports" },
+        { "id": "b", "label": "Home" },
+        { "id": "c", "label": "Electronics" },
+        { "id": "d", "label": "Grocery" }
+      ],
+      "hint": "For each category, subtract November from October. Which difference is biggest?"
+    },
+    {
+      "id": "q5",
+      "type": "sql",
+      "prompt": "Step 4: Is it all of Adelaide, or one place? Show each Adelaide store's revenue in each month: store_name, month and the sum of total.",
+      "hint": "Like Step 3, but group by s.store_name instead of category.",
+      "starter": "SELECT s.store_name, substr(o.order_date, 1, 7) AS month, SUM(o.total) AS revenue\nFROM orders o\nJOIN stores s ON s.store_id = o.store_id\n"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "prompt": "Which Adelaide store lost the most revenue?",
+      "options": [
+        { "id": "a", "label": "Adelaide CBD" },
+        { "id": "b", "label": "Glenelg" },
+        { "id": "c", "label": "Marion" },
+        { "id": "d", "label": "All three lost about the same" }
+      ],
+      "hint": "Compare each store's October and November totals."
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "prompt": "Final step: what do you tell the regional director? Choose the conclusion the evidence supports.",
+      "options": [
+        { "id": "a", "label": "A competitor opened near Adelaide CBD and took our Electronics customers." },
+        { "id": "b", "label": "Adelaide revenue fell 18%, mostly from Electronics at the Adelaide CBD store. The data shows where it fell, not why, so we should ask the CBD store what changed in November." },
+        { "id": "c", "label": "SoulMart is losing customers everywhere and needs to cut costs nationally." },
+        { "id": "d", "label": "Electronics are too expensive, so we should cut Electronics prices in every store." }
+      ],
+      "hint": "Which answer only states things your queries actually showed?"
+    }
+  ]
+}

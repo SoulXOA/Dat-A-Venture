@@ -1,0 +1,57 @@
+{
+  "q1": {
+    "type": "sql",
+    "solution": "SELECT substr(o.order_date, 1, 7) AS month, SUM(o.total) AS revenue FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE s.city = 'Adelaide' GROUP BY month",
+    "explanation": "October $6,602.80, November $5,411.85. That's $1,190.95 less in one month."
+  },
+  "q2": {
+    "type": "number",
+    "correct": 18,
+    "tolerance": 0.5,
+    "mistakes": [
+      { "value": -18, "feedback": "Right size, but the question asks for a positive number: an 18% fall is written as 18." },
+      { "value": 22, "feedback": "Close, but you divided by November. Percentage change always divides by the starting value, October." }
+    ],
+    "explanation": "(6,602.80 − 5,411.85) ÷ 6,602.80 × 100 = 18.0%. The 18% decline is real."
+  },
+  "q3": {
+    "type": "sql",
+    "solution": "SELECT p.category, substr(o.order_date, 1, 7) AS month, SUM(o.total) AS revenue FROM orders o JOIN stores s ON s.store_id = o.store_id JOIN products p ON p.product_id = o.product_id WHERE s.city = 'Adelaide' GROUP BY p.category, month",
+    "explanation": "Twelve rows: six categories × two months. Now compare each category's October and November."
+  },
+  "q4": {
+    "type": "choice",
+    "correct": "c",
+    "wrongFeedback": {
+      "a": "Sports fell by about $323. Check Electronics: $2,128 in October, $1,136 in November.",
+      "b": "Home actually grew, from $1,097 to $1,641.",
+      "d": "Grocery fell by about $165, but it's a small category. Look for the biggest drop in dollars."
+    },
+    "explanation": "Electronics fell by $992, from $2,128 to $1,136. That's most of Adelaide's $1,191 drop."
+  },
+  "q5": {
+    "type": "sql",
+    "solution": "SELECT s.store_name, substr(o.order_date, 1, 7) AS month, SUM(o.total) AS revenue FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE s.city = 'Adelaide' GROUP BY s.store_name, month",
+    "explanation": "Six rows: three stores × two months."
+  },
+  "q6": {
+    "type": "choice",
+    "correct": "a",
+    "wrongFeedback": {
+      "b": "Glenelg went up slightly, from $1,350 to $1,459.",
+      "c": "Marion was almost flat: $2,574 in October, $2,620 in November.",
+      "d": "Look again: one store halved while the other two held steady."
+    },
+    "explanation": "Adelaide CBD halved, from $2,679 to $1,332. Glenelg and Marion held steady, so this isn't an Adelaide-wide problem."
+  },
+  "q7": {
+    "type": "choice",
+    "correct": "b",
+    "wrongFeedback": {
+      "a": "That might be true, but nothing in our data shows a competitor. Stating a guess as fact is how bad decisions get made. Say what the data shows, then go and find out why.",
+      "c": "The rest of the country actually grew in November. The fall is in one city, mostly in one store.",
+      "d": "The data shows where sales fell, not why. Prices didn't change, and Electronics sold well in other cities. Cutting prices everywhere would be acting on a guess."
+    },
+    "explanation": "That's an analyst's answer: the size of the problem (18%), where it is (Electronics at Adelaide CBD), and an honest next step. Maybe the Electronics section was being refitted, or a key staff member left. The data can't say, so you ask."
+  }
+}

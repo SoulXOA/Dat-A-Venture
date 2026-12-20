@@ -39,6 +39,14 @@ Supabase's built-in email sends only a few emails an hour, which is fine for tes
 3. Confirm your email, and you land on your map with Mission 1's 10 XP.
 4. In Supabase, **Table Editor → reward_transactions** shows one row of 10.
 
+## Later database scripts
+Each new file in [`supabase/migrations/`](../supabase/migrations/) is run once, in date order, the same way as step 1: SQL Editor, New query, paste, Run.
+
+| File | What it adds | Run? |
+| --- | --- | --- |
+| `20261220000000_accounts_and_progress.sql` | Accounts, plays, XP | ✅ done 20 Dec |
+| `20261221000000_streaks.sql` | Daily streak, Daily Practice | Before merging Milestone 5 |
+
 ## On your PC (optional)
 Create a file called `.env.local` in the project folder (it's ignored by Git) with:
 ```
