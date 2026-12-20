@@ -36,14 +36,14 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B17 | P1 | Missions 7–10 (ORDER BY/LIMIT, GROUP BY/SUM, JOIN, LEFT JOIN/NULL) | Playable |
 | B18 | P1 | Responsive check at 375 px and keyboard-only pass | Criteria 10 |
 
-## Extra: character, career goal and job offers (Soul's request, 20 Dec) 🔍 in review
+## Extra: character, career goal and job offers (Soul's request, 20 Dec) ✅ done 20 Dec
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B31 | P2 | Intern character (Woman/Man), landing scene, walking path on the map | Playable, still usable with reduced motion |
 | B32 | P2 | "Where do you want to reach on the ladder?" at the start | Goal shown in the player bar |
 | B33 | P2 | Job offer page with Guided / Standard / Stretch contracts at every promotion (D22) | Hints and Show answer follow the contract |
 
-## Milestone 4: Accounts and saved progress (29–31 Dec)
+## Milestone 4: Accounts and saved progress (29–31 Dec) 🔍 built 20 Dec, in review
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B19 | P2 | Supabase project, migrations for the 7 tables, Row Level Security | Migration files in repo |
@@ -71,6 +71,8 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 - More story between missions (Sarah's messages)
 
 ## After v0.1 (4 Jan)
+- Password reset ("Forgot password?")
+- Custom email service for sign-up emails (Supabase's built-in one sends only a few an hour)
 - Harder question sets for Standard and Stretch contracts, on top of less help (Soul's choice, D22)
 - Admin page of event counts
 

@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
+import { completePlay, startPlay } from "@/app/account-actions";
 import { checkAnswer, checkSqlAnswer, revealAnswer } from "@/app/actions";
 import { company, contracts, missionOrder, ranks } from "@/lib/content";
 import type { GradeResult } from "@/lib/grade";
 import { levelFromXp, titleForLevel } from "@/lib/levels";
-import { completeMission, contractFor, currentRank, earnedXp } from "@/lib/progress";
+import { completeMission, contractFor, currentRank, earnedXp, GUEST_MISSIONS, type Progress } from "@/lib/progress";
 import { preloadDatabase, runQuery } from "@/lib/sql-runner";
 import type { Mission, QueryResult } from "@/lib/types";
-import { useProgress } from "@/lib/use-progress";
+import { setAccountProgress, useAccount, useProgress } from "@/lib/use-progress";
 import { DataTable } from "./data-table";
 import { PlayerBar } from "./player-bar";
 import { QueryResultTable } from "./query-result";
@@ -31,7 +32,12 @@ const order = missionOrder.map((m) => m.id);
 export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number }) {
   const router = useRouter();
   const [progress, save] = useProgress();
+  const account = useAccount();
+  const signedIn = account?.signedIn === true;
   const [started, setStarted] = useState(false);
+  // Signed-in players: the server's id for this run through the mission.
+  const [playId, setPlayId] = useState<string | undefined>(undefined);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [qIndex, setQIndex] = useState(0);
   const [answer, setAnswer] = useState("");
   const [result, setResult] = useState<GradeResult | null>(null);
@@ -97,9 +103,9 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
           setWrongTries((n) => n + 1);
           return;
         }
-        graded = await checkSqlAnswer(mission.id, question.id, ran);
+        graded = await checkSqlAnswer(mission.id, question.id, ran, playId);
       } else {
-        graded = await checkAnswer(mission.id, question.id, answer);
+        graded = await checkAnswer(mission.id, question.id, answer, playId);
       }
       setResult(graded);
       if (!graded.correct) setWrongTries((n) => n + 1);
@@ -108,7 +114,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
 
   function showAnswer() {
     startChecking(async () => {
-      const answerKey = await revealAnswer(mission.id, question.id);
+      const answerKey = await revealAnswer(mission.id, question.id, playId);
       if (!answerKey.ok) return;
       setRevealed((list) => (list.includes(qIndex) ? list : [...list, qIndex]));
       setResult(null);
@@ -145,20 +151,62 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
       setShownAnswer(null);
       return;
     }
-    const before = { level: levelFromXp(progress.xp), rank: currentRank(ranks, progress) };
+    const before = progress;
+    const finish = (after: Progress, xpGained: number, isReplay: boolean, earned: number) => {
+      const levelBefore = levelFromXp(before.xp);
+      const levelAfter = levelFromXp(after.xp);
+      const rankBefore = currentRank(ranks, before);
+      const rankAfter = currentRank(ranks, after);
+      setOutcome({
+        xpGained,
+        isReplay,
+        earned,
+        revealedCount: revealed.length,
+        levelUp: levelAfter > levelBefore ? { level: levelAfter, title: titleForLevel(levelAfter) } : null,
+        promotion: rankAfter !== rankBefore ? { title: rankAfter, message: ranks.find((r) => r.title === rankAfter)?.message } : null,
+      });
+    };
+
+    if (signedIn) {
+      // The database checks every answer of this play and awards the XP.
+      startChecking(async () => {
+        const result = playId ? await completePlay(playId, mission.id) : null;
+        if (!result?.progress) {
+          setSaveError("We couldn't save this mission. Check your connection and press Finish again.");
+          return;
+        }
+        setSaveError(null);
+        setAccountProgress(result.progress);
+        finish(result.progress, result.xpGained, result.isReplay, result.xpEarned);
+      });
+      return;
+    }
+
     const earned = earnedXp(xp, mission.questions.length, revealed.length);
     const done = completeMission(progress, mission.id, earned);
-    const after = { level: levelFromXp(done.progress.xp), rank: currentRank(ranks, done.progress) };
     save(done.progress);
-    setOutcome({
-      xpGained: done.xpGained,
-      isReplay: done.isReplay,
-      earned,
-      revealedCount: revealed.length,
-      levelUp: after.level > before.level ? { level: after.level, title: titleForLevel(after.level) } : null,
-      promotion: after.rank !== before.rank ? { title: after.rank, message: ranks.find((r) => r.title === after.rank)?.message } : null,
+    finish(done.progress, done.xpGained, done.isReplay, earned);
+  }
+
+  function start() {
+    const begin = () => {
+      setAnswer(mission.questions[0].starter ?? "");
+      setStarted(true);
+    };
+    if (!signedIn) return begin();
+    startChecking(async () => {
+      const id = await startPlay(mission.id);
+      if (!id) {
+        setSaveError("We couldn't start this mission. Check your connection and try again.");
+        return;
+      }
+      setSaveError(null);
+      setPlayId(id);
+      begin();
     });
   }
+
+  const needsAccount = account?.accountsEnabled === true && !signedIn && !GUEST_MISSIONS.includes(mission.id);
 
   return (
     <main className="mx-auto w-full max-w-3xl px-5 py-8">
@@ -234,16 +282,28 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
           {mission.data && <DataTable data={mission.data} />}
           {mission.moreData?.map((table) => <DataTable key={table.caption} data={table} />)}
           {mission.tables && <SchemaPanel tables={mission.tables} />}
-          <button
-            type="button"
-            onClick={() => {
-              setAnswer(mission.questions[0].starter ?? "");
-              setStarted(true);
-            }}
-            className="rounded-full bg-ember px-6 py-3 font-semibold text-white"
-          >
-            Start the challenge
-          </button>
+          {needsAccount ? (
+            <div className="rounded-2xl bg-ink p-5 text-white">
+              <p className="font-semibold">Create a free account to play this mission</p>
+              <p className="mt-1 text-sm text-white/80">
+                Guests can play Missions 1 and 2. An account saves your progress on any device, and your first two missions
+                come with you.
+              </p>
+              <Link href="/account" className="mt-4 inline-block rounded-full bg-ember px-6 py-3 font-semibold text-white">
+                Create my account
+              </Link>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={start}
+              disabled={isChecking || account === undefined}
+              className="rounded-full bg-ember px-6 py-3 font-semibold text-white disabled:opacity-50"
+            >
+              {isChecking ? "Starting…" : "Start the challenge"}
+            </button>
+          )}
+          {saveError && <p role="alert" className="text-sm text-orange-900">{saveError}</p>}
         </section>
       ) : (
         <section aria-label="Challenge" className="mt-6 space-y-6">
@@ -369,8 +429,14 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
               {questionDone ? (
                 // Separate keys stop React reusing this button as the submit button
                 // below, which would submit the next question's starter query.
-                <button key="next" type="button" onClick={next} className="rounded-full bg-ember px-6 py-3 font-semibold text-white">
-                  {isLast ? "Finish mission" : "Next question"}
+                <button
+                  key="next"
+                  type="button"
+                  onClick={next}
+                  disabled={isChecking}
+                  className="rounded-full bg-ember px-6 py-3 font-semibold text-white disabled:opacity-50"
+                >
+                  {isChecking && isLast ? "Saving…" : isLast ? "Finish mission" : "Next question"}
                 </button>
               ) : (
                 <button
@@ -394,6 +460,11 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
                 </button>
               )}
             </div>
+            {saveError && (
+              <p role="alert" className="mt-3 text-sm text-orange-900">
+                {saveError}
+              </p>
+            )}
           </form>
         </section>
       )}
