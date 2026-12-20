@@ -1,35 +1,12 @@
 # Build journal
 
-45 days, one app, building in public. One short entry per build day, newest first. Ten minutes is enough.
+45 days, one app, building in public. One short entry per build day.
 
 Weekly recaps (public posts) are listed in [RECAPS.md](RECAPS.md).
 
 ---
 
-<!-- Copy this block for each new day -->
-## Day N of 45 · <date>
 
-**Built:** <what shipped today, with a screenshot if there is one>
-
-**Learned:** <one concept, in my own words>
-
-**Problem and fix:** <one thing that went wrong and how I solved it>
-
-**Tomorrow:** <next step>
-
----
-
-## Day 2 of 45 · Fri 18 Dec 2026
-
-**Built:** Adopted the master product brief and turned it into a backlog, a decision log and a Milestone 1 plan. Then built Milestone 1: Missions 1 and 2 are playable, with feedback and hints on wrong answers, XP that's only awarded once, and the next mission unlocking.
-
-**Learned:** Changing text in `content/chapter-1.json` updated the page without touching any code. That's why mission content lives in JSON, separate from the app.
-
-**Problem and fix:** _(fill in)_
-
-**Tomorrow:** Review the text of Missions 1 and 2, then start Milestone 2 (SoulMart's data and the first SQL missions).
-
----
 
 ## Day 1 of 45 · Thu 17 Dec 2026
 
