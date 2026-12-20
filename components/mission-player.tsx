@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { checkAnswer, checkSqlAnswer } from "@/app/actions";
+import { checkAnswer, checkSqlAnswer, revealAnswer } from "@/app/actions";
 import { company, missionOrder, ranks } from "@/lib/content";
 import type { GradeResult } from "@/lib/grade";
 import { levelFromXp, titleForLevel } from "@/lib/levels";
-import { completeMission, currentRank } from "@/lib/progress";
+import { completeMission, currentRank, earnedXp } from "@/lib/progress";
 import { preloadDatabase, runQuery } from "@/lib/sql-runner";
 import type { Mission, QueryResult } from "@/lib/types";
 import { useProgress } from "@/lib/use-progress";
@@ -17,9 +17,14 @@ import { QueryResultTable } from "./query-result";
 import { SchemaPanel } from "./schema-panel";
 import { RichText } from "./rich-text";
 
+/** Wrong tries before "Show answer" appears. */
+const REVEAL_AFTER = 3;
+
 type Outcome = {
   xpGained: number;
   isReplay: boolean;
+  earned: number;
+  revealedCount: number;
   levelUp: { level: number; title: string } | null;
   promotion: { title: string; message?: string } | null;
 };
@@ -37,6 +42,9 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [queryResult, setQueryResult] = useState<QueryResult | null>(null);
   const [queryError, setQueryError] = useState<string | null>(null);
+  // Questions (by index) where the player used "Show answer": they earn no XP.
+  const [revealed, setRevealed] = useState<number[]>([]);
+  const [shownAnswer, setShownAnswer] = useState<string | null>(null);
   const [isChecking, startChecking] = useTransition();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -59,6 +67,9 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
   if (!progress) return <p className="p-8 text-center">Loading…</p>;
 
   const question = mission.questions[qIndex];
+  const isRevealed = shownAnswer !== null;
+  const questionDone = result?.correct === true || isRevealed;
+  const canReveal = !questionDone && wrongTries >= REVEAL_AFTER;
   const isLast = qIndex === mission.questions.length - 1;
   const nextMissionId = order[order.indexOf(mission.id) + 1];
 
@@ -96,6 +107,25 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
     });
   }
 
+  function showAnswer() {
+    startChecking(async () => {
+      const answerKey = await revealAnswer(mission.id, question.id);
+      if (!answerKey.ok) return;
+      setRevealed((list) => (list.includes(qIndex) ? list : [...list, qIndex]));
+      setResult(null);
+      setShownAnswer(answerKey.explanation);
+      if (answerKey.type === "choice") setAnswer(answerKey.optionId);
+      else if (answerKey.type === "sql") {
+        setAnswer(answerKey.query);
+        const ran = await runQuery(answerKey.query);
+        if (ran.ok) {
+          setQueryError(null);
+          setQueryResult(ran.result);
+        }
+      } else setAnswer(answerKey.value);
+    });
+  }
+
   function onCtrlEnter(event: React.KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
       event.preventDefault();
@@ -113,15 +143,19 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
       setQueryError(null);
       setResult(null);
       setWrongTries(0);
+      setShownAnswer(null);
       return;
     }
     const before = { level: levelFromXp(progress.xp), rank: currentRank(ranks, progress) };
-    const done = completeMission(progress, mission.id, xp);
+    const earned = earnedXp(xp, mission.questions.length, revealed.length);
+    const done = completeMission(progress, mission.id, earned);
     const after = { level: levelFromXp(done.progress.xp), rank: currentRank(ranks, done.progress) };
     save(done.progress);
     setOutcome({
       xpGained: done.xpGained,
       isReplay: done.isReplay,
+      earned,
+      revealedCount: revealed.length,
       levelUp: after.level > before.level ? { level: after.level, title: titleForLevel(after.level) } : null,
       promotion: after.rank !== before.rank ? { title: after.rank, message: ranks.find((r) => r.title === after.rank)?.message } : null,
     });
@@ -141,10 +175,18 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
           <h2 id="done" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-semibold">
             Mission complete!
           </h2>
-          {outcome.isReplay ? (
-            <p className="mt-2">Good practice. You already earned the XP for this mission, so your XP stays the same.</p>
-          ) : (
+          {outcome.xpGained > 0 ? (
             <p className="mt-2 text-3xl font-bold text-ember">+{outcome.xpGained} XP</p>
+          ) : outcome.isReplay ? (
+            <p className="mt-2">Good practice. You already earned this mission&apos;s XP, so your XP stays the same.</p>
+          ) : (
+            <p className="mt-2">No XP this time, because you used Show answer on every question.</p>
+          )}
+          {outcome.revealedCount > 0 && (
+            <p className="mt-2 text-sm">
+              You used Show answer on {outcome.revealedCount} question{outcome.revealedCount === 1 ? "" : "s"}, so this play was
+              worth {outcome.earned} of {xp} XP. Replay the mission and solve them yourself to earn the rest.
+            </p>
           )}
           {outcome.levelUp && (
             <p className="mt-3 font-semibold">
@@ -215,7 +257,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
             </h2>
 
             {question.type === "choice" ? (
-              <fieldset className="mt-4 space-y-2" disabled={result?.correct}>
+              <fieldset className="mt-4 space-y-2" disabled={questionDone}>
                 <legend className="sr-only">Choose one answer</legend>
                 {question.options!.map((option) => (
                   <label
@@ -248,11 +290,11 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
                   value={answer}
                   onChange={(e) => setAnswer(e.target.value)}
                   onKeyDown={onCtrlEnter}
-                  readOnly={result?.correct}
+                  readOnly={questionDone}
                   className="mt-1 block w-full rounded-xl bg-ink p-4 font-mono text-sm text-white ring-1 ring-ink/25 focus:ring-2 focus:ring-sky focus:outline-none"
                 />
                 <p className="mt-1 text-xs text-ink/60">Tip: press Ctrl + Enter to check.</p>
-                {!result?.correct && (
+                {!questionDone && (
                   <button
                     type="button"
                     onClick={() => startChecking(async () => void (await run()))}
@@ -283,7 +325,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
                   autoComplete="off"
                   value={answer}
                   onChange={(e) => setAnswer(e.target.value)}
-                  disabled={result?.correct}
+                  disabled={questionDone}
                   className="mt-1 block w-full max-w-xs rounded-xl px-4 py-3 ring-1 ring-ink/25 focus:ring-2 focus:ring-sky focus:outline-none"
                 />
               </div>
@@ -301,7 +343,14 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
                   <p className="mt-1">{result.explanation}</p>
                 </div>
               )}
-              {result?.correct === false && (
+              {isRevealed && (
+                <div className="rounded-xl bg-mist p-4 ring-1 ring-sky">
+                  <p className="font-semibold">Here&apos;s the answer</p>
+                  <p className="mt-1">{shownAnswer}</p>
+                  <p className="mt-2 text-sm text-ink/70">No XP for this question. Read it through, then carry on.</p>
+                </div>
+              )}
+              {result?.correct === false && !isRevealed && (
                 <div className="rounded-xl bg-orange-50 p-4 ring-1 ring-ember/40">
                   <p className="font-semibold text-orange-900">✗ Not yet</p>
                   <p className="mt-1">{result.feedback}</p>
@@ -315,7 +364,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
             </div>
 
             <div className="mt-5">
-              {result?.correct ? (
+              {questionDone ? (
                 // Separate keys stop React reusing this button as the submit button
                 // below, which would submit the next question's starter query.
                 <button key="next" type="button" onClick={next} className="rounded-full bg-ember px-6 py-3 font-semibold text-white">
@@ -329,6 +378,17 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
                   className="rounded-full bg-ink px-6 py-3 font-semibold text-white disabled:opacity-50"
                 >
                   {isChecking ? "Checking…" : result ? "Try again" : "Check answer"}
+                </button>
+              )}
+              {canReveal && (
+                <button
+                  key="reveal"
+                  type="button"
+                  onClick={showAnswer}
+                  disabled={isChecking}
+                  className="ml-3 rounded-full px-5 py-3 text-sm font-semibold ring-1 ring-ink/25 disabled:opacity-50"
+                >
+                  Show answer (no XP)
                 </button>
               )}
             </div>

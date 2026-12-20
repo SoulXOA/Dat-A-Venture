@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { completeMission, currentRank, isProgress, newProgress, recommendedNext } from "@/lib/progress";
+import { completeMission, currentRank, earnedXp, isProgress, newProgress, recommendedNext } from "@/lib/progress";
 import { levelFromXp, titleForLevel, xpForLevel } from "@/lib/levels";
 
 const order = ["m01", "m02", "m03"];
@@ -22,6 +22,40 @@ describe("completing missions", () => {
     expect(twice.xpGained).toBe(0);
     expect(twice.isReplay).toBe(true);
     expect(twice.progress.xp).toBe(10);
+  });
+});
+
+describe("Show answer and XP", () => {
+  it("gives no XP for revealed questions", () => {
+    expect(earnedXp(25, 4, 0)).toBe(25);
+    expect(earnedXp(25, 4, 1)).toBe(18);
+    expect(earnedXp(25, 4, 4)).toBe(0);
+    expect(earnedXp(10, 4, 2)).toBe(5);
+  });
+
+  it("a replay can earn back missed XP, but never more than the mission's total", () => {
+    const first = completeMission(newProgress("Soul", "data_analyst"), "m02", earnedXp(25, 4, 1));
+    expect(first.xpGained).toBe(18);
+    const replay = completeMission(first.progress, "m02", earnedXp(25, 4, 0));
+    expect(replay.xpGained).toBe(7);
+    expect(replay.isReplay).toBe(true);
+    expect(replay.progress.xp).toBe(25);
+    const again = completeMission(replay.progress, "m02", 25);
+    expect(again.xpGained).toBe(0);
+    expect(again.progress.xp).toBe(25);
+  });
+
+  it("a worse replay never takes XP away", () => {
+    const first = completeMission(newProgress("Soul", "data_analyst"), "m02", 25);
+    const replay = completeMission(first.progress, "m02", earnedXp(25, 4, 3));
+    expect(replay.xpGained).toBe(0);
+    expect(replay.progress.xp).toBe(25);
+  });
+
+  it("revealing every question still completes the mission", () => {
+    const done = completeMission(newProgress("Soul", "data_analyst"), "m01", earnedXp(10, 4, 4));
+    expect(done.progress.completed.m01).toBeDefined();
+    expect(done.progress.xp).toBe(0);
   });
 });
 

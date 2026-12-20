@@ -16,9 +16,10 @@ Where the build is right now. Update at the end of every session. Daily story an
 | 18 Dec | B01–B03: tools installed, app runs on Soul's PC, Sarah's message rewritten by Soul, deployed to Vercel | [analyst-quest-rose.vercel.app](https://analyst-quest-rose.vercel.app/) |
 
 ## In progress
-- Milestone 3 (B17–B18) built and checked in a browser (PR open): Missions 7–10 (ORDER BY/LIMIT, GROUP BY, JOIN, LEFT JOIN/NULL), phone width and keyboard check. Also fixes a bug where pressing "Next question" checked the next SQL question's starter text straight away. Waiting on: Soul's playtest and merge.
+- Milestone 3 (B17–B18) built and checked in a browser (PR open): Missions 7–10 (ORDER BY/LIMIT, GROUP BY, JOIN, LEFT JOIN/NULL), phone width and keyboard check. Also fixes a bug where pressing "Next question" checked the next SQL question's starter text straight away, and adds "Show answer" after 3 wrong tries (no XP for revealed questions, D21). Waiting on: Soul's playtest and merge.
 
 ## Known issues
+- "Show answer" is tracked in the browser only, like all progress, until accounts arrive.
 - Progress is saved only in this browser until accounts arrive (Milestone 4). Clearing browser data resets it.
 - On phones the sample data table scrolls sideways.
 
