@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // One-off conversion tool for the Mixamo characters (see scripts/mixamo/README.md).
+    "scripts/mixamo/**",
   ]),
 ]);
 

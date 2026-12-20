@@ -14,6 +14,8 @@ psql -d aq_test -v ON_ERROR_STOP=1 -f supabase/migrations/20261221000000_streaks
 psql -d aq_test -f supabase/tests/streaks.test.sql
 psql -d aq_test -v ON_ERROR_STOP=1 -f supabase/migrations/20261222000000_events.sql
 psql -d aq_test -f supabase/tests/events.test.sql
+psql -d aq_test -v ON_ERROR_STOP=1 -f supabase/migrations/20261223000000_pathway.sql
+psql -d aq_test -f supabase/tests/pathway.test.sql
 ```
 
 What the tests prove:

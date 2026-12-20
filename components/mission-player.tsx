@@ -58,7 +58,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
 
   // Not joined yet → join screen first.
   useEffect(() => {
-    if (progress === null) router.replace("/join");
+    if (progress === null) router.replace("/intro");
   }, [progress, router]);
 
   // SQL missions: start downloading SoulMart's database straight away.

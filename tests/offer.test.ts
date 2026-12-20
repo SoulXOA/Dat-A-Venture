@@ -59,3 +59,22 @@ describe("saved progress", () => {
     expect(isProgress({ ...intern(), contract: "stretch" })).toBe(false);
   });
 });
+
+describe("pathway (3D intro, D29)", () => {
+  it("keeps the start-up or corporation choice in a new save", () => {
+    const p = newProgress("Soul", "data_analyst", { avatar: "man", goal: "Data Analyst", pathway: "startup" });
+    expect(p.pathway).toBe("startup");
+    expect(isProgress(p)).toBe(true);
+  });
+
+  it("accepts older saves with no pathway, and refuses unknown ones", () => {
+    expect(isProgress(intern())).toBe(true);
+    expect(isProgress({ ...intern(), pathway: "moon-base" })).toBe(false);
+  });
+
+  it("keeps the pathway when the offer is accepted", () => {
+    const p = acceptOffer(ranks, newProgress("Soul", "data_analyst", { pathway: "corporate" }), "stretch");
+    expect(p.pathway).toBe("corporate");
+    expect(p.contract).toEqual({ id: "stretch", rank: ranks[0].title });
+  });
+});

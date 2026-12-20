@@ -19,7 +19,7 @@ export default function OfferPage() {
   const [choice, setChoice] = useState<string | null>(null);
 
   useEffect(() => {
-    if (progress === null) router.replace("/join");
+    if (progress === null) router.replace("/intro");
   }, [progress, router]);
 
   if (!progress) return <p className="p-8 text-center">Loading…</p>;

@@ -117,5 +117,5 @@ export function useAccount(): PlayerState | undefined {
 }
 
 function profilePart(p: Progress) {
-  return { name: p.name, avatar: p.avatar, goal: p.goal, contract: p.contract };
+  return { name: p.name, avatar: p.avatar, goal: p.goal, pathway: p.pathway, contract: p.contract };
 }

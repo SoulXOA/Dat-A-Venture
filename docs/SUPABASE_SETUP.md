@@ -47,6 +47,7 @@ Each new file in [`supabase/migrations/`](../supabase/migrations/) is run once, 
 | `20261220000000_accounts_and_progress.sql` | Accounts, plays, XP | ✅ done 20 Dec |
 | `20261221000000_streaks.sql` | Daily streak, Daily Practice | Milestone 5 |
 | `20261222000000_events.sql` | Usage events for analytics | Milestone 6 |
+| `20261223000000_pathway.sql` | Saves the Start-up or Big Corporation choice | 3D intro |
 
 ## On your PC (optional)
 Create a file called `.env.local` in the project folder (it's ignored by Git) with:

@@ -43,3 +43,6 @@ next-env.d.ts
 # python
 __pycache__/
 .ipynb_checkpoints/
+scripts/mixamo/in/
+scripts/mixamo/out/
+scripts/mixamo/three

@@ -43,6 +43,15 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B32 | P2 | "Where do you want to reach on the ladder?" at the start | Goal shown in the player bar |
 | B33 | P2 | Job offer page with Guided / Standard / Stretch contracts at every promotion (D22) | Hints and Show answer follow the contract |
 
+## Extra: 3D intro (Soul's request, 20 Dec) 🔍 built 21 Dec, in review
+| ID | P | Item | Done when |
+| --- | --- | --- | --- |
+| B34 | P2 | 3D street: choose character, then Start-up or Big Corporation (D29) | Playable on phone and desktop |
+| B35 | P2 | Walk in, meet HR, goal and career questions, offer letter on the table, contract choice | Choices saved, `career_selected` event recorded |
+| B36 | P2 | Staff badge, walk to desk, sit, camera into the screen → journey map | Lands on /map |
+| B37 | P2 | Reduced motion, keyboard-only and no-3D fallback | Checked in the browser |
+| B38 | P2 | Realistic Mixamo people and moves (D30) | Under 3 MB, loads only on /intro |
+
 ## Milestone 4: Accounts and saved progress (29–31 Dec) ✅ done 20 Dec
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
