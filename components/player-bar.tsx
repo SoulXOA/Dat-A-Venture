@@ -35,7 +35,18 @@ export function PlayerBar({ progress }: { progress: Progress }) {
         </div>
       </div>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-white/70">
-        <span>{progress.goal && <>Goal: <span className="font-semibold text-white">{progress.goal}</span></>}</span>
+        <span>
+          {progress.goal && (
+            <>
+              Goal: <span className="font-semibold text-white">{progress.goal}</span>
+            </>
+          )}
+          {progress.streak && progress.streak.current > 0 && (
+            <span className="ml-3 font-semibold text-white">
+              🔥 {progress.streak.current}-day streak{progress.streak.playedToday ? "" : " (play today to keep it)"}
+            </span>
+          )}
+        </span>
         {account?.accountsEnabled &&
           (account.signedIn ? (
             <Link href="/account" className="font-semibold text-white hover:underline">

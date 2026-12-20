@@ -25,6 +25,6 @@
     "type": "sql",
     "solution": "SELECT * FROM orders ORDER BY total DESC LIMIT 1",
     "ordered": true,
-    "explanation": "ORDER BY total DESC LIMIT 1 is the classic way to find \"the biggest\" of anything. Three smart watches in one order: $747."
+    "explanation": "ORDER BY total DESC LIMIT 1 is the classic way to find \"the biggest\" of anything. Three pairs of noise-cancelling headphones in one order: $1,047."
   }
 }

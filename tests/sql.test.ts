@@ -82,7 +82,23 @@ describe("SoulMart data tells the boss-battle story", async () => {
     expect(one("SELECT COUNT(*) FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_id IS NULL")).toBe(m10.q3.correct);
     expect(db.exec("SELECT s.city FROM orders o JOIN stores s ON s.store_id = o.store_id GROUP BY s.city ORDER BY SUM(o.total) DESC LIMIT 1")[0].values[0][0]).toBe("Sydney");
     expect(db.exec("SELECT s.store_name FROM orders o JOIN stores s ON s.store_id = o.store_id GROUP BY s.store_id ORDER BY SUM(o.total) DESC LIMIT 1")[0].values[0][0]).toBe("Marion");
-    expect(one("SELECT total FROM orders ORDER BY total DESC LIMIT 1")).toBe(747);
+    expect(one("SELECT total FROM orders ORDER BY total DESC LIMIT 1")).toBe(1047);
+  });
+
+  it("the boss battle's answers match the data", () => {
+    const boss = JSON.parse(readFileSync(new URL("../content/answer-keys/boss01.json", import.meta.url), "utf8"));
+    const mission = JSON.parse(readFileSync(new URL("../content/missions/boss01.json", import.meta.url), "utf8"));
+    const label = (q: string) => mission.questions.find((x: { id: string }) => x.id === q).options.find((o: { id: string }) => o.id === boss[q].correct).label;
+    const adelaide = `FROM orders o JOIN stores s ON s.store_id = o.store_id JOIN products p ON p.product_id = o.product_id WHERE s.city = 'Adelaide'`;
+    const change = `SUM(CASE WHEN o.order_date >= '2026-11-01' THEN o.total ELSE -o.total END)`;
+    const oct = one(`SELECT SUM(o.total) ${adelaide} AND o.order_date < '2026-11-01'`);
+    const nov = one(`SELECT SUM(o.total) ${adelaide} AND o.order_date >= '2026-11-01'`);
+    expect(Math.round(((oct - nov) / oct) * 100)).toBe(boss.q2.correct);
+    expect(db.exec(`SELECT p.category ${adelaide} GROUP BY p.category ORDER BY ${change} LIMIT 1`)[0].values[0][0]).toBe(label("q4"));
+    expect(db.exec(`SELECT s.store_name ${adelaide} GROUP BY s.store_name ORDER BY ${change} LIMIT 1`)[0].values[0][0]).toBe(label("q6"));
+    // The rest of the country grew, so the conclusion "losing customers everywhere" is wrong.
+    const rest = (cond: string) => one(`SELECT SUM(o.total) FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE s.city <> 'Adelaide' AND ${cond}`);
+    expect(rest("o.order_date >= '2026-11-01'")).toBeGreaterThan(rest("o.order_date < '2026-11-01'"));
   });
 
   it("ordered questions have no ties at the cut-off, so any correct query gives one order", () => {

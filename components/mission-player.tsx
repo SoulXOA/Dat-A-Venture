@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { completePlay, startPlay } from "@/app/account-actions";
+import { newBadges, type Badge } from "@/lib/badges";
 import { checkAnswer, checkSqlAnswer, revealAnswer } from "@/app/actions";
 import { company, contracts, missionOrder, ranks } from "@/lib/content";
 import type { GradeResult } from "@/lib/grade";
@@ -25,6 +26,9 @@ type Outcome = {
   revealedCount: number;
   levelUp: { level: number; title: string } | null;
   promotion: { title: string; message?: string } | null;
+  practiceXp: number;
+  badges: Badge[];
+  streak?: number;
 };
 
 const order = missionOrder.map((m) => m.id);
@@ -152,7 +156,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
       return;
     }
     const before = progress;
-    const finish = (after: Progress, xpGained: number, isReplay: boolean, earned: number) => {
+    const finish = (after: Progress, xpGained: number, isReplay: boolean, earned: number, practiceXp = 0) => {
       const levelBefore = levelFromXp(before.xp);
       const levelAfter = levelFromXp(after.xp);
       const rankBefore = currentRank(ranks, before);
@@ -164,6 +168,9 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
         revealedCount: revealed.length,
         levelUp: levelAfter > levelBefore ? { level: levelAfter, title: titleForLevel(levelAfter) } : null,
         promotion: rankAfter !== rankBefore ? { title: rankAfter, message: ranks.find((r) => r.title === rankAfter)?.message } : null,
+        practiceXp,
+        badges: newBadges(before, after),
+        streak: after.streak?.current,
       });
     };
 
@@ -177,7 +184,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
         }
         setSaveError(null);
         setAccountProgress(result.progress);
-        finish(result.progress, result.xpGained, result.isReplay, result.xpEarned);
+        finish(result.progress, result.xpGained, result.isReplay, result.xpEarned, result.practiceXp);
       });
       return;
     }
@@ -224,6 +231,8 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
           </h2>
           {outcome.xpGained > 0 ? (
             <p className="mt-2 text-3xl font-bold text-ember">+{outcome.xpGained} XP</p>
+          ) : outcome.practiceXp > 0 ? (
+            <p className="mt-2 text-3xl font-bold text-ember">+{outcome.practiceXp} XP</p>
           ) : outcome.isReplay ? (
             <p className="mt-2">Good practice. You already earned this mission&apos;s XP, so your XP stays the same.</p>
           ) : (
@@ -235,6 +244,27 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
               worth {outcome.earned} of {xp} XP. Replay the mission and solve them yourself to earn the rest.
             </p>
           )}
+          {outcome.practiceXp > 0 && (
+            <p className="mt-2">
+              <strong>Daily Practice done.</strong> Replaying a mission earns {outcome.practiceXp} XP once a day.
+            </p>
+          )}
+          {outcome.streak !== undefined && outcome.streak > 0 && (
+            <p className="mt-2">
+              🔥 {outcome.streak}-day streak. Come back tomorrow to keep it going.
+            </p>
+          )}
+          {outcome.badges.map((badge) => (
+            <p key={badge.id} className="mt-3 flex items-center gap-3 rounded-xl bg-mist p-3 ring-1 ring-sky">
+              <span aria-hidden="true" className="text-3xl">
+                {badge.icon}
+              </span>
+              <span>
+                <span className="block text-sm uppercase tracking-widest text-ink/70">New badge</span>
+                <span className="font-semibold">{badge.title}</span>
+              </span>
+            </p>
+          ))}
           {outcome.levelUp && (
             <p className="mt-3 font-semibold">
               Level up! You&apos;re now level {outcome.levelUp.level}, {outcome.levelUp.title}.
@@ -249,6 +279,15 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
               <Link href="/offer" className="mt-3 inline-block rounded-full bg-ember px-5 py-2 text-sm text-white">
                 See your new job offer
               </Link>
+            </div>
+          )}
+          {mission.id === "boss01" && (
+            <div className="mt-4 rounded-xl bg-ember/10 p-4 ring-1 ring-ember/40">
+              <p className="font-display text-xl font-semibold">Chapter 1 complete!</p>
+              <p className="mt-1">
+                You&apos;ve gone from intern to Data Analyst at {company.name}. Chapter 2 is being written: replay any mission for
+                Daily Practice until it arrives.
+              </p>
             </div>
           )}
           <div className="mt-6 flex flex-wrap gap-3">

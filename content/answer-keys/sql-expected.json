@@ -1,4 +1,130 @@
 {
+ "boss01": {
+  "q1": {
+   "columns": [
+    "month",
+    "revenue"
+   ],
+   "rows": [
+    [
+     "2026-10",
+     6602.8
+    ],
+    [
+     "2026-11",
+     5411.85
+    ]
+   ]
+  },
+  "q3": {
+   "columns": [
+    "category",
+    "month",
+    "revenue"
+   ],
+   "rows": [
+    [
+     "Beauty",
+     "2026-10",
+     582.75
+    ],
+    [
+     "Beauty",
+     "2026-11",
+     357.3
+    ],
+    [
+     "Clothing",
+     "2026-10",
+     933
+    ],
+    [
+     "Clothing",
+     "2026-11",
+     904
+    ],
+    [
+     "Electronics",
+     "2026-10",
+     2128
+    ],
+    [
+     "Electronics",
+     "2026-11",
+     1136
+    ],
+    [
+     "Grocery",
+     "2026-10",
+     339.2
+    ],
+    [
+     "Grocery",
+     "2026-11",
+     173.85
+    ],
+    [
+     "Home",
+     "2026-10",
+     1097
+    ],
+    [
+     "Home",
+     "2026-11",
+     1641
+    ],
+    [
+     "Sports",
+     "2026-10",
+     1522.85
+    ],
+    [
+     "Sports",
+     "2026-11",
+     1199.7
+    ]
+   ]
+  },
+  "q5": {
+   "columns": [
+    "store_name",
+    "month",
+    "revenue"
+   ],
+   "rows": [
+    [
+     "Adelaide CBD",
+     "2026-10",
+     2678.8
+    ],
+    [
+     "Adelaide CBD",
+     "2026-11",
+     1332.35
+    ],
+    [
+     "Glenelg",
+     "2026-10",
+     1350.3
+    ],
+    [
+     "Glenelg",
+     "2026-11",
+     1459.3
+    ],
+    [
+     "Marion",
+     "2026-10",
+     2573.7
+    ],
+    [
+     "Marion",
+     "2026-11",
+     2620.2
+    ]
+   ]
+  }
+ },
  "m05": {
   "q2": {
    "columns": [
@@ -402,171 +528,198 @@
      "2026-11-03",
      28,
      1,
-     17,
+     21,
      1,
-     6.5
+     4.5
     ],
     [
      10467,
      "2026-11-04",
      108,
      1,
-     35,
+     36,
      1,
-     32
+     12.5
     ],
     [
      10468,
      "2026-11-04",
      192,
      1,
-     21,
+     24,
      1,
-     4.5
+     89
+    ],
+    [
+     10480,
+     "2026-11-05",
+     211,
+     1,
+     9,
+     1,
+     49
+    ],
+    [
+     10543,
+     "2026-11-09",
+     108,
+     1,
+     11,
+     1,
+     199
     ],
     [
      10550,
      "2026-11-10",
      71,
      1,
-     19,
+     23,
      1,
-     9.95
+     129
     ],
     [
      10575,
      "2026-11-12",
      113,
      1,
-     32,
+     33,
      1,
-     59
+     99
     ],
     [
      10591,
      "2026-11-13",
      279,
      1,
-     36,
+     37,
      1,
-     12.5
+     5.95
     ],
     [
      10595,
      "2026-11-13",
      248,
      1,
-     27,
+     29,
      1,
-     79
+     25
     ],
     [
      10629,
      "2026-11-15",
      68,
      1,
-     24,
+     27,
      1,
-     89
+     79
     ],
     [
      10646,
      "2026-11-17",
      235,
      1,
-     31,
+     33,
      1,
-     22
+     99
     ],
     [
-     10657,
+     10656,
      "2026-11-17",
      50,
      1,
-     20,
+     23,
      1,
-     14
+     129
     ],
     [
-     10661,
+     10660,
      "2026-11-17",
      68,
      1,
-     17,
+     21,
      2,
-     13
+     9
     ],
     [
-     10678,
+     10677,
      "2026-11-19",
      184,
      1,
-     27,
+     30,
      1,
      79
     ],
     [
-     10690,
+     10689,
      "2026-11-20",
      105,
      1,
-     12,
+     17,
      1,
-     59
+     6.5
     ],
     [
      10723,
      "2026-11-22",
      183,
      1,
-     4,
+     8,
+     1,
+     45
+    ],
+    [
+     10782,
+     "2026-11-25",
+     155,
+     1,
+     12,
      1,
      59
     ],
     [
-     10781,
-     "2026-11-25",
-     155,
+     10791,
+     "2026-11-26",
+     12,
      1,
-     6,
-     1,
-     349
+     8,
+     2,
+     90
     ],
     [
-     10802,
+     10804,
      "2026-11-27",
      192,
      1,
-     36,
+     37,
      1,
-     12.5
+     5.95
     ],
     [
-     10807,
+     10808,
      "2026-11-27",
      224,
      1,
-     28,
+     30,
      1,
-     119
+     79
     ],
     [
-     10821,
+     10822,
      "2026-11-28",
      268,
      1,
-     33,
+     34,
      1,
-     99
+     16.95
     ],
     [
-     10826,
+     10827,
      "2026-11-29",
      88,
      1,
-     29,
+     31,
      1,
-     25
+     22
     ]
    ]
   }
@@ -640,13 +793,13 @@
    ],
    "rows": [
     [
-     10054,
-     "2026-10-04",
-     195,
-     10,
-     2,
+     10753,
+     "2026-11-24",
+     230,
      3,
-     747
+     6,
+     3,
+     1047
     ]
    ]
   }
@@ -692,15 +845,15 @@
    "rows": [
     [
      1,
-     3821.75
+     4011.15
     ],
     [
      2,
-     3172.1
+     2809.6
     ],
     [
      3,
-     5008.05
+     5193.9
     ],
     [
      4,
@@ -800,7 +953,7 @@
    "rows": [
     [
      3,
-     5008.05
+     5193.9
     ]
    ]
   }
@@ -2730,139 +2883,139 @@
     ],
     [
      10480,
-     "Brisbane City"
+     "Adelaide CBD"
     ],
     [
      10481,
-     "Brisbane North"
-    ],
-    [
-     10482,
-     "Southbank"
-    ],
-    [
-     10483,
-     "Cairns"
-    ],
-    [
-     10484,
-     "Parramatta"
-    ],
-    [
-     10485,
-     "Glenelg"
-    ],
-    [
-     10486,
-     "Melbourne Central"
-    ],
-    [
-     10487,
-     "Geelong"
-    ],
-    [
-     10488,
-     "Darwin"
-    ],
-    [
-     10489,
-     "Canberra Centre"
-    ],
-    [
-     10490,
-     "Sydney CBD"
-    ],
-    [
-     10491,
-     "Parramatta"
-    ],
-    [
-     10492,
-     "Docklands"
-    ],
-    [
-     10493,
-     "Gold Coast"
-    ],
-    [
-     10494,
-     "Parramatta"
-    ],
-    [
-     10495,
-     "Launceston"
-    ],
-    [
-     10496,
-     "Southbank"
-    ],
-    [
-     10497,
-     "Cairns"
-    ],
-    [
-     10498,
-     "Townsville"
-    ],
-    [
-     10499,
-     "Marion"
-    ],
-    [
-     10500,
-     "Parramatta"
-    ],
-    [
-     10501,
-     "Canberra Centre"
-    ],
-    [
-     10502,
-     "Fremantle"
-    ],
-    [
-     10503,
      "Brisbane City"
     ],
     [
-     10504,
-     "Joondalup"
+     10482,
+     "Brisbane North"
     ],
     [
-     10505,
+     10483,
+     "Southbank"
+    ],
+    [
+     10484,
+     "Cairns"
+    ],
+    [
+     10485,
      "Parramatta"
     ],
     [
-     10506,
+     10486,
      "Glenelg"
     ],
     [
-     10507,
-     "Marion"
+     10487,
+     "Melbourne Central"
     ],
     [
-     10508,
-     "Fremantle"
+     10488,
+     "Geelong"
     ],
     [
-     10509,
+     10489,
+     "Darwin"
+    ],
+    [
+     10490,
+     "Canberra Centre"
+    ],
+    [
+     10491,
+     "Sydney CBD"
+    ],
+    [
+     10492,
+     "Parramatta"
+    ],
+    [
+     10493,
+     "Docklands"
+    ],
+    [
+     10494,
      "Gold Coast"
     ],
     [
-     10510,
-     "Hobart"
+     10495,
+     "Parramatta"
     ],
     [
-     10511,
+     10496,
+     "Launceston"
+    ],
+    [
+     10497,
+     "Southbank"
+    ],
+    [
+     10498,
+     "Cairns"
+    ],
+    [
+     10499,
+     "Townsville"
+    ],
+    [
+     10500,
+     "Marion"
+    ],
+    [
+     10501,
+     "Parramatta"
+    ],
+    [
+     10502,
+     "Canberra Centre"
+    ],
+    [
+     10503,
+     "Fremantle"
+    ],
+    [
+     10504,
+     "Brisbane City"
+    ],
+    [
+     10505,
      "Joondalup"
     ],
     [
+     10506,
+     "Parramatta"
+    ],
+    [
+     10507,
+     "Glenelg"
+    ],
+    [
+     10508,
+     "Marion"
+    ],
+    [
+     10509,
+     "Fremantle"
+    ],
+    [
+     10510,
+     "Gold Coast"
+    ],
+    [
+     10511,
+     "Hobart"
+    ],
+    [
      10512,
-     "Chatswood"
+     "Joondalup"
     ],
     [
      10513,
-     "Glenelg"
+     "Chatswood"
     ],
     [
      10514,
@@ -2898,7 +3051,7 @@
     ],
     [
      10522,
-     "Glenelg"
+     "Gold Coast"
     ],
     [
      10523,
@@ -2906,15 +3059,15 @@
     ],
     [
      10524,
-     "Gold Coast"
-    ],
-    [
-     10525,
      "Sydney CBD"
     ],
     [
-     10526,
+     10525,
      "Canberra Centre"
+    ],
+    [
+     10526,
+     "Bondi"
     ],
     [
      10527,
@@ -2922,55 +3075,55 @@
     ],
     [
      10528,
-     "Bondi"
-    ],
-    [
-     10529,
      "Southbank"
     ],
     [
-     10530,
+     10529,
      "Chatswood"
     ],
     [
-     10531,
+     10530,
      "Launceston"
     ],
     [
-     10532,
+     10531,
      "Brisbane City"
     ],
     [
-     10533,
+     10532,
      "Geelong"
     ],
     [
-     10534,
+     10533,
      "Townsville"
     ],
     [
-     10535,
+     10534,
      "Canberra Centre"
     ],
     [
-     10536,
+     10535,
      "Brisbane City"
     ],
     [
-     10537,
+     10536,
      "Glenelg"
     ],
     [
-     10538,
+     10537,
      "Chadstone"
     ],
     [
-     10539,
+     10538,
      "Townsville"
     ],
     [
-     10540,
+     10539,
      "Chatswood"
+    ],
+    [
+     10540,
+     "Perth City"
     ],
     [
      10541,
@@ -2978,11 +3131,11 @@
     ],
     [
      10542,
-     "Perth City"
+     "Townsville"
     ],
     [
      10543,
-     "Townsville"
+     "Adelaide CBD"
     ],
     [
      10544,
@@ -3430,147 +3583,147 @@
     ],
     [
      10655,
-     "Marion"
+     "Bondi"
     ],
     [
      10656,
-     "Bondi"
+     "Adelaide CBD"
     ],
     [
      10657,
-     "Adelaide CBD"
-    ],
-    [
-     10658,
      "Parramatta"
     ],
     [
-     10659,
+     10658,
      "Hobart"
+    ],
+    [
+     10659,
+     "Joondalup"
     ],
     [
      10660,
-     "Joondalup"
+     "Adelaide CBD"
     ],
     [
      10661,
-     "Adelaide CBD"
+     "Sydney CBD"
     ],
     [
      10662,
-     "Sydney CBD"
+     "Docklands"
     ],
     [
      10663,
-     "Docklands"
-    ],
-    [
-     10664,
      "Launceston"
     ],
     [
-     10665,
+     10664,
      "Joondalup"
     ],
     [
-     10666,
+     10665,
      "Chadstone"
     ],
     [
-     10667,
+     10666,
      "Docklands"
     ],
     [
-     10668,
+     10667,
      "Sydney CBD"
     ],
     [
-     10669,
+     10668,
      "Perth City"
+    ],
+    [
+     10669,
+     "Bondi"
     ],
     [
      10670,
-     "Bondi"
-    ],
-    [
-     10671,
      "Glenelg"
     ],
     [
-     10672,
+     10671,
      "Perth City"
     ],
     [
-     10673,
+     10672,
      "Geelong"
+    ],
+    [
+     10673,
+     "Hobart"
     ],
     [
      10674,
-     "Hobart"
-    ],
-    [
-     10675,
      "Southbank"
     ],
     [
-     10676,
+     10675,
      "Hobart"
     ],
     [
-     10677,
+     10676,
      "Bondi"
     ],
     [
-     10678,
+     10677,
      "Adelaide CBD"
     ],
     [
-     10679,
+     10678,
      "Chatswood"
     ],
     [
-     10680,
+     10679,
      "Docklands"
     ],
     [
-     10681,
+     10680,
      "Darwin"
     ],
     [
-     10682,
+     10681,
      "Marion"
     ],
     [
-     10683,
+     10682,
      "Gold Coast"
     ],
     [
-     10684,
+     10683,
      "Geelong"
     ],
     [
-     10685,
+     10684,
      "Canberra Centre"
     ],
     [
-     10686,
+     10685,
      "Marion"
     ],
     [
-     10687,
+     10686,
      "Newcastle"
     ],
     [
-     10688,
+     10687,
      "Joondalup"
     ],
     [
-     10689,
+     10688,
      "Marion"
     ],
     [
-     10690,
+     10689,
      "Adelaide CBD"
+    ],
+    [
+     10690,
+     "Glenelg"
     ],
     [
      10691,
@@ -3822,179 +3975,179 @@
     ],
     [
      10753,
-     "Joondalup"
+     "Marion"
     ],
     [
      10754,
-     "Hobart"
+     "Joondalup"
     ],
     [
      10755,
-     "Southbank"
+     "Hobart"
     ],
     [
      10756,
-     "Fremantle"
-    ],
-    [
-     10757,
-     "Cairns"
-    ],
-    [
-     10758,
-     "Chadstone"
-    ],
-    [
-     10759,
-     "Geelong"
-    ],
-    [
-     10760,
-     "Perth City"
-    ],
-    [
-     10761,
-     "Townsville"
-    ],
-    [
-     10762,
-     "Geelong"
-    ],
-    [
-     10763,
-     "Chatswood"
-    ],
-    [
-     10764,
-     "Marion"
-    ],
-    [
-     10765,
-     "Newcastle"
-    ],
-    [
-     10766,
-     "Chatswood"
-    ],
-    [
-     10767,
-     "Parramatta"
-    ],
-    [
-     10768,
-     "Newcastle"
-    ],
-    [
-     10769,
-     "Docklands"
-    ],
-    [
-     10770,
-     "Brisbane North"
-    ],
-    [
-     10771,
-     "Glenelg"
-    ],
-    [
-     10772,
      "Southbank"
     ],
     [
-     10773,
+     10757,
      "Fremantle"
     ],
     [
-     10774,
-     "Marion"
+     10758,
+     "Cairns"
     ],
     [
-     10775,
-     "Sydney CBD"
-    ],
-    [
-     10776,
-     "Canberra Centre"
-    ],
-    [
-     10777,
-     "Joondalup"
-    ],
-    [
-     10778,
-     "Docklands"
-    ],
-    [
-     10779,
-     "Brisbane North"
-    ],
-    [
-     10780,
-     "Darwin"
-    ],
-    [
-     10781,
-     "Adelaide CBD"
-    ],
-    [
-     10782,
-     "Parramatta"
-    ],
-    [
-     10783,
-     "Glenelg"
-    ],
-    [
-     10784,
-     "Darwin"
-    ],
-    [
-     10785,
-     "Bondi"
-    ],
-    [
-     10786,
+     10759,
      "Chadstone"
     ],
     [
-     10787,
-     "Gold Coast"
+     10760,
+     "Geelong"
     ],
     [
-     10788,
+     10761,
+     "Perth City"
+    ],
+    [
+     10762,
+     "Townsville"
+    ],
+    [
+     10763,
+     "Geelong"
+    ],
+    [
+     10764,
+     "Chatswood"
+    ],
+    [
+     10765,
      "Marion"
     ],
     [
-     10789,
+     10766,
+     "Newcastle"
+    ],
+    [
+     10767,
+     "Chatswood"
+    ],
+    [
+     10768,
      "Parramatta"
     ],
     [
-     10790,
-     "Brisbane City"
+     10769,
+     "Newcastle"
     ],
     [
-     10791,
-     "Melbourne Central"
+     10770,
+     "Docklands"
     ],
     [
-     10792,
-     "Darwin"
+     10771,
+     "Brisbane North"
     ],
     [
-     10793,
-     "Brisbane City"
+     10772,
+     "Glenelg"
     ],
     [
-     10794,
+     10773,
+     "Southbank"
+    ],
+    [
+     10774,
+     "Fremantle"
+    ],
+    [
+     10775,
+     "Marion"
+    ],
+    [
+     10776,
+     "Sydney CBD"
+    ],
+    [
+     10777,
+     "Canberra Centre"
+    ],
+    [
+     10778,
      "Joondalup"
     ],
     [
-     10795,
+     10779,
+     "Docklands"
+    ],
+    [
+     10780,
+     "Brisbane North"
+    ],
+    [
+     10781,
+     "Darwin"
+    ],
+    [
+     10782,
+     "Adelaide CBD"
+    ],
+    [
+     10783,
+     "Parramatta"
+    ],
+    [
+     10784,
+     "Glenelg"
+    ],
+    [
+     10785,
+     "Darwin"
+    ],
+    [
+     10786,
+     "Bondi"
+    ],
+    [
+     10787,
+     "Chadstone"
+    ],
+    [
+     10788,
      "Gold Coast"
     ],
     [
+     10789,
+     "Marion"
+    ],
+    [
+     10790,
+     "Parramatta"
+    ],
+    [
+     10791,
+     "Adelaide CBD"
+    ],
+    [
+     10792,
+     "Brisbane City"
+    ],
+    [
+     10793,
+     "Melbourne Central"
+    ],
+    [
+     10794,
+     "Darwin"
+    ],
+    [
+     10795,
+     "Brisbane City"
+    ],
+    [
      10796,
-     "Canberra Centre"
+     "Joondalup"
     ],
     [
      10797,
@@ -4002,63 +4155,63 @@
     ],
     [
      10798,
-     "Gold Coast"
+     "Canberra Centre"
     ],
     [
      10799,
-     "Brisbane North"
+     "Gold Coast"
     ],
     [
      10800,
-     "Fremantle"
+     "Gold Coast"
     ],
     [
      10801,
-     "Geelong"
+     "Brisbane North"
     ],
     [
      10802,
-     "Adelaide CBD"
+     "Fremantle"
     ],
     [
      10803,
-     "Marion"
+     "Geelong"
     ],
     [
      10804,
-     "Marion"
-    ],
-    [
-     10805,
-     "Townsville"
-    ],
-    [
-     10806,
-     "Southbank"
-    ],
-    [
-     10807,
      "Adelaide CBD"
     ],
     [
-     10808,
-     "Townsville"
-    ],
-    [
-     10809,
+     10805,
      "Marion"
     ],
     [
+     10806,
+     "Townsville"
+    ],
+    [
+     10807,
+     "Southbank"
+    ],
+    [
+     10808,
+     "Adelaide CBD"
+    ],
+    [
+     10809,
+     "Townsville"
+    ],
+    [
      10810,
-     "Melbourne Central"
+     "Marion"
     ],
     [
      10811,
-     "Brisbane City"
+     "Melbourne Central"
     ],
     [
      10812,
-     "Launceston"
+     "Brisbane City"
     ],
     [
      10813,
@@ -4066,83 +4219,83 @@
     ],
     [
      10814,
-     "Fremantle"
+     "Launceston"
     ],
     [
      10815,
-     "Newcastle"
+     "Fremantle"
     ],
     [
      10816,
-     "Marion"
+     "Newcastle"
     ],
     [
      10817,
-     "Docklands"
+     "Marion"
     ],
     [
      10818,
-     "Hobart"
+     "Docklands"
     ],
     [
      10819,
-     "Joondalup"
+     "Hobart"
     ],
     [
      10820,
-     "Geelong"
+     "Joondalup"
     ],
     [
      10821,
-     "Adelaide CBD"
+     "Geelong"
     ],
     [
      10822,
-     "Glenelg"
-    ],
-    [
-     10823,
-     "Brisbane City"
-    ],
-    [
-     10824,
-     "Chatswood"
-    ],
-    [
-     10825,
-     "Parramatta"
-    ],
-    [
-     10826,
      "Adelaide CBD"
     ],
     [
-     10827,
-     "Brisbane North"
+     10823,
+     "Glenelg"
     ],
     [
-     10828,
+     10824,
+     "Brisbane City"
+    ],
+    [
+     10825,
+     "Chatswood"
+    ],
+    [
+     10826,
      "Parramatta"
     ],
     [
+     10827,
+     "Adelaide CBD"
+    ],
+    [
+     10828,
+     "Brisbane North"
+    ],
+    [
      10829,
-     "Bondi"
+     "Parramatta"
     ],
     [
      10830,
-     "Joondalup"
+     "Bondi"
     ],
     [
      10831,
-     "Southbank"
+     "Joondalup"
     ],
     [
      10832,
-     "Melbourne Central"
+     "Southbank"
     ],
     [
      10833,
-     "Joondalup"
+     "Melbourne Central"
     ],
     [
      10834,
@@ -4154,66 +4307,70 @@
     ],
     [
      10836,
-     "Gold Coast"
+     "Joondalup"
     ],
     [
      10837,
-     "Sydney CBD"
+     "Gold Coast"
     ],
     [
      10838,
-     "Canberra Centre"
+     "Sydney CBD"
     ],
     [
      10839,
-     "Cairns"
+     "Canberra Centre"
     ],
     [
      10840,
-     "Gold Coast"
+     "Cairns"
     ],
     [
      10841,
-     "Geelong"
-    ],
-    [
-     10842,
-     "Darwin"
-    ],
-    [
-     10843,
-     "Chadstone"
-    ],
-    [
-     10844,
-     "Brisbane North"
-    ],
-    [
-     10845,
      "Gold Coast"
     ],
     [
+     10842,
+     "Geelong"
+    ],
+    [
+     10843,
+     "Darwin"
+    ],
+    [
+     10844,
+     "Chadstone"
+    ],
+    [
+     10845,
+     "Brisbane North"
+    ],
+    [
      10846,
-     "Parramatta"
+     "Gold Coast"
     ],
     [
      10847,
-     "Fremantle"
+     "Parramatta"
     ],
     [
      10848,
-     "Townsville"
-    ],
-    [
-     10849,
      "Fremantle"
     ],
     [
+     10849,
+     "Townsville"
+    ],
+    [
      10850,
-     "Bondi"
+     "Fremantle"
     ],
     [
      10851,
+     "Bondi"
+    ],
+    [
+     10852,
      "Launceston"
     ]
    ]
@@ -4226,7 +4383,7 @@
    "rows": [
     [
      "Adelaide",
-     12001.9
+     12014.65
     ],
     [
      "Brisbane",

@@ -43,7 +43,7 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B32 | P2 | "Where do you want to reach on the ladder?" at the start | Goal shown in the player bar |
 | B33 | P2 | Job offer page with Guided / Standard / Stretch contracts at every promotion (D22) | Hints and Show answer follow the contract |
 
-## Milestone 4: Accounts and saved progress (29–31 Dec) 🔍 built 20 Dec, in review
+## Milestone 4: Accounts and saved progress (29–31 Dec) ✅ done 20 Dec
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B19 | P2 | Supabase project, migrations for the 7 tables, Row Level Security | Migration files in repo |
@@ -52,7 +52,7 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B22 | P2 | Guest limited to Missions 1–2, then "register to save" | — |
 | B23 | P2 | Delete my account | Row and auth user removed |
 
-## Milestone 5: Boss, streak, badges (1–2 Jan)
+## Milestone 5: Boss, streak, badges (1–2 Jan) 🔍 built 21 Dec, in review
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B24 | P2 | Boss: The Disappearing Revenue (4 auto-graded steps) + promotion to Data Analyst | Playable |
