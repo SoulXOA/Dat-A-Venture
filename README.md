@@ -62,6 +62,29 @@ Beat the boss to be promoted to Data Analyst. Chapter 2 (statistics, cohorts, re
 
 _Why each choice was made is recorded in the [decision log](DECISIONS.md)._
 
+## Screenshots
+
+**The first day: a 3D intro.** Choose your character, then a start-up or a big corporation, walk in, meet HR, sign your offer and sit down at your desk.
+
+| | |
+| --- | --- |
+| ![Choosing a character on the street outside SoulMart](docs/screenshots/game-intro-street.jpg) | ![Choosing between the start-up and the big corporation](docs/screenshots/game-intro-pathway.jpg) |
+| ![HR asks where you see yourself in the company](docs/screenshots/game-intro-hr.jpg) | ![The job offer on the meeting table, with three contracts](docs/screenshots/game-intro-offer.jpg) |
+| ![Walking to your desk on the office floor](docs/screenshots/game-intro-desk.jpg) | ![The journey map of Chapter 1 missions](docs/screenshots/game-journey-map.jpg) |
+
+**A SQL mission.** You type real SQL, it runs in the browser on SoulMart's data, and the server checks the result rather than the exact wording.
+
+![Mission 5: a correct SELECT query with its result table](docs/screenshots/game-sql-mission.jpg)
+
+## Behind the scenes
+
+| | |
+| --- | --- |
+| ![Choosing business characters in Adobe Mixamo](docs/screenshots/mixamo-characters.png) | ![Writing the build journal in VS Code](docs/screenshots/vscode-devlog.png) |
+| Picking the 3D characters and their moves in **Adobe Mixamo**. They were shrunk from 211 MB to 2.1 MB for the web ([how](public/models/README.md)) | Keeping the **build journal** in VS Code, next to the code and the backlog |
+| ![The Supabase dashboard for the game's Postgres database](docs/screenshots/supabase-dashboard.png) | |
+| The game's **Supabase** (Postgres) database in Sydney, which stores players, progress, XP and usage events | |
+
 ## How this was built
 
 I designed the game, the fictional company, every mission and its SQL, the data model and the analysis. I built the app's code with an AI coding assistant (Claude): I describe each screen and feature, review and test what it writes, and keep asking until I can explain the code myself. The journal records what I learned at each step.
