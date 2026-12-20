@@ -6,7 +6,7 @@
 > MVP v0.1 target: 4 Jan 2027. Follow along in the [build journal](journal/DEVLOG.md).
 
 <!-- When live, replace these with real links -->
-**Live app:** [analyst-quest-rose.vercel.app](https://analyst-quest-rose.vercel.app/) (early build; v0.1 on 4 Jan 2027) · **60-second demo:** _coming soon_ · **Case study:** _coming Jan 2027_
+**Live app:** [analyst-quest-rose.vercel.app](https://analyst-quest-rose.vercel.app/) (early build; v0.1 on 4 Jan 2027) · **Walkthrough video:** [80 seconds, recorded on the live app](docs/video/walkthrough.mp4) · **Case study:** _coming Jan 2027_
 
 ---
 
@@ -63,6 +63,11 @@ Beat the boss to be promoted to Data Analyst. Chapter 2 (statistics, cohorts, re
 _Why each choice was made is recorded in the [decision log](DECISIONS.md)._
 
 ## Screenshots
+
+![A player walks across the road into SoulMart HQ, sits down with HR and gets a job offer](docs/screenshots/intro-walkthrough.gif)
+
+_30 seconds of the 3D intro, from Soul's [screen recording of the live app](docs/video/walkthrough.mp4)._
+
 
 **The first day: a 3D intro.** Choose your character, then a start-up or a big corporation, walk in, meet HR, sign your offer and sit down at your desk.
 
