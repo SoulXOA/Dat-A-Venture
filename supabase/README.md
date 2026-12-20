@@ -12,6 +12,8 @@ psql -d aq_test -v ON_ERROR_STOP=1 -f supabase/migrations/20261220000000_account
 psql -d aq_test -f supabase/tests/accounts.test.sql     # each \echo says what should happen
 psql -d aq_test -v ON_ERROR_STOP=1 -f supabase/migrations/20261221000000_streaks.sql
 psql -d aq_test -f supabase/tests/streaks.test.sql
+psql -d aq_test -v ON_ERROR_STOP=1 -f supabase/migrations/20261222000000_events.sql
+psql -d aq_test -f supabase/tests/events.test.sql
 ```
 
 What the tests prove:
@@ -22,3 +24,4 @@ What the tests prove:
 - Deleting the sign-in deletes all of that player's data.
 - Streaks: consecutive days count, one missed day a week is forgiven, two in a row end the streak, and the longest run is found with "gaps and islands".
 - Daily Practice pays 5 XP for the first replay each day, and only once.
+- Events: only the six known names, always tied to a player or guest id, small properties, and nobody but the server can read or write them.

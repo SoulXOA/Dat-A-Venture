@@ -3,7 +3,7 @@ import { badges, newBadges } from "@/lib/badges";
 import { newProgress, type Progress } from "@/lib/progress";
 
 const withMissions = (ids: string[], streak?: Progress["streak"]): Progress => ({
-  ...newProgress("Soul", "data-analyst"),
+  ...newProgress("Soul", "data_analyst"),
   completed: Object.fromEntries(ids.map((id) => [id, { completedAt: "2026-12-21T00:00:00Z", xpAwarded: 10 }])),
   ...(streak ? { streak } : {}),
 });

@@ -28,8 +28,16 @@ Detailed items in [BACKLOG.md](../BACKLOG.md).
 
 ## Phase 4: Interview and ship (19 to 30 Jan)
 - [ ] Install as a phone app (PWA)
+- [ ] Google Play test release started (12 testers, 14 days)
 - [ ] Release **v1.0** (by 30 Jan)
 - [ ] Retrospective: "45 days, one app, what I learned"
+
+## After 30 Jan: the store apps
+- [ ] Google Play public release
+- [ ] Richer visuals: more characters, moving between companies, animated backgrounds
+- [ ] Apple App Store
+
+Details: [BACKLOG.md](../BACKLOG.md#final-goal-a-phone-app-in-the-stores-soul-20-dec).
 
 ## Decisions log
 Moved to [DECISIONS.md](../DECISIONS.md).

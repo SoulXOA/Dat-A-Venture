@@ -23,12 +23,12 @@ I'm switching careers into data analytics, so this project is also my portfolio:
 | **SQL** (SELECT, WHERE, GROUP BY, JOINs) | Missions 5 to 10 are solved in SQL that runs in the browser; I wrote each mission's query and expected answer |
 | **Data cleaning and quality** | Mission 3 uses a deliberately messy sales table with missing and duplicate records |
 | **Data modelling** | The app's own database: players, attempts, completions, an XP ledger, streaks, events ([ER diagram](docs/DATA_MODEL.md)) |
-| **Product metrics** | Streaks and retention computed in SQL ("gaps and islands"); event tracking built in from day one |
-| **Dashboards** (Power BI) | A dashboard of the app's real usage: active players, streak retention, mission drop-off |
+| **Product metrics** | Streaks computed in SQL ("gaps and islands"); [analytics queries](docs/ANALYTICS.md) for activation, mission drop-off and D1/D7 retention on the app's own event data |
+| **Dashboards** (Power BI) | _Planned for January:_ a dashboard of the app's real usage: active players, retention, mission drop-off |
 | **Analytical reasoning** | The boss battle asks you to separate correlation from cause when SoulMart's Adelaide revenue drops 18% |
-| **Python** (pandas) | The script that generates SoulMart's synthetic data (with the story built in), plus an exploratory notebook on player data |
-| **Business analysis** | Product brief, prioritised backlog, decision log, acceptance criteria and test plan, all in this repo |
-| **Storytelling** | A case study analysing how real players use the app, with a recommendation |
+| **Python** (pandas) | The script that generates SoulMart's synthetic data (with the story built in), plus an exploratory notebook on player data (_planned_) |
+| **Business analysis** | Product brief, prioritised backlog, decision log, acceptance criteria and a [test plan with results](docs/TEST_PLAN.md), all in this repo |
+| **Storytelling** | _Planned for January:_ a case study analysing how real players use the app, with a recommendation |
 
 ## How the game works
 
@@ -45,6 +45,8 @@ Beat the boss to be promoted to Data Analyst. Chapter 2 (statistics, cohorts, re
 - **XP and levels** for every mission solved (once per mission: replays are practice), and a **promotion card** at each new rank.
 - **Daily streak**: finish a mission or a Daily Practice to keep it alive, with one streak freeze a week.
 - **Real feedback**: wrong answers get an explanation and a hint, never just "try again".
+- **Accounts** save your progress on any device; guests can try Missions 1 and 2 first.
+- **XP that can't be faked**: the database awards XP from the server's record of your answers, and Row Level Security means players can only read their own data.
 - **In-browser SQL** that runs your query on a small copy of SoulMart's data and checks the result, so any correct query passes. No install needed.
 
 ## Built with
@@ -73,6 +75,8 @@ I designed the game, the fictional company, every mission and its SQL, the data 
 - [Product spec](docs/PRODUCT_SPEC.md): what the MVP is and isn't
 - [Roadmap](docs/ROADMAP.md): phases, milestones and what's done
 - [Data model](docs/DATA_MODEL.md): tables and how they relate
+- [Analytics](docs/ANALYTICS.md): SQL for activation, completion and retention
+- [Test plan and results](docs/TEST_PLAN.md)
 - [Mission design](docs/missions/README.md): how a mission is written, with a template
 - [Build journal](journal/DEVLOG.md): daily log of what I built and learned
 - [Later](docs/LATER.md): ideas parked until after the MVP

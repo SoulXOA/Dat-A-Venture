@@ -12,6 +12,7 @@ import { levelFromXp, titleForLevel } from "@/lib/levels";
 import { completeMission, contractFor, currentRank, earnedXp, GUEST_MISSIONS, type Progress } from "@/lib/progress";
 import { preloadDatabase, runQuery } from "@/lib/sql-runner";
 import type { Mission, QueryResult } from "@/lib/types";
+import { track } from "@/lib/track";
 import { setAccountProgress, useAccount, useProgress } from "@/lib/use-progress";
 import { DataTable } from "./data-table";
 import { PlayerBar } from "./player-bar";
@@ -113,6 +114,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
       }
       setResult(graded);
       if (!graded.correct) setWrongTries((n) => n + 1);
+      track("answer_submitted", { mission: mission.id, question: question.id, correct: graded.correct, attempt: wrongTries + 1 });
     });
   }
 
@@ -161,6 +163,8 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
       const levelAfter = levelFromXp(after.xp);
       const rankBefore = currentRank(ranks, before);
       const rankAfter = currentRank(ranks, after);
+      track("mission_completed", { mission: mission.id, xp: xpGained, replay: isReplay, revealed: revealed.length });
+      if (levelAfter > levelBefore) track("level_increased", { level: levelAfter });
       setOutcome({
         xpGained,
         isReplay,
@@ -199,6 +203,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
     const begin = () => {
       setAnswer(mission.questions[0].starter ?? "");
       setStarted(true);
+      track("mission_started", { mission: mission.id });
     };
     if (!signedIn) return begin();
     startChecking(async () => {
