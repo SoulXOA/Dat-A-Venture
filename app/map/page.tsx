@@ -1,26 +1,79 @@
 "use client";
-// /map: Chapter 1's missions. All are open; the next one in order is highlighted.
+// /map: Chapter 1's missions as a path. All are open; the next one in order is
+// highlighted, and the player's intern walks along the path to it.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { InternAvatar } from "@/components/intern-avatar";
 import { PlayerBar } from "@/components/player-bar";
-import { chapter, missionOrder, playableMissionIds } from "@/lib/content";
-import { recommendedNext } from "@/lib/progress";
+import { chapter, missionOrder, playableMissionIds, ranks } from "@/lib/content";
+import { avatars, needsOffer, recommendedNext } from "@/lib/progress";
 import { useProgress } from "@/lib/use-progress";
 
 const order = missionOrder.map((m) => m.id);
 const playable = new Set(playableMissionIds());
+// Where the intern stood last time, so it can walk from there to the next mission.
+const LAST_STOP_KEY = "analyst-quest.map-stop";
+const AVATAR_SIZE = 64;
 
 export default function MapPage() {
   const router = useRouter();
-  const [progress] = useProgress();
+  const [progress, save] = useProgress();
+  const listRef = useRef<HTMLOListElement>(null);
+  const walkerRef = useRef<HTMLDivElement>(null);
 
+  const needsFirstOffer = progress ? needsOffer(ranks, progress) && !progress.contract : false;
   useEffect(() => {
     if (progress === null) router.replace("/join");
-  }, [progress, router]);
+    else if (needsFirstOffer) router.replace("/offer");
+  }, [progress, needsFirstOffer, router]);
 
-  if (!progress) return <p className="p-8 text-center">Loading…</p>;
-  const next = recommendedNext(order, progress);
+  const next = progress ? recommendedNext(order, progress) : undefined;
+  const stop = next ? order.indexOf(next) : order.length - 1;
+  const hasAvatar = Boolean(progress?.avatar);
+  const ready = Boolean(progress) && !needsFirstOffer;
+
+  // Place the intern beside its mission, walking there from the last stop.
+  // This moves the element directly (no React state), measured from the page.
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const walker = walkerRef.current;
+    if (!list || !walker) return;
+    const topFor = (index: number) => {
+      const item = list.children[index] as HTMLElement | undefined;
+      return item ? item.offsetTop + item.offsetHeight / 2 - AVATAR_SIZE / 2 - 6 : 0;
+    };
+    const place = () => {
+      walker.style.transitionDuration = "0ms";
+      walker.style.top = `${topFor(stop)}px`;
+    };
+
+    const savedText = window.sessionStorage.getItem(LAST_STOP_KEY);
+    const saved = savedText === null ? stop : Number(savedText);
+    window.sessionStorage.setItem(LAST_STOP_KEY, String(stop));
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer: number | undefined;
+    if (!reduceMotion && Number.isInteger(saved) && saved >= 0 && saved !== stop) {
+      const ms = Math.min(2400, 700 + 300 * Math.abs(stop - saved));
+      walker.style.transitionDuration = "0ms";
+      walker.style.top = `${topFor(saved)}px`;
+      walker.getBoundingClientRect(); // apply the start position before moving
+      walker.style.transitionDuration = `${ms}ms`;
+      walker.style.top = `${topFor(stop)}px`;
+      walker.dataset.walking = "true";
+      timer = window.setTimeout(() => (walker.dataset.walking = "false"), ms);
+    } else {
+      place();
+    }
+    window.addEventListener("resize", place);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.clearTimeout(timer);
+    };
+  }, [stop, hasAvatar, ready]);
+
+  if (!progress || needsFirstOffer) return <p className="p-8 text-center">Loading…</p>;
+  const promoted = needsOffer(ranks, progress);
 
   return (
     <main className="mx-auto w-full max-w-3xl px-5 py-8">
@@ -31,7 +84,49 @@ export default function MapPage() {
       <p className="mt-1 text-ink/80">
         Play in order for the full story, or jump to any mission if you already know the skill.
       </p>
-      <ol className="mt-4 space-y-3">
+
+      {promoted && (
+        <p className="mt-4 rounded-xl bg-ink p-4 text-white">
+          You&apos;ve been promoted.{" "}
+          <Link href="/offer" className="font-semibold text-sky underline">
+            Review your new job offer
+          </Link>
+        </p>
+      )}
+
+      {!progress.avatar && (
+        <div className="mt-4 rounded-xl bg-white p-4 ring-1 ring-sky">
+          <p className="font-semibold">New: choose your intern character</p>
+          <div className="mt-2 flex gap-3">
+            {avatars.map((a) => (
+              <button
+                key={a}
+                type="button"
+                onClick={() => save({ ...progress, avatar: a })}
+                className="flex items-center gap-2 rounded-full px-4 py-2 font-semibold ring-1 ring-ink/25 hover:ring-sky"
+              >
+                <InternAvatar variant={a} size={36} />
+                {a === "man" ? "Man" : "Woman"}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="relative mt-4">
+        {/* The path the intern walks along */}
+        <div aria-hidden="true" className="absolute top-6 bottom-6 left-7 w-1 -translate-x-1/2 rounded-full border-l-4 border-dashed border-sky/60" />
+        {progress.avatar && (
+          <div
+            ref={walkerRef}
+            data-walking="false"
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 z-10 flex w-14 justify-center transition-[top] ease-in-out"
+          >
+            <InternAvatar variant={progress.avatar} size={AVATAR_SIZE} />
+          </div>
+        )}
+      <ol ref={listRef} className="space-y-3">
         {missionOrder.map((mission, index) => {
           const done = Boolean(progress.completed[mission.id]);
           const isNext = mission.id === next;
@@ -44,11 +139,14 @@ export default function MapPage() {
                 ? "Next up"
                 : "Ready";
           return (
-            <li key={mission.id}>
+            <li key={mission.id} className="flex items-center gap-2">
+              <span aria-hidden="true" className="relative flex w-14 shrink-0 justify-center">
+                <span className={`h-4 w-4 rounded-full ring-4 ring-mist ${done ? "bg-green-700" : isNext ? "bg-ember" : "bg-sky"}`} />
+              </span>
               <Link
                 href={`/mission/${mission.id}`}
                 aria-current={isNext ? "step" : undefined}
-                className={`flex items-center gap-4 rounded-xl p-4 hover:ring-2 hover:ring-sky ${
+                className={`flex flex-1 items-center gap-4 rounded-xl p-4 hover:ring-2 hover:ring-sky ${
                   isBoss ? "bg-ink text-white" : "bg-white"
                 } ${isNext ? "ring-2 ring-ember" : "ring-1 ring-ink/10"}`}
               >
@@ -77,6 +175,7 @@ export default function MapPage() {
           );
         })}
       </ol>
+      </div>
     </main>
   );
 }

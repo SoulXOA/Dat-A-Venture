@@ -1,11 +1,14 @@
 // The home page (the "/" address). Everything it shows about SoulMart and the
 // missions comes from content/chapter-1.json, not from this file, so missions
 // can be added or corrected without touching the code.
+import { OfficeScene } from "@/components/office-scene";
 import { StartButton } from "@/components/start-button";
 import chapterOne from "@/content/chapter-1.json";
 
 export default function Home() {
   const { company, career, chapter } = chapterOne;
+  const ladderTopDown = [...career.ladder].reverse();
+  const chapterOneTop = career.ranks[career.ranks.length - 1].title;
 
   return (
     <main className="mx-auto w-full max-w-3xl px-5 py-10 sm:py-16">
@@ -16,6 +19,9 @@ export default function Home() {
           Learn data analysis by doing the job. Start as a {career.startingRank}, solve real data
           missions, earn XP and get promoted.
         </p>
+        <div className="mt-6">
+          <OfficeScene />
+        </div>
       </header>
 
       <section aria-labelledby="welcome" className="mb-10 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-sky/30">
@@ -24,6 +30,39 @@ export default function Home() {
         </h2>
         <p className="mt-3 leading-relaxed">{company.welcome}</p>
         <StartButton />
+      </section>
+
+      <section aria-labelledby="ladder" className="mb-10">
+        <h2 id="ladder" className="font-display text-2xl font-semibold">
+          Climb the corporate ladder
+        </h2>
+        <p className="mt-1 text-ink/80">
+          Choose how high you want to go. Each promotion comes with a new job offer and a bigger (fictional) salary.
+        </p>
+        <ol className="mt-4 space-y-2">
+          {ladderTopDown.map((rung, i) => {
+            const isStart = rung.title === career.startingRank;
+            const inChapterOne = career.ranks.some((r) => r.title === rung.title);
+            return (
+              <li
+                key={rung.title}
+                style={{ marginLeft: `${(ladderTopDown.length - 1 - i) * 4}%` }}
+                className={`flex items-center justify-between gap-3 rounded-xl px-4 py-3 ${
+                  isStart ? "bg-ember text-white" : inChapterOne ? "bg-white ring-1 ring-sky" : "bg-white/60 ring-1 ring-ink/10"
+                }`}
+              >
+                <span className="font-semibold">
+                  {rung.title}
+                  {isStart && <span className="ml-2 text-sm font-normal">You start here</span>}
+                  {rung.title === chapterOneTop && <span className="ml-2 text-sm font-normal text-ink/70">End of Chapter 1</span>}
+                </span>
+                <span className={`text-sm ${isStart ? "text-white" : "text-ink/70"}`}>
+                  from ${rung.salary.toLocaleString("en-AU")}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
       <section aria-labelledby="map">

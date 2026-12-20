@@ -66,3 +66,20 @@ export type QueryResult = { columns: string[]; rows: (string | number | null)[][
 export type MissionSummary = { id: string; title: string; objective: string; xp: number };
 
 export type Rank = { title: string; unlockedBy: string | null; message?: string };
+
+/** One rung of the career ladder, with its fictional base salary in AUD a year. */
+export type LadderRung = { title: string; salary: number };
+
+/**
+ * A job offer's terms. Higher pay means less help: hints and "Show answer"
+ * come later (DECISIONS.md D22). XP is the same on every contract.
+ */
+export type Contract = {
+  id: string;
+  name: string;
+  pay: number;
+  hintAfter: number;
+  revealAfter: number;
+  summary: string;
+  pitch: string;
+};

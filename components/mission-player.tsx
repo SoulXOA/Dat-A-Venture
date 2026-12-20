@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { checkAnswer, checkSqlAnswer, revealAnswer } from "@/app/actions";
-import { company, missionOrder, ranks } from "@/lib/content";
+import { company, contracts, missionOrder, ranks } from "@/lib/content";
 import type { GradeResult } from "@/lib/grade";
 import { levelFromXp, titleForLevel } from "@/lib/levels";
-import { completeMission, currentRank, earnedXp } from "@/lib/progress";
+import { completeMission, contractFor, currentRank, earnedXp } from "@/lib/progress";
 import { preloadDatabase, runQuery } from "@/lib/sql-runner";
 import type { Mission, QueryResult } from "@/lib/types";
 import { useProgress } from "@/lib/use-progress";
@@ -16,9 +16,6 @@ import { PlayerBar } from "./player-bar";
 import { QueryResultTable } from "./query-result";
 import { SchemaPanel } from "./schema-panel";
 import { RichText } from "./rich-text";
-
-/** Wrong tries before "Show answer" appears. */
-const REVEAL_AFTER = 3;
 
 type Outcome = {
   xpGained: number;
@@ -66,10 +63,12 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
 
   if (!progress) return <p className="p-8 text-center">Loading…</p>;
 
+  // The player's contract decides when hints and "Show answer" appear (D22).
+  const { hintAfter, revealAfter } = contractFor(contracts, progress);
   const question = mission.questions[qIndex];
   const isRevealed = shownAnswer !== null;
   const questionDone = result?.correct === true || isRevealed;
-  const canReveal = !questionDone && wrongTries >= REVEAL_AFTER;
+  const canReveal = !questionDone && wrongTries >= revealAfter;
   const isLast = qIndex === mission.questions.length - 1;
   const nextMissionId = order[order.indexOf(mission.id) + 1];
 
@@ -194,12 +193,15 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
             </p>
           )}
           {outcome.promotion && (
-            <p className="mt-3 rounded-xl bg-ink p-4 font-semibold text-white">
+            <div className="mt-3 rounded-xl bg-ink p-4 font-semibold text-white">
               <span className="block text-sm uppercase tracking-widest text-sky">Promoted: {outcome.promotion.title}</span>
               <span className="mt-1 block">
                 {company.manager}: &ldquo;{outcome.promotion.message ?? `Great work. You're promoted to ${outcome.promotion.title}!`}&rdquo;
               </span>
-            </p>
+              <Link href="/offer" className="mt-3 inline-block rounded-full bg-ember px-5 py-2 text-sm text-white">
+                See your new job offer
+              </Link>
+            </div>
           )}
           <div className="mt-6 flex flex-wrap gap-3">
             {nextMissionId && (
@@ -332,7 +334,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
             )}
 
             <div aria-live="polite" className="mt-4">
-              {!result && queryError && wrongTries >= 1 && (
+              {!result && queryError && wrongTries >= hintAfter && (
                 <p className="text-sm">
                   <strong>Hint:</strong> {question.hint}
                 </p>
@@ -354,7 +356,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
                 <div className="rounded-xl bg-orange-50 p-4 ring-1 ring-ember/40">
                   <p className="font-semibold text-orange-900">✗ Not yet</p>
                   <p className="mt-1">{result.feedback}</p>
-                  {wrongTries >= 1 && (
+                  {wrongTries >= hintAfter && (
                     <p className="mt-2 text-sm">
                       <strong>Hint:</strong> {question.hint}
                     </p>

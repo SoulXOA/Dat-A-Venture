@@ -14,12 +14,14 @@ import m08 from "@/content/missions/m08.json";
 import m09 from "@/content/missions/m09.json";
 import m10 from "@/content/missions/m10.json";
 import schema from "@/content/soulmart-schema.json";
-import type { Mission, MissionSummary, Rank } from "./types";
+import type { Contract, LadderRung, Mission, MissionSummary, Rank } from "./types";
 
 export const chapter = chapterOne.chapter;
 export const company = chapterOne.company;
 export const career = chapterOne.career;
 export const ranks: Rank[] = chapterOne.career.ranks;
+export const ladder: LadderRung[] = chapterOne.career.ladder;
+export const contracts: Contract[] = chapterOne.career.contracts;
 
 const missions: Record<string, Mission> = {
   m01: m01 as Mission,
