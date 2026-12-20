@@ -11,7 +11,8 @@ Good ideas that are not in the MVP. Anything new goes here first, not into the c
 - Move mission content from JSON into the database
 - DuckDB in the browser for bigger analytics missions
 - PostHog analytics
-- Push reminders; install as a phone app (PWA)
+- Push reminders; install as a phone app (PWA); Google Play and App Store release (see the [final goal in the backlog](../BACKLOG.md#final-goal-a-phone-app-in-the-stores-soul-20-dec))
+- Richer visuals: more characters, moving between companies, live animated backgrounds (see the [visuals track](../BACKLOG.md#visuals-track-a-richer-game-world-soul-20-dec))
 - Leaderboards (private leagues, not public), multiplayer
 - AI hints and AI managers
 - Paid plans (only after people find it useful and come back)

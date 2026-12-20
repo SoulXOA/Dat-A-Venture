@@ -3,6 +3,7 @@
 // play missions with XP awarded by the database, and delete the account.
 // Every input comes from the browser, so every input is checked here.
 import { headers } from "next/headers";
+import { career } from "@/lib/content";
 import { isProgress, type Progress } from "@/lib/progress";
 import {
   cleanProfileFields,
@@ -66,9 +67,15 @@ export async function signUp(email: unknown, password: unknown, name: unknown, g
     return { ok: false, message: "That email may already have an account. Try logging in instead." };
   }
 
-  const { error: profileError } = await createAdminClient().from("profiles").insert({ id: data.user.id, ...fields });
+  const { error: profileError } = await createAdminClient()
+    .from("profiles")
+    .insert({ id: data.user.id, career_id: career.id, ...fields });
   if (profileError) return { ok: false, message: "We couldn't set up your profile. Please try again." };
   if (guestProgress) await importGuestMissions(data.user.id, guestProgress);
+  // Not through trackEvent: the new player isn't signed in until they confirm their email.
+  await createAdminClient()
+    .from("events")
+    .insert({ user_id: data.user.id, name: "account_created", properties: { from_guest: Boolean(guestProgress) } });
   return { ok: true, needsConfirmation: !data.session };
 }
 
@@ -100,7 +107,7 @@ export async function updateProfile(fields: unknown): Promise<boolean> {
   if (!existing) {
     // Signed in but no profile yet (rare): create it with the server key.
     if (!clean.display_name) return false;
-    const { error } = await createAdminClient().from("profiles").insert({ id: userId, ...clean });
+    const { error } = await createAdminClient().from("profiles").insert({ id: userId, career_id: career.id, ...clean });
     return !error;
   }
   const { error } = await supabase.from("profiles").update(clean).eq("id", userId);
@@ -133,6 +140,37 @@ export async function deleteAccount(): Promise<boolean> {
   if (error) return false;
   await (await createUserClient()).auth.signOut();
   return true;
+}
+
+export type EventName =
+  | "account_created"
+  | "career_selected"
+  | "mission_started"
+  | "answer_submitted"
+  | "mission_completed"
+  | "level_increased";
+const EVENT_NAMES: EventName[] = ["account_created", "career_selected", "mission_started", "answer_submitted", "mission_completed", "level_increased"];
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Saves one usage event. Inputs come from the browser, so only known event
+ * names, a random-looking id and a few short, flat properties are kept.
+ */
+export async function trackEvent(name: unknown, properties: unknown, anonymousId: unknown): Promise<void> {
+  if (!accountsEnabled() || !EVENT_NAMES.includes(name as EventName)) return;
+  const props: Record<string, string | number | boolean> = {};
+  if (typeof properties === "object" && properties !== null) {
+    for (const [key, value] of Object.entries(properties).slice(0, 8)) {
+      if (!/^[a-z_]{1,30}$/.test(key)) continue;
+      if (typeof value === "string") props[key] = value.slice(0, 60);
+      else if (typeof value === "number" && Number.isFinite(value)) props[key] = value;
+      else if (typeof value === "boolean") props[key] = value;
+    }
+  }
+  const userId = await currentUserId();
+  const anon = typeof anonymousId === "string" && UUID.test(anonymousId) ? anonymousId : null;
+  if (!userId && !anon) return;
+  await createAdminClient().from("events").insert({ user_id: userId, anonymous_id: anon, name, properties: props });
 }
 
 function friendlyAuthError(message: string): string {

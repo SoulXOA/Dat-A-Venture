@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { InternAvatar } from "@/components/intern-avatar";
 import { company, contracts, ladder, ranks } from "@/lib/content";
 import { acceptOffer, contractFor, currentRank, needsOffer, salaryFor } from "@/lib/progress";
+import { track } from "@/lib/track";
 import { useProgress } from "@/lib/use-progress";
 
 const money = (n: number) => `$${n.toLocaleString("en-AU")}`;
@@ -32,6 +33,8 @@ export default function OfferPage() {
   function accept(event: React.FormEvent) {
     event.preventDefault();
     if (!progress) return;
+    // The first offer is where every new player, guest or signed-up, starts their career.
+    if (!progress.contract) track("career_selected", { career: progress.careerId, goal: progress.goal ?? "", contract: selected });
     save(acceptOffer(ranks, progress, selected));
     router.push("/map");
   }

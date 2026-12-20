@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { contracts, ladder, ranks } from "@/lib/content";
 import { acceptOffer, contractFor, isProgress, needsOffer, newProgress, salaryFor } from "@/lib/progress";
 
-const intern = () => newProgress("Soul", "data-analyst", { avatar: "woman", goal: "Head of Analytics" });
+const intern = () => newProgress("Soul", "data_analyst", { avatar: "woman", goal: "Head of Analytics" });
 
 describe("job offers", () => {
   it("a new player needs to accept the intern offer", () => {
@@ -51,7 +51,7 @@ describe("job offers", () => {
 
 describe("saved progress", () => {
   it("accepts old saves without a character, goal or contract", () => {
-    expect(isProgress(newProgress("Soul", "data-analyst"))).toBe(true);
+    expect(isProgress(newProgress("Soul", "data_analyst"))).toBe(true);
   });
   it("accepts the new fields and rejects bad ones", () => {
     expect(isProgress(acceptOffer(ranks, intern(), "guided"))).toBe(true);

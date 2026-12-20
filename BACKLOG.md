@@ -52,7 +52,7 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B22 | P2 | Guest limited to Missions 1–2, then "register to save" | — |
 | B23 | P2 | Delete my account | Row and auth user removed |
 
-## Milestone 5: Boss, streak, badges (1–2 Jan) 🔍 built 21 Dec, in review
+## Milestone 5: Boss, streak, badges (1–2 Jan) ✅ done 20 Dec
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B24 | P2 | Boss: The Disappearing Revenue (4 auto-graded steps) + promotion to Data Analyst | Playable |
@@ -60,7 +60,7 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B26 | P2 | 3–5 basic achievements (first mission, first SQL, first promotion, 3-day streak, boss) | Shown on profile |
 | B27 | P2 | "Chapter 2 coming soon" end screen | — |
 
-## Milestone 6: Ship v0.1 (3–4 Jan)
+## Milestone 6: Ship v0.1 (3–4 Jan) 🔍 B28–B29 built 21 Dec, in review; tag and demo on 4 Jan
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B28 | P2 | `events` tracking for the 6 MVP events | Rows appear in Supabase |
@@ -76,6 +76,29 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 - Harder question sets for Standard and Stretch contracts, on top of less help (Soul's choice, D22)
 - Admin page of event counts
 
+## Final goal: a phone app in the stores (Soul, 20 Dec)
+The end goal is to package Analyst Quest as an app on Google Play and the Apple App Store for a wider audience. In order, after v0.1:
+
+| ID | Step | Notes |
+| --- | --- | --- |
+| B40 | **Installable web app (PWA)**: icon, full screen, add to home screen | About a day; free. Every later step builds on it |
+| B41 | **Streak reminder notification** | Makes it feel like a real app, which the stores (especially Apple) look for |
+| B42 | **Store paperwork**: privacy policy page, icon, screenshots, description, age rating, data-safety form | Delete account (needed by Apple) already exists |
+| B43 | **Wrap with Capacitor** for Android and iPhone from the same code | No rewrite |
+| B44 | **Google Play**: developer account (about US$25 once); new personal accounts need 12 testers for 14 days before going public | Start the tester period early; aim for late January |
+| B45 | **Apple App Store**: developer account (about A$149 a year), a Mac or cloud Mac to build, review for every release | After there are users, or a Mac is available |
+
+Prices and store rules were checked on 20 Dec 2026 and change often: check again before paying.
+
+## Visuals track: a richer game world (Soul, 20 Dec)
+For the store release the game needs more than the current characters. Planned after v0.1, alongside the store work:
+- More graphics: more characters, colleagues (Sarah and the team), office scenes for each mission
+- Moving between companies: travel from SoulMart to the next company (SoulGrid, SoulBank and the rest) with a transition scene
+- Live animated backgrounds (a lightweight 3D or video scene), which turn off with "reduce motion" and on slow phones
+- Celebration animations for promotions and badges
+
+These need real artwork. The options are commissioning an illustrator, licensed asset packs, or carefully reviewed AI-assisted art. Decide before starting, because it affects cost and licensing.
+
 ## Portfolio artefacts (alongside the build)
 | Artefact | When | Where |
 | --- | --- | --- |
@@ -85,6 +108,7 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | ERD | 29 Dec (with migrations) | [docs/DATA_MODEL.md](docs/DATA_MODEL.md) |
 | Architecture diagram | 29 Dec | docs/ARCHITECTURE.md |
 | Risk register | Done 18 Dec (first cut) | [docs/BRIEF_REVIEW.md](docs/BRIEF_REVIEW.md) |
-| Test plan + results | 3–4 Jan | docs/TEST_PLAN.md |
+| Test plan + results | Done 21 Dec (live checks by Soul before 4 Jan) | [docs/TEST_PLAN.md](docs/TEST_PLAN.md) |
+| Analytics queries | Done 21 Dec | [docs/ANALYTICS.md](docs/ANALYTICS.md) |
 | Demo video | 4 Jan | README |
 | Case study | 5–18 Jan | docs/CASE_STUDY.md |
