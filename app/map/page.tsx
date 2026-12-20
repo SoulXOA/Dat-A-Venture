@@ -9,7 +9,8 @@ import { OfficeBackdrop } from "@/components/office-backdrop";
 import { PlayerBar } from "@/components/player-bar";
 import { chapter, missionOrder, playableMissionIds, ranks } from "@/lib/content";
 import { avatars, needsOffer, recommendedNext } from "@/lib/progress";
-import { useProgress } from "@/lib/use-progress";
+import { badges } from "@/lib/badges";
+import { useAccount, useProgress } from "@/lib/use-progress";
 
 const order = missionOrder.map((m) => m.id);
 const playable = new Set(playableMissionIds());
@@ -20,6 +21,7 @@ const AVATAR_SIZE = 64;
 export default function MapPage() {
   const router = useRouter();
   const [progress, save] = useProgress();
+  const account = useAccount();
   const listRef = useRef<HTMLOListElement>(null);
   const walkerRef = useRef<HTMLDivElement>(null);
 
@@ -94,6 +96,17 @@ export default function MapPage() {
             Review your new job offer
           </Link>
         </p>
+      )}
+
+      {progress.completed[chapter.boss.id] && (
+        <div className="mt-4 rounded-xl bg-white p-4 ring-2 ring-ember">
+          <p className="font-display text-lg font-semibold">Chapter 1 complete. Chapter 2 is coming soon!</p>
+          <p className="mt-1 text-sm">
+            {account?.signedIn
+              ? "Replay any mission for Daily Practice: 5 XP once a day, and it keeps your streak going."
+              : "Replay any mission to sharpen your skills while you wait."}
+          </p>
+        </div>
       )}
 
       {!progress.avatar && (
@@ -178,6 +191,29 @@ export default function MapPage() {
         })}
       </ol>
       </div>
+
+      <section aria-labelledby="badges" className="mt-10">
+        <h2 id="badges" className="font-display text-xl font-semibold">
+          Badges
+        </h2>
+        <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {badges.map((badge) => {
+            const has = badge.earned(progress);
+            return (
+              <li
+                key={badge.id}
+                className={`rounded-xl p-3 text-center ${has ? "bg-white ring-2 ring-sky" : "bg-white/60 text-ink/70 ring-1 ring-ink/10"}`}
+              >
+                <span aria-hidden="true" className={`block text-3xl ${has ? "" : "opacity-40 grayscale"}`}>
+                  {badge.icon}
+                </span>
+                <span className="mt-1 block font-semibold">{badge.title}</span>
+                <span className="block text-xs">{has ? "Earned" : badge.howTo}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     </main>
   );
 }

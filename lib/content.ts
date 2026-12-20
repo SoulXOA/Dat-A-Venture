@@ -13,6 +13,7 @@ import m07 from "@/content/missions/m07.json";
 import m08 from "@/content/missions/m08.json";
 import m09 from "@/content/missions/m09.json";
 import m10 from "@/content/missions/m10.json";
+import boss01 from "@/content/missions/boss01.json";
 import schema from "@/content/soulmart-schema.json";
 import type { Contract, LadderRung, Mission, MissionSummary, Rank } from "./types";
 
@@ -34,6 +35,7 @@ const missions: Record<string, Mission> = {
   m08: m08 as Mission,
   m09: m09 as Mission,
   m10: m10 as Mission,
+  boss01: boss01 as Mission,
 };
 
 /** The SoulMart database tables and their columns, shown beside SQL questions. */

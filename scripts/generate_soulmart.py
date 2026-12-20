@@ -8,8 +8,10 @@ Outputs:
   data/csv/*.csv            - the same tables, to open in Excel or Power BI
 
 The story is built into the numbers on purpose: Adelaide's revenue falls by
-about 18% from October to November 2026, mostly in Electronics, while the
-rest of the country stays roughly flat. That is the boss battle's mystery.
+about 18% from October to November 2026. Electronics is the category that
+falls most, and the Adelaide CBD store loses about half its revenue, while
+the rest of the country grows. That is the boss battle's mystery. The data
+shows *where* revenue fell, not *why*: that's a question for the store.
 
 Run:  python scripts/generate_soulmart.py
 """
@@ -105,7 +107,8 @@ def make_orders(month_start, days, count, electronics_weight_adelaide):
     return rows
 
 october = make_orders(date(2026, 10, 1), 31, 430, electronics_weight_adelaide=1.6)
-november = make_orders(date(2026, 11, 1), 30, 430, electronics_weight_adelaide=1.6)
+# In November, Adelaide shoppers buy far fewer Electronics (weight 1.6 → 0.5).
+november = make_orders(date(2026, 11, 1), 30, 430, electronics_weight_adelaide=0.5)
 
 def adelaide_revenue(rows):
     return sum(r["total"] for r in rows if r["store_id"] in ADELAIDE_IDS)

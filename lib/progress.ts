@@ -14,7 +14,11 @@ export type Progress = {
   goal?: string;
   /** The contract (job offer) accepted, and the rank it was accepted at. */
   contract?: { id: string; rank: string };
+  /** Daily streak, worked out by the database. Signed-in players only. */
+  streak?: Streak;
 };
+
+export type Streak = { current: number; longest: number; playedToday: boolean; freezeUsed: boolean };
 
 /** Guests may play these missions; the rest need a free account (DECISIONS.md D5). */
 export const GUEST_MISSIONS = ["m01", "m02"];
@@ -127,6 +131,7 @@ export function isProgress(value: unknown): value is Progress {
     (p.avatar === undefined || avatars.includes(p.avatar)) &&
     (p.goal === undefined || typeof p.goal === "string") &&
     (p.contract === undefined ||
-      (typeof p.contract === "object" && p.contract !== null && typeof p.contract.id === "string" && typeof p.contract.rank === "string"))
+      (typeof p.contract === "object" && p.contract !== null && typeof p.contract.id === "string" && typeof p.contract.rank === "string")) &&
+    (p.streak === undefined || (typeof p.streak === "object" && p.streak !== null && typeof p.streak.current === "number"))
   );
 }

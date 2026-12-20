@@ -20,10 +20,13 @@ type ProfileRow = {
  * Uses the player's own client, so Row Level Security limits it to their rows.
  */
 export async function loadProgress(supabase: SupabaseClient, userId: string): Promise<Progress | null> {
-  const [profile, completions, xp] = await Promise.all([
+  const [profile, completions, xp, streak] = await Promise.all([
     supabase.from("profiles").select("display_name, career_id, avatar, goal, contract_id, contract_rank").eq("id", userId).maybeSingle<ProfileRow>(),
     supabase.from("mission_completions").select("mission_id, completed_at, xp_awarded").eq("user_id", userId),
     supabase.from("player_xp").select("xp").eq("user_id", userId).maybeSingle<{ xp: number }>(),
+    supabase
+      .rpc("streak_stats", { p_user_id: userId })
+      .maybeSingle<{ current_streak: number; longest_streak: number; played_today: boolean; freeze_used_this_week: boolean }>(),
   ]);
   if (profile.error || completions.error || xp.error) throw new Error("Could not load progress");
   if (!profile.data) return null;
@@ -39,6 +42,17 @@ export async function loadProgress(supabase: SupabaseClient, userId: string): Pr
     ...(p.avatar ? { avatar: p.avatar } : {}),
     ...(p.goal ? { goal: p.goal } : {}),
     ...(p.contract_id && p.contract_rank ? { contract: { id: p.contract_id, rank: p.contract_rank } } : {}),
+    // Streaks need the second database script; without it, carry on without one.
+    ...(streak.data && !streak.error
+      ? {
+          streak: {
+            current: streak.data.current_streak,
+            longest: streak.data.longest_streak,
+            playedToday: streak.data.played_today,
+            freezeUsed: streak.data.freeze_used_this_week,
+          },
+        }
+      : {}),
   };
 }
 
@@ -122,7 +136,7 @@ export async function recordAttempt(
   });
 }
 
-export type PlayResult = { xpGained: number; xpEarned: number; isReplay: boolean };
+export type PlayResult = { xpGained: number; xpEarned: number; isReplay: boolean; practiceXp: number };
 
 /** Finishes a play. The database works out and awards the XP (complete_play). */
 export async function finishPlay(userId: string, playId: string, missionId: string): Promise<PlayResult | null> {
@@ -135,7 +149,7 @@ export async function finishPlay(userId: string, playId: string, missionId: stri
       p_mission_xp: summary.xp,
       p_question_ids: mission.questions.map((q) => q.id),
     })
-    .single<{ xp_gained: number; xp_earned: number; is_replay: boolean }>();
+    .single<{ xp_gained: number; xp_earned: number; is_replay: boolean; practice_xp?: number }>();
   if (error || !data) return null;
-  return { xpGained: data.xp_gained, xpEarned: data.xp_earned, isReplay: data.is_replay };
+  return { xpGained: data.xp_gained, xpEarned: data.xp_earned, isReplay: data.is_replay, practiceXp: data.practice_xp ?? 0 };
 }
