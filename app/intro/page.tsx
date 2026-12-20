@@ -32,6 +32,7 @@ export default function IntroPage() {
   const reduced = useRef(false);
 
   const [step, setStep] = useState<Step>("loading");
+  const [loaded, setLoaded] = useState(0);
   const [fade, setFade] = useState(false);
   const [name, setName] = useState("");
   const [avatar, setAvatar] = useState<Avatar>("woman");
@@ -57,9 +58,17 @@ export default function IntroPage() {
       try {
         const world = new IntroWorld(canvasRef.current, reduced.current);
         world.start();
-        world.chooseCharacter("woman");
         worldRef.current = world;
-        setStep("who");
+        // The realistic characters (about 2 MB) load only here. If they fail,
+        // the simple ones drawn in code stand in.
+        world
+          .load((f) => !cancelled && setLoaded(f))
+          .catch(() => {})
+          .finally(() => {
+            if (cancelled) return;
+            world.chooseCharacter("woman");
+            setStep("who");
+          });
       } catch {
         router.replace("/join");
       }
@@ -160,7 +169,16 @@ export default function IntroPage() {
         className={`pointer-events-none absolute inset-0 bg-mist transition-opacity duration-500 motion-reduce:duration-0 ${fade || step === "loading" ? "opacity-100" : "opacity-0"}`}
         aria-hidden="true"
       />
-      {step === "loading" && <p className="absolute inset-0 grid place-items-center font-semibold">Opening the doors…</p>}
+      {step === "loading" && (
+        <div className="absolute inset-0 grid place-items-center">
+          <div className="w-64 text-center">
+            <p className="font-semibold">Opening the doors…</p>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-white ring-1 ring-ink/10" role="progressbar" aria-label="Loading the 3D intro" aria-valuenow={Math.round(loaded * 100)} aria-valuemin={0} aria-valuemax={100}>
+              <div className="h-full bg-ember transition-[width]" style={{ width: `${Math.round(loaded * 100)}%` }} />
+            </div>
+          </div>
+        </div>
+      )}
 
       <Link
         href="/join"

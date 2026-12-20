@@ -7,7 +7,14 @@
 // The React page (app/intro/page.tsx) asks for each step; every step returns a
 // promise that settles when its animation ends. With reduced motion, every
 // step jumps straight to its end.
+//
+// The people are realistic Mixamo characters with Mixamo moves (D30), loaded
+// from public/models/ by load(). Until they arrive, or if they can't load,
+// the low-poly people drawn in code stand in for them.
 import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
 import type { Avatar, Pathway } from "@/lib/progress";
 
 const COLORS = {
@@ -38,8 +45,22 @@ type Person = THREE.Group & {
     walking: boolean;
     waving: boolean;
     seated: boolean;
+    shaking: boolean;
     phase: number;
+    /** Set once a realistic model is attached. */
+    model?: { mixer: THREE.AnimationMixer; actions: Record<string, THREE.AnimationAction>; playing: string; root: THREE.Object3D };
+    walkSpeed: number;
   };
+};
+
+/** Mixamo's walk covers about 1.7 m per second at normal speed. */
+const MODEL_WALK_SPEED = 1.7;
+const MODEL_FILES = {
+  woman: "/models/player-woman.glb",
+  man: "/models/player-man.glb",
+  hr: "/models/hr.glb",
+  sarah: "/models/sarah.glb",
+  moves: "/models/moves.glb",
 };
 
 type Tween = { start: number; duration: number; step: (k: number) => void; done: () => void };
@@ -288,7 +309,7 @@ function makePerson(look: Look): Person {
     legs.push(pivot);
   });
 
-  person.userData = { legs, arms, body, walking: false, waving: false, seated: false, phase: 0 };
+  person.userData = { legs, arms, body, walking: false, waving: false, seated: false, shaking: false, phase: 0, walkSpeed: 1.5 };
   return person;
 }
 
@@ -356,6 +377,9 @@ export class IntroWorld {
   private roomSign: THREE.MeshBasicMaterial;
   private signs: Record<Pathway, THREE.Texture>;
   private pathway: Pathway = "corporate";
+  private colleagues: Person[] = [];
+  private spareModels: Partial<Record<Avatar, THREE.Object3D>> = {};
+  private clips: THREE.AnimationClip[] = [];
   private places: { street: THREE.Group; room: THREE.Group; office: THREE.Group } = {} as never;
 
   constructor(
@@ -642,7 +666,108 @@ export class IntroWorld {
       c.rotation.y = Math.PI;
       this.sit(c);
       o.add(c);
+      this.colleagues.push(c);
     });
+  }
+
+  /**
+   * Loads the realistic people and their moves (about 2 MB), then swaps them in
+   * for the low-poly ones. Reports progress from 0 to 1. If anything fails, the
+   * low-poly people stay, so the intro still works.
+   */
+  async load(onProgress?: (fraction: number) => void) {
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    const entries = Object.entries(MODEL_FILES);
+    let done = 0;
+    const results = await Promise.all(
+      entries.map(async ([key, url]) => {
+        const gltf = await loader.loadAsync(url);
+        done += 1;
+        onProgress?.(done / entries.length);
+        return [key, gltf] as const;
+      }),
+    );
+    const files = Object.fromEntries(results);
+    this.clips = files.moves.animations.map((clip) => {
+      if (clip.name !== "walk") return clip;
+      // Keep the walk on the spot: the code moves the person, not the animation.
+      const walk = clip.clone();
+      const hips = walk.tracks.find((t) => t.name.endsWith("Hips.position"));
+      if (hips) for (let i = 0; i < hips.values.length; i += 3) {
+        hips.values[i] = hips.values[0];
+        hips.values[i + 2] = hips.values[2];
+      }
+      return walk;
+    });
+    this.attachModel(this.people.woman, files.woman.scene);
+    this.attachModel(this.people.man, files.man.scene);
+    this.attachModel(this.hr, files.hr.scene);
+    this.attachModel(this.sarah, files.sarah.scene);
+    // Colleagues: a copy of HR (who works upstairs), and a copy of whichever
+    // player character wasn't chosen (set in showPathways).
+    this.attachModel(this.colleagues[0], cloneSkinned(files.hr.scene));
+    this.spareModels = { woman: cloneSkinned(files.woman.scene), man: cloneSkinned(files.man.scene) };
+  }
+
+  private attachModel(p: Person, model: THREE.Object3D) {
+    const u = p.userData;
+    if (u.model) {
+      p.remove(u.model.root);
+      u.model.mixer.stopAllAction();
+    }
+    model.scale.setScalar(0.01); // Mixamo works in centimetres
+    model.traverse((o) => {
+      if (o instanceof THREE.Mesh) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+        o.frustumCulled = false;
+      }
+    });
+    u.body.visible = false;
+    p.add(model);
+    const mixer = new THREE.AnimationMixer(model);
+    const actions: Record<string, THREE.AnimationAction> = {};
+    for (const clip of this.clips) {
+      const action = mixer.clipAction(clip);
+      if (clip.name === "standToSit") {
+        action.setLoop(THREE.LoopOnce, 1);
+        action.clampWhenFinished = true;
+      }
+      actions[clip.name] = action;
+    }
+    u.model = { mixer, actions, playing: "", root: model };
+    // The staff badge hangs on the chest bone, so it moves with the body.
+    if (u.badge) {
+      let chest: THREE.Object3D | undefined;
+      model.traverse((o) => {
+        if (!chest && /Spine2$/.test(o.name)) chest = o;
+      });
+      if (chest) {
+        const badge = u.badge;
+        const shown = badge.scale.x > 0.5;
+        badge.removeFromParent();
+        const holder = new THREE.Group();
+        holder.add(badge);
+        holder.scale.setScalar(100);
+        holder.position.set(0, -47, -8.5);
+        chest.add(holder);
+        badge.scale.setScalar(shown ? 1 : 0.001);
+      }
+    }
+    this.play(p, p.userData.seated ? "sit" : "idle", 0);
+  }
+
+  private play(p: Person, name: string, fade = 0.35) {
+    const m = p.userData.model;
+    if (!m || m.playing === name) return;
+    const next = m.actions[name] ?? m.actions.idle;
+    if (!next) return;
+    const prev = m.actions[m.playing];
+    next.reset().play();
+    if (prev && fade > 0) prev.crossFadeTo(next, this.reducedMotion ? 0.01 : fade, false);
+    else if (prev) prev.stop();
+    m.playing = name;
   }
 
   /** Draws only the place the player is in, so far-off rooms don't show through the sky. */
@@ -703,8 +828,15 @@ export class IntroWorld {
       }
     }
     const people = [...Object.values(this.people), this.hr, this.sarah];
-    for (const p of people) {
+    for (const p of [...people, ...this.colleagues]) {
       const u = p.userData;
+      if (u.model) {
+        const want = u.walking ? "walk" : u.shaking ? "handshake" : u.waving ? "wave" : u.seated ? "sit" : "idle";
+        this.play(p, want);
+        if (u.model.actions.walk) u.model.actions.walk.timeScale = u.walkSpeed / MODEL_WALK_SPEED;
+        u.model.mixer.update(this.reducedMotion && !u.seated ? 0 : dt);
+        continue;
+      }
       u.phase += dt * (u.walking ? 9 : 2);
       if (u.walking && !this.reducedMotion) {
         const swing = Math.sin(u.phase) * 0.55;
@@ -785,6 +917,7 @@ export class IntroWorld {
       const heading = Math.atan2(to.x - from.x, to.z - from.z);
       await this.turn(p, heading, 220);
       p.userData.walking = true;
+      p.userData.walkSpeed = speed;
       await this.animate((distance / speed) * 1000, (k) => p.position.lerpVectors(from, to, k));
       p.userData.walking = false;
     }
@@ -811,7 +944,10 @@ export class IntroWorld {
   /** Step 2: the other character leaves; the camera rises to show both companies. */
   async showPathways(avatar: Avatar) {
     this.player = this.people[avatar];
-    const other = this.people[avatar === "woman" ? "man" : "woman"];
+    const otherAvatar: Avatar = avatar === "woman" ? "man" : "woman";
+    const other = this.people[otherAvatar];
+    const spare = this.spareModels[otherAvatar];
+    if (spare && this.colleagues[1]) this.attachModel(this.colleagues[1], spare);
     this.player.userData.waving = false;
     this.player.scale.setScalar(1);
     other.visible = false;
@@ -883,12 +1019,19 @@ export class IntroWorld {
     if (!p) return;
     this.letter.visible = false;
     this.envelope.visible = false;
-    await this.moveCamera(new THREE.Vector3(ROOM.x + 2.2, 1.9, ROOM.z + 1.4), new THREE.Vector3(ROOM.x, 1.3, ROOM.z - 1.1), 800);
+    await this.moveCamera(new THREE.Vector3(ROOM.x + 2.9, 1.7, ROOM.z - 0.4), new THREE.Vector3(ROOM.x, 1.2, ROOM.z - 1.1), 800);
     this.stand(p);
     this.stand(this.hr);
+    // Step out from the chair to the table, facing HR.
+    await this.walk(p, [new THREE.Vector3(ROOM.x + 0.55, 0, ROOM.z - 0.2), new THREE.Vector3(ROOM.x + 0.55, 0, ROOM.z - 0.45)], 1);
+    await this.turn(p, Math.PI, 200);
     p.userData.arms[0].rotation.x = -1.1;
     this.hr.userData.arms[1].rotation.x = -1.1;
-    await this.wait(500);
+    p.userData.shaking = true;
+    this.hr.userData.shaking = true;
+    await this.wait(1600);
+    p.userData.shaking = false;
+    this.hr.userData.shaking = false;
     const badge = p.userData.badge;
     if (badge) await this.animate(500, (k) => badge.scale.setScalar(Math.max(0.001, k)));
     await this.wait(700);
