@@ -3,7 +3,7 @@ import "server-only";
 // Server Functions in app/account-actions.ts and app/actions.ts.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { contracts, getMission, getMissionSummary, ladder } from "@/lib/content";
-import { avatars, GUEST_MISSIONS, type Avatar, type Progress } from "@/lib/progress";
+import { avatars, GUEST_MISSIONS, pathways, type Avatar, type Pathway, type Progress } from "@/lib/progress";
 import { createAdminClient } from "@/lib/supabase/server";
 
 type ProfileRow = {
@@ -11,6 +11,7 @@ type ProfileRow = {
   career_id: string;
   avatar: Avatar | null;
   goal: string | null;
+  pathway: Pathway | null;
   contract_id: string | null;
   contract_rank: string | null;
 };
@@ -21,7 +22,7 @@ type ProfileRow = {
  */
 export async function loadProgress(supabase: SupabaseClient, userId: string): Promise<Progress | null> {
   const [profile, completions, xp, streak] = await Promise.all([
-    supabase.from("profiles").select("display_name, career_id, avatar, goal, contract_id, contract_rank").eq("id", userId).maybeSingle<ProfileRow>(),
+    supabase.from("profiles").select("display_name, career_id, avatar, goal, pathway, contract_id, contract_rank").eq("id", userId).maybeSingle<ProfileRow>(),
     supabase.from("mission_completions").select("mission_id, completed_at, xp_awarded").eq("user_id", userId),
     supabase.from("player_xp").select("xp").eq("user_id", userId).maybeSingle<{ xp: number }>(),
     supabase
@@ -41,6 +42,7 @@ export async function loadProgress(supabase: SupabaseClient, userId: string): Pr
     ),
     ...(p.avatar ? { avatar: p.avatar } : {}),
     ...(p.goal ? { goal: p.goal } : {}),
+    ...(p.pathway ? { pathway: p.pathway } : {}),
     ...(p.contract_id && p.contract_rank ? { contract: { id: p.contract_id, rank: p.contract_rank } } : {}),
     // Streaks need the second database script; without it, carry on without one.
     ...(streak.data && !streak.error
@@ -60,6 +62,7 @@ export type ProfileFields = {
   name?: string;
   avatar?: Avatar;
   goal?: string;
+  pathway?: Pathway;
   contract?: { id: string; rank: string };
 };
 
@@ -70,6 +73,7 @@ export function cleanProfileFields(input: unknown): Record<string, string> {
   if (typeof f.name === "string" && f.name.trim()) out.display_name = f.name.trim().slice(0, 40);
   if (typeof f.avatar === "string" && avatars.includes(f.avatar)) out.avatar = f.avatar;
   if (typeof f.goal === "string" && ladder.some((r) => r.title === f.goal)) out.goal = f.goal;
+  if (typeof f.pathway === "string" && pathways.includes(f.pathway)) out.pathway = f.pathway;
   const c = f.contract;
   if (c && typeof c.id === "string" && typeof c.rank === "string" && contracts.some((k) => k.id === c.id) && ladder.some((r) => r.title === c.rank)) {
     out.contract_id = c.id;

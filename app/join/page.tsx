@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { InternAvatar } from "@/components/intern-avatar";
 import { career, company, ladder } from "@/lib/content";
-import { newProgress, type Avatar } from "@/lib/progress";
+import { PATHWAYS } from "@/lib/pathways";
+import { newProgress, type Avatar, type Pathway } from "@/lib/progress";
 import { useProgress } from "@/lib/use-progress";
 
 const comingSoon = ["Business Analyst", "Data Engineer", "Data Scientist"];
@@ -21,11 +22,12 @@ export default function JoinPage() {
   const [name, setName] = useState("");
   const [avatar, setAvatar] = useState<Avatar>("woman");
   const [goal, setGoal] = useState(goals[goals.length - 1].title);
+  const [pathway, setPathway] = useState<Pathway>("corporate");
 
   function join(event: React.FormEvent) {
     event.preventDefault();
     if (!name.trim()) return;
-    save(newProgress(name, career.id, { avatar, goal }));
+    save(newProgress(name, career.id, { avatar, goal, pathway }));
     router.push("/offer");
   }
 
@@ -70,6 +72,28 @@ export default function JoinPage() {
                     className="h-4 w-4 accent-ember"
                   />
                   <span className="font-semibold">{c.label}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend className="font-semibold">Choose your pathway</legend>
+          <div className="mt-2 space-y-2">
+            {(Object.keys(PATHWAYS) as Pathway[]).map((p) => (
+              <label key={p} className={radioCard}>
+                <input
+                  type="radio"
+                  name="pathway"
+                  value={p}
+                  checked={pathway === p}
+                  onChange={() => setPathway(p)}
+                  className="h-4 w-4 accent-ember"
+                />
+                <span>
+                  <span className="font-semibold">{PATHWAYS[p].label}</span>: {PATHWAYS[p].company}
+                  <span className="block text-sm text-ink/70">{PATHWAYS[p].blurb}</span>
                 </span>
               </label>
             ))}

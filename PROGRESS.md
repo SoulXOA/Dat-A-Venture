@@ -11,6 +11,7 @@ Where the build is right now. Update at the end of every session. Daily story an
 | 17 Dec | Repo, README, product spec, roadmap, data model, journal | first commit |
 | 18 Dec | Adopted master brief; review, decisions, backlog and this board | docs/PROJECT_BRIEF.md, docs/BRIEF_REVIEW.md |
 | 18 Dec | Starter Next.js app (SoulMart welcome page) | app/ |
+| 21 Dec | Milestone 6: usage events, analytics SQL, test plan; app-store final goal in the backlog | PR #10 |
 | 20 Dec | Milestone 5: boss battle, daily streak, five badges; data regenerated so the Adelaide story is true | PR #9 |
 | 20 Dec | Milestone 4: accounts, saved progress, XP awarded by the database; Supabase set up and sign-up confirmed working on the live site | PR #8 |
 | 20 Dec | Character, career goal, job offers and office background (D22, D23) | PR #7 |
@@ -20,7 +21,8 @@ Where the build is right now. Update at the end of every session. Daily story an
 | 18 Dec | B01–B03: tools installed, app runs on Soul's PC, Sarah's message rewritten by Soul, deployed to Vercel | [analyst-quest-rose.vercel.app](https://analyst-quest-rose.vercel.app/) |
 
 ## In progress
-- Milestone 6 (B28–B29, PR open): usage events for the six MVP events (D28), analytics SQL for activation, completion and D1/D7 retention ([ANALYTICS.md](docs/ANALYTICS.md)), and the test plan with results ([TEST_PLAN.md](docs/TEST_PLAN.md)). Waiting on: Soul runs `supabase/migrations/20261222000000_events.sql` (and the streaks script if not done yet), works through the live-site checklist in the test plan, and merges.
+- 3D intro (D29, PR open): character, Start-up or Big Corporation, HR meeting with the offer on the table, staff badge, desk, and into the journey map. Waiting on: Soul runs `supabase/migrations/20261223000000_pathway.sql`, plays it on the preview, and merges.
+- Milestone 6: tag v0.1 and record the demo on 4 Jan; Soul works through the live-site checklist in [TEST_PLAN.md](docs/TEST_PLAN.md).
 
 ## Known issues
 - Guests' progress (Missions 1–2) is saved only in their browser until they create an account.

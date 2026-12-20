@@ -47,6 +47,9 @@ Last full run: 20–21 Dec 2026, Milestones 1–6.
 | Focus moves to each new question for screen readers | ✅ Pass (local) |
 | Walking animation off with "reduce motion" | ✅ Pass (local) |
 | Status not shown by colour alone (Completed / Next up text) | ✅ Pass |
+| 3D intro: keyboard only, with reduced motion, from start to map (11 s) | ✅ Pass (local) |
+| 3D intro: no WebGL → plain form at /join | ✅ Pass (local) |
+| 3D intro on a phone (390 px): questions in the bottom sheet, scene above | ✅ Pass (local, software 3D) |
 | Full screen-reader run-through (NVDA or VoiceOver) | ⏳ Not done yet |
 
 ## To check on the live site before announcing v0.1 (Soul)

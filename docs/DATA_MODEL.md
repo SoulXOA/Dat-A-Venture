@@ -18,6 +18,7 @@ erDiagram
         text career_id "data_analyst"
         text avatar "man or woman"
         text goal "rung of the ladder"
+        text pathway "startup or corporate"
         text contract_id "guided, standard, stretch"
         text contract_rank
         timestamptz created_at

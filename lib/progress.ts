@@ -12,6 +12,8 @@ export type Progress = {
   avatar?: Avatar;
   /** The rung of the ladder the player wants to reach. */
   goal?: string;
+  /** Start-up or big corporation, chosen in the intro (D29). */
+  pathway?: Pathway;
   /** The contract (job offer) accepted, and the rank it was accepted at. */
   contract?: { id: string; rank: string };
   /** Daily streak, worked out by the database. Signed-in players only. */
@@ -26,10 +28,13 @@ export const GUEST_MISSIONS = ["m01", "m02"];
 export type Avatar = "man" | "woman";
 export const avatars: Avatar[] = ["man", "woman"];
 
+export type Pathway = "startup" | "corporate";
+export const pathways: Pathway[] = ["startup", "corporate"];
+
 export function newProgress(
   name: string,
   careerId: string,
-  extra: { avatar?: Avatar; goal?: string } = {},
+  extra: { avatar?: Avatar; goal?: string; pathway?: Pathway } = {},
 ): Progress {
   return { version: 1, name: name.trim().slice(0, 40), careerId, xp: 0, completed: {}, ...extra };
 }
@@ -130,6 +135,7 @@ export function isProgress(value: unknown): value is Progress {
     p.completed !== null &&
     (p.avatar === undefined || avatars.includes(p.avatar)) &&
     (p.goal === undefined || typeof p.goal === "string") &&
+    (p.pathway === undefined || pathways.includes(p.pathway)) &&
     (p.contract === undefined ||
       (typeof p.contract === "object" && p.contract !== null && typeof p.contract.id === "string" && typeof p.contract.rank === "string")) &&
     (p.streak === undefined || (typeof p.streak === "object" && p.streak !== null && typeof p.streak.current === "number"))

@@ -27,7 +27,7 @@ export default function MapPage() {
 
   const needsFirstOffer = progress ? needsOffer(ranks, progress) && !progress.contract : false;
   useEffect(() => {
-    if (progress === null) router.replace("/join");
+    if (progress === null) router.replace("/intro");
     else if (needsFirstOffer) router.replace("/offer");
   }, [progress, needsFirstOffer, router]);
 
