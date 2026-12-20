@@ -56,3 +56,21 @@ Deployed it live on Vercel: https://analyst-quest-rose.vercel.app/
 **How it felt:** It felt great to challenge myself by designing the challenges, not just answering them.
 
 **Next:** Missions 7–10 and the Chapter 1 boss.
+
+Day 3 — 20 Dec 2026: Chapter 1 complete, real accounts live
+
+**What I built/tested:**
+- Played and merged Missions 7–10 (sorting, grouping and joining in SQL), so all 10 Chapter 1 missions are live.
+- Got stuck on a SQL question and realised players need a way out. I designed a "Show answer" rule: after 3 wrong tries you can reveal the answer, but that question earns no XP.
+- Shaped the game's story: pick a Woman or Man intern who walks between missions on a map, choose a career goal (Data Analyst up to Head of Analytics), and accept an intern job offer. Higher-paid contracts give less help, and harder questions come later.
+- Added an upbeat office background to the landing page and map.
+- Set up Supabase (a cloud Postgres database), connected it to Vercel with environment variables, and ran the database script. Sign-up and saved progress now work on my phone and laptop.
+
+**What I learned:**
+- How the pieces talk: GitHub stores the code, Vercel builds and publishes it, and the app talks to Supabase with a URL and a publishable key.
+- Secret keys and passwords stay out of the code and the chat. They live in Vercel as environment variables.
+- The security rules for player data are written in SQL, the language I'm learning.
+
+**How it felt:** I still can't believe the things I'm building as it feels surreal to see my imagination into reality. I am enjoying learning and playing on the journey itself, looking forward to completely deploying the final version of the application.
+
+**Next:** Boss battle "The Disappearing Revenue", daily streaks and badges.
