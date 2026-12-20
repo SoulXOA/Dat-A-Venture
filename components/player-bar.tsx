@@ -1,22 +1,42 @@
 "use client";
 import Link from "next/link";
-import { ranks } from "@/lib/content";
+import { contracts, ladder, ranks } from "@/lib/content";
 import { levelProgress, titleForLevel } from "@/lib/levels";
-import { currentRank, type Progress } from "@/lib/progress";
+import { contractFor, currentRank, salaryFor, type Progress } from "@/lib/progress";
+import { InternAvatar } from "./intern-avatar";
 
 // The strip at the top of the game: who you are, your rank, level and XP.
 export function PlayerBar({ progress }: { progress: Progress }) {
   const { level, into, needed, fraction } = levelProgress(progress.xp);
+  const rank = currentRank(ranks, progress);
+  const salary = progress.contract ? salaryFor(ladder, rank, contractFor(contracts, progress)) : null;
   return (
     <header className="mb-8 rounded-2xl bg-ink p-5 text-white">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <Link href="/map" className="font-display text-lg font-bold text-sky hover:underline">
           Analyst Quest
         </Link>
-        <p className="text-sm text-white/80">
-          {progress.name} · <span className="font-semibold text-white">{currentRank(ranks, progress)}</span>
-        </p>
+        <div className="flex items-center gap-3">
+          {progress.avatar && (
+            <span className="rounded-full bg-white/10 p-1">
+              <InternAvatar variant={progress.avatar} size={40} />
+            </span>
+          )}
+          <p className="text-sm text-white/80">
+            {progress.name} · <span className="font-semibold text-white">{rank}</span>
+            {salary !== null && (
+              <Link href="/offer" className="block text-xs text-white/80 hover:underline">
+                ${salary.toLocaleString("en-AU")} a year (game money)
+              </Link>
+            )}
+          </p>
+        </div>
       </div>
+      {progress.goal && (
+        <p className="mt-2 text-xs text-white/70">
+          Goal: <span className="font-semibold text-white">{progress.goal}</span>
+        </p>
+      )}
       <div className="mt-4 flex items-center justify-between text-sm">
         <span>
           Level {level} · {titleForLevel(level)}

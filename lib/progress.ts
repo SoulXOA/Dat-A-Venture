@@ -1,6 +1,6 @@
 // The player's progress and the rules for changing it. Pure functions only:
 // saving to the browser happens in lib/use-progress.ts.
-import type { Rank } from "./types";
+import type { Contract, LadderRung, Rank } from "./types";
 
 export type Progress = {
   version: 1;
@@ -8,10 +8,46 @@ export type Progress = {
   careerId: string;
   xp: number;
   completed: Record<string, { completedAt: string; xpAwarded: number }>;
+  /** Which intern character the player chose. Older saves don't have one. */
+  avatar?: Avatar;
+  /** The rung of the ladder the player wants to reach. */
+  goal?: string;
+  /** The contract (job offer) accepted, and the rank it was accepted at. */
+  contract?: { id: string; rank: string };
 };
 
-export function newProgress(name: string, careerId: string): Progress {
-  return { version: 1, name: name.trim().slice(0, 40), careerId, xp: 0, completed: {} };
+export type Avatar = "man" | "woman";
+export const avatars: Avatar[] = ["man", "woman"];
+
+export function newProgress(
+  name: string,
+  careerId: string,
+  extra: { avatar?: Avatar; goal?: string } = {},
+): Progress {
+  return { version: 1, name: name.trim().slice(0, 40), careerId, xp: 0, completed: {}, ...extra };
+}
+
+/** Fictional yearly salary for a rank on a contract, rounded to the nearest $500. */
+export function salaryFor(ladder: LadderRung[], rank: string, contract: Contract): number {
+  const base = ladder.find((rung) => rung.title === rank)?.salary ?? ladder[0].salary;
+  return Math.round((base * contract.pay) / 500) * 500;
+}
+
+/** The contract in force, falling back to the first (most help) one. */
+export function contractFor(contracts: Contract[], progress: Progress): Contract {
+  return contracts.find((c) => c.id === progress.contract?.id) ?? contracts[0];
+}
+
+/**
+ * True when the player has a new rank they haven't accepted an offer for yet,
+ * including a brand-new player who hasn't signed the intern offer.
+ */
+export function needsOffer(ranks: Rank[], progress: Progress): boolean {
+  return progress.contract?.rank !== currentRank(ranks, progress);
+}
+
+export function acceptOffer(ranks: Rank[], progress: Progress, contractId: string): Progress {
+  return { ...progress, contract: { id: contractId, rank: currentRank(ranks, progress) } };
 }
 
 /**
@@ -84,6 +120,10 @@ export function isProgress(value: unknown): value is Progress {
     typeof p.careerId === "string" &&
     typeof p.xp === "number" &&
     typeof p.completed === "object" &&
-    p.completed !== null
+    p.completed !== null &&
+    (p.avatar === undefined || avatars.includes(p.avatar)) &&
+    (p.goal === undefined || typeof p.goal === "string") &&
+    (p.contract === undefined ||
+      (typeof p.contract === "object" && p.contract !== null && typeof p.contract.id === "string" && typeof p.contract.rank === "string"))
   );
 }

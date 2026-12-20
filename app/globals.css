@@ -15,6 +15,28 @@ body {
   color: var(--color-ink);
 }
 
+/* The intern walks: legs and arms swing from the hip and shoulder. */
+.aq-leg, .aq-arm {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+/* .aq-walking is set by the walking prop; data-walking="true" by the map while it moves. */
+:is(.aq-walking, [data-walking="true"] svg) :is(.aq-leg-left, .aq-arm-right) {
+  animation: aq-swing 0.5s ease-in-out infinite alternate;
+}
+:is(.aq-walking, [data-walking="true"] svg) :is(.aq-leg-right, .aq-arm-left) {
+  animation: aq-swing 0.5s ease-in-out infinite alternate-reverse;
+}
+:is(.aq-walking, [data-walking="true"] svg) { animation: aq-bob 0.25s ease-in-out infinite alternate; }
+@keyframes aq-swing {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(14deg); }
+}
+@keyframes aq-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2px); }
+}
+
 /* Respect people who ask their device for less motion (accessibility). */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
