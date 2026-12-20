@@ -1,0 +1,35 @@
+{
+  "q1": {
+    "type": "choice",
+    "correct": "b",
+    "wrongFeedback": {
+      "a": "Adelaide CBD appears in two rows, so one row can't be a whole store.",
+      "c": "Coffee beans 1kg appears in two rows, so one row can't be a whole product.",
+      "d": "Two rows share the same date, so one row can't be a whole day."
+    },
+    "explanation": "Every row has its own order_id, and no order_id repeats. So one row = one order. That's this table's grain."
+  },
+  "q2": {
+    "type": "number",
+    "correct": 6,
+    "mistakes": [
+      { "value": 7, "feedback": "Close! You counted the header line too. It holds the column names, not data." }
+    ],
+    "explanation": "There are 6 rows of data, orders 1001 to 1006. The header isn't counted."
+  },
+  "q3": {
+    "type": "number",
+    "correct": 6,
+    "explanation": "6 columns: order_id, order_date, store, product, quantity and total. Each one is a different detail about an order."
+  },
+  "q4": {
+    "type": "choice",
+    "correct": "c",
+    "wrongFeedback": {
+      "a": "order_id identifies the order, but it doesn't say where it happened.",
+      "b": "order_date says when, not where.",
+      "d": "total says how much was spent, not where."
+    },
+    "explanation": "The store column says where each sale happened. Matching a business question to the right column is the first step in every analysis."
+  }
+}

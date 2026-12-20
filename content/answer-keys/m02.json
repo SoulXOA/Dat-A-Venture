@@ -1,0 +1,42 @@
+{
+  "q1": {
+    "type": "number",
+    "correct": 200,
+    "tolerance": 0.01,
+    "mistakes": [
+      { "value": 40, "feedback": "That's the average. The total means adding every order together." },
+      { "value": 5, "feedback": "That's the number of orders (a count). Revenue adds up the money." }
+    ],
+    "explanation": "49.50 + 18.00 + 65.25 + 30.00 + 37.25 = $200.00."
+  },
+  "q2": {
+    "type": "number",
+    "correct": 40,
+    "tolerance": 0.01,
+    "mistakes": [
+      { "value": 200, "feedback": "That's the total. Divide it by the number of orders to get the average." },
+      { "value": 5, "feedback": "That's the number of orders. Average = total ÷ number of orders." }
+    ],
+    "explanation": "$200.00 ÷ 5 orders = $40.00 per order."
+  },
+  "q3": {
+    "type": "choice",
+    "correct": "b",
+    "wrongFeedback": {
+      "a": "Adelaide had more orders, but its average is $200 ÷ 5 = $40. Melbourne's is $300 ÷ 4 = $75.",
+      "c": "Work out both: Adelaide $200 ÷ 5 = $40, Melbourne $300 ÷ 4 = $75.",
+      "d": "You have everything you need: each store's total and its number of orders."
+    },
+    "explanation": "Melbourne Central: $300 ÷ 4 = $75 per order, almost double Adelaide's $40. Averages let you compare stores with different numbers of orders."
+  },
+  "q4": {
+    "type": "choice",
+    "correct": "b",
+    "wrongFeedback": {
+      "a": "Order count is only one measure. Melbourne made $100 more with fewer orders.",
+      "c": "Adelaide did have more orders (5 vs 4), so not everything.",
+      "d": "They can be compared: you've just calculated count, total and average for both."
+    },
+    "explanation": "A good answer gives the full picture: Adelaide won on number of orders, Melbourne won on revenue and average order value. Which one matters depends on the question the business is asking."
+  }
+}

@@ -1,0 +1,337 @@
+"use client";
+// Plays one mission: brief → questions one at a time → reward.
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { checkAnswer, checkSqlAnswer } from "@/app/actions";
+import { company, missionOrder, ranks } from "@/lib/content";
+import type { GradeResult } from "@/lib/grade";
+import { levelFromXp, titleForLevel } from "@/lib/levels";
+import { completeMission, currentRank } from "@/lib/progress";
+import { preloadDatabase, runQuery } from "@/lib/sql-runner";
+import type { Mission, QueryResult } from "@/lib/types";
+import { useProgress } from "@/lib/use-progress";
+import { DataTable } from "./data-table";
+import { PlayerBar } from "./player-bar";
+import { QueryResultTable } from "./query-result";
+import { SchemaPanel } from "./schema-panel";
+import { RichText } from "./rich-text";
+
+type Outcome = {
+  xpGained: number;
+  isReplay: boolean;
+  levelUp: { level: number; title: string } | null;
+  promotion: { title: string; message?: string } | null;
+};
+
+const order = missionOrder.map((m) => m.id);
+
+export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number }) {
+  const router = useRouter();
+  const [progress, save] = useProgress();
+  const [started, setStarted] = useState(false);
+  const [qIndex, setQIndex] = useState(0);
+  const [answer, setAnswer] = useState("");
+  const [result, setResult] = useState<GradeResult | null>(null);
+  const [wrongTries, setWrongTries] = useState(0);
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [queryResult, setQueryResult] = useState<QueryResult | null>(null);
+  const [queryError, setQueryError] = useState<string | null>(null);
+  const [isChecking, startChecking] = useTransition();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  // Not joined yet → join screen first.
+  useEffect(() => {
+    if (progress === null) router.replace("/join");
+  }, [progress, router]);
+
+  // SQL missions: start downloading SoulMart's database straight away.
+  const hasSql = mission.questions.some((q) => q.type === "sql");
+  useEffect(() => {
+    if (hasSql) preloadDatabase();
+  }, [hasSql]);
+
+  // Move keyboard and screen-reader focus to each new question.
+  useEffect(() => {
+    if (started) headingRef.current?.focus();
+  }, [started, qIndex, outcome]);
+
+  if (!progress) return <p className="p-8 text-center">Loading…</p>;
+
+  const question = mission.questions[qIndex];
+  const isLast = qIndex === mission.questions.length - 1;
+  const nextMissionId = order[order.indexOf(mission.id) + 1];
+
+  // SQL: run the query in the browser and show the result. Returns it, or null on an error.
+  async function run(): Promise<QueryResult | null> {
+    const outcome = await runQuery(answer);
+    if (!outcome.ok) {
+      setQueryResult(null);
+      setQueryError(outcome.error);
+      return null;
+    }
+    setQueryError(null);
+    setQueryResult(outcome.result);
+    return outcome.result;
+  }
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    if (!answer.trim() || isChecking) return;
+    startChecking(async () => {
+      let graded: GradeResult;
+      if (question.type === "sql") {
+        const ran = await run();
+        if (!ran) {
+          setResult(null);
+          setWrongTries((n) => n + 1);
+          return;
+        }
+        graded = await checkSqlAnswer(mission.id, question.id, ran);
+      } else {
+        graded = await checkAnswer(mission.id, question.id, answer);
+      }
+      setResult(graded);
+      if (!graded.correct) setWrongTries((n) => n + 1);
+    });
+  }
+
+  function onCtrlEnter(event: React.KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      event.currentTarget.form?.requestSubmit();
+    }
+  }
+
+  function next() {
+    if (!progress) return;
+    if (!isLast) {
+      const nextQuestion = mission.questions[qIndex + 1];
+      setQIndex(qIndex + 1);
+      setAnswer(nextQuestion.starter ?? "");
+      setQueryResult(null);
+      setQueryError(null);
+      setResult(null);
+      setWrongTries(0);
+      return;
+    }
+    const before = { level: levelFromXp(progress.xp), rank: currentRank(ranks, progress) };
+    const done = completeMission(progress, mission.id, xp);
+    const after = { level: levelFromXp(done.progress.xp), rank: currentRank(ranks, done.progress) };
+    save(done.progress);
+    setOutcome({
+      xpGained: done.xpGained,
+      isReplay: done.isReplay,
+      levelUp: after.level > before.level ? { level: after.level, title: titleForLevel(after.level) } : null,
+      promotion: after.rank !== before.rank ? { title: after.rank, message: ranks.find((r) => r.title === after.rank)?.message } : null,
+    });
+  }
+
+  return (
+    <main className="mx-auto w-full max-w-3xl px-5 py-8">
+      <PlayerBar progress={progress} />
+
+      <p className="text-sm font-semibold uppercase tracking-widest text-ember">
+        Mission {order.indexOf(mission.id) + 1} · {xp} XP
+      </p>
+      <h1 className="mt-1 font-display text-3xl font-bold">{mission.title}</h1>
+
+      {outcome ? (
+        <section aria-labelledby="done" className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-sky/30">
+          <h2 id="done" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-semibold">
+            Mission complete!
+          </h2>
+          {outcome.isReplay ? (
+            <p className="mt-2">Good practice. You already earned the XP for this mission, so your XP stays the same.</p>
+          ) : (
+            <p className="mt-2 text-3xl font-bold text-ember">+{outcome.xpGained} XP</p>
+          )}
+          {outcome.levelUp && (
+            <p className="mt-3 font-semibold">
+              Level up! You&apos;re now level {outcome.levelUp.level}, {outcome.levelUp.title}.
+            </p>
+          )}
+          {outcome.promotion && (
+            <p className="mt-3 rounded-xl bg-ink p-4 font-semibold text-white">
+              <span className="block text-sm uppercase tracking-widest text-sky">Promoted: {outcome.promotion.title}</span>
+              <span className="mt-1 block">
+                {company.manager}: &ldquo;{outcome.promotion.message ?? `Great work. You're promoted to ${outcome.promotion.title}!`}&rdquo;
+              </span>
+            </p>
+          )}
+          <div className="mt-6 flex flex-wrap gap-3">
+            {nextMissionId && (
+              <Link href={`/mission/${nextMissionId}`} className="rounded-full bg-ember px-6 py-3 font-semibold text-white">
+                Next mission
+              </Link>
+            )}
+            <Link href="/map" className="rounded-full px-6 py-3 font-semibold ring-1 ring-ink/20">
+              Back to the map
+            </Link>
+          </div>
+        </section>
+      ) : !started ? (
+        <section aria-label="Mission brief" className="mt-6 space-y-6">
+          <div className="rounded-2xl bg-white p-6 ring-1 ring-sky/30">
+            <p className="text-sm font-semibold text-ink/70">From {company.manager}, your manager</p>
+            <p className="mt-2 leading-relaxed">{mission.scenario}</p>
+          </div>
+          <div>
+            <h2 className="font-display text-xl font-semibold">What you&apos;ll learn</h2>
+            <p className="mt-1">{mission.objective}</p>
+          </div>
+          <div className="space-y-3 leading-relaxed">
+            {mission.explanation.map((paragraph, i) => (
+              <p key={i}>
+                <RichText text={paragraph} />
+              </p>
+            ))}
+          </div>
+          {mission.data && <DataTable data={mission.data} />}
+          {mission.moreData?.map((table) => <DataTable key={table.caption} data={table} />)}
+          {mission.tables && <SchemaPanel tables={mission.tables} />}
+          <button
+            type="button"
+            onClick={() => {
+              setAnswer(mission.questions[0].starter ?? "");
+              setStarted(true);
+            }}
+            className="rounded-full bg-ember px-6 py-3 font-semibold text-white"
+          >
+            Start the challenge
+          </button>
+        </section>
+      ) : (
+        <section aria-label="Challenge" className="mt-6 space-y-6">
+          {mission.data && <DataTable data={mission.data} />}
+          {mission.moreData?.map((table) => <DataTable key={table.caption} data={table} />)}
+          {question.type === "sql" && mission.tables && <SchemaPanel tables={mission.tables} />}
+          <form onSubmit={submit} className="rounded-2xl bg-white p-6 ring-1 ring-ink/10">
+            <p className="text-sm text-ink/70">
+              Question {qIndex + 1} of {mission.questions.length}
+            </p>
+            <h2 ref={headingRef} tabIndex={-1} className="mt-1 font-display text-xl font-semibold">
+              {question.prompt}
+            </h2>
+
+            {question.type === "choice" ? (
+              <fieldset className="mt-4 space-y-2" disabled={result?.correct}>
+                <legend className="sr-only">Choose one answer</legend>
+                {question.options!.map((option) => (
+                  <label
+                    key={option.id}
+                    className="flex cursor-pointer items-center gap-3 rounded-xl p-3 ring-1 ring-ink/15 has-[:checked]:bg-mist has-[:checked]:ring-2 has-[:checked]:ring-sky"
+                  >
+                    <input
+                      type="radio"
+                      name={question.id}
+                      value={option.id}
+                      checked={answer === option.id}
+                      onChange={() => setAnswer(option.id)}
+                      className="h-4 w-4 accent-ember"
+                    />
+                    {option.label}
+                  </label>
+                ))}
+              </fieldset>
+            ) : question.type === "sql" ? (
+              <div className="mt-4">
+                <label htmlFor="answer" className="text-sm font-semibold">
+                  Your SQL query
+                </label>
+                <textarea
+                  id="answer"
+                  rows={5}
+                  spellCheck={false}
+                  autoCapitalize="off"
+                  autoComplete="off"
+                  value={answer}
+                  onChange={(e) => setAnswer(e.target.value)}
+                  onKeyDown={onCtrlEnter}
+                  readOnly={result?.correct}
+                  className="mt-1 block w-full rounded-xl bg-ink p-4 font-mono text-sm text-white ring-1 ring-ink/25 focus:ring-2 focus:ring-sky focus:outline-none"
+                />
+                <p className="mt-1 text-xs text-ink/60">Tip: press Ctrl + Enter to check.</p>
+                {!result?.correct && (
+                  <button
+                    type="button"
+                    onClick={() => startChecking(async () => void (await run()))}
+                    disabled={!answer.trim() || isChecking}
+                    className="mt-3 rounded-full px-5 py-2 text-sm font-semibold ring-1 ring-ink/25 disabled:opacity-50"
+                  >
+                    Run without checking
+                  </button>
+                )}
+                <div className="mt-4">
+                  {queryError && (
+                    <p className="rounded-xl bg-orange-50 p-3 text-sm ring-1 ring-ember/40">
+                      <strong>SQL error:</strong> {queryError}
+                    </p>
+                  )}
+                  {queryResult && <QueryResultTable result={queryResult} />}
+                </div>
+              </div>
+            ) : (
+              <div className="mt-4">
+                <label htmlFor="answer" className="text-sm font-semibold">
+                  Your answer
+                </label>
+                <input
+                  id="answer"
+                  type="text"
+                  inputMode={question.type === "number" ? "decimal" : "text"}
+                  autoComplete="off"
+                  value={answer}
+                  onChange={(e) => setAnswer(e.target.value)}
+                  disabled={result?.correct}
+                  className="mt-1 block w-full max-w-xs rounded-xl px-4 py-3 ring-1 ring-ink/25 focus:ring-2 focus:ring-sky focus:outline-none"
+                />
+              </div>
+            )}
+
+            <div aria-live="polite" className="mt-4">
+              {!result && queryError && wrongTries >= 1 && (
+                <p className="text-sm">
+                  <strong>Hint:</strong> {question.hint}
+                </p>
+              )}
+              {result?.correct === true && (
+                <div className="rounded-xl bg-green-50 p-4 ring-1 ring-green-700/30">
+                  <p className="font-semibold text-green-800">✓ Correct</p>
+                  <p className="mt-1">{result.explanation}</p>
+                </div>
+              )}
+              {result?.correct === false && (
+                <div className="rounded-xl bg-orange-50 p-4 ring-1 ring-ember/40">
+                  <p className="font-semibold text-orange-900">✗ Not yet</p>
+                  <p className="mt-1">{result.feedback}</p>
+                  {wrongTries >= 1 && (
+                    <p className="mt-2 text-sm">
+                      <strong>Hint:</strong> {question.hint}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="mt-5">
+              {result?.correct ? (
+                <button type="button" onClick={next} className="rounded-full bg-ember px-6 py-3 font-semibold text-white">
+                  {isLast ? "Finish mission" : "Next question"}
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={!answer.trim() || isChecking}
+                  className="rounded-full bg-ink px-6 py-3 font-semibold text-white disabled:opacity-50"
+                >
+                  {isChecking ? "Checking…" : result ? "Try again" : "Check answer"}
+                </button>
+              )}
+            </div>
+          </form>
+        </section>
+      )}
+    </main>
+  );
+}

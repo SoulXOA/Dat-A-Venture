@@ -4,6 +4,9 @@ Architecture and product decisions, newest first. Each one says what we chose, w
 
 | # | Date | Decision | Why | Revisit when |
 | --- | --- | --- | --- | --- |
+| D20 | 19 Dec 2026 | The sql.js WebAssembly file is committed in `public/` (copied from `node_modules/sql.js/dist/`) | Works the same on Vercel and Soul's PC with no extra build step | sql.js is upgraded: copy the new file |
+| D19 | 19 Dec 2026 | SQL answers: each solution's result is precomputed into `content/answer-keys/sql-expected.json` (`npm run data:expected`); a test fails if it's stale. Comparison ignores column names, column order and (unless `ordered`) row order | The server never runs SQL; any correct query passes | ORDER BY missions (set `ordered: true`) |
+| D18 | 18 Dec 2026 | All missions are open from the start; the map highlights the recommended next one. XP still once per mission; promotions still come from Mission 4 and the boss | Soul: experienced players should be able to jump straight to Mission 6, 9 or the boss. Simpler than a placement test (brief §22) | Playtesters skip lessons and get lost |
 | D17 | 18 Dec 2026 | Use GitHub Desktop rather than git commands while learning | One new tool at a time | Comfortable with the terminal |
 | D16 | 18 Dec 2026 | v0.1 has XP only; virtual salary is a text line on the rank card; SoulCoins after v0.1 | Three currencies is too much for 17 days | Chapter 2 |
 | D15 | 18 Dec 2026 | v0.1 ships XP + player level + career rank; skill mastery later, but every mission is tagged with skills now | Keep scope small without redoing content later | After v0.1 |

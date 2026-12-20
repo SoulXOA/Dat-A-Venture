@@ -1,0 +1,79 @@
+{
+  "id": "m04",
+  "title": "Product Detective",
+  "tier": 1,
+  "skills": ["lookups", "keys"],
+  "scenario": "Our orders table only stores product numbers, and I can't tell a desk lamp from a yoga mat by looking at P07. There's a separate product list. Match them up for me. Get this right and I'll get you database access.",
+  "objective": "Use a shared key to look up details from a second table.",
+  "explanation": [
+    "Businesses split data into separate tables so each fact is stored once. The orders table records **which** product was bought; the products table records **what** that product is and its price.",
+    "The column they share, here `product_id`, is called a **key**. To find an order's product name, take its product_id and look it up in the products table.",
+    "In Excel that's `XLOOKUP` (or the older `VLOOKUP`). In SQL it's called a **JOIN**, which you'll learn in Mission 9."
+  ],
+  "data": {
+    "caption": "Orders",
+    "columns": ["order_id", "product_id", "quantity"],
+    "rows": [
+      ["4001", "P07", "2"],
+      ["4002", "P03", "1"],
+      ["4003", "P12", "3"],
+      ["4004", "P07", "1"]
+    ]
+  },
+  "moreData": [
+    {
+      "caption": "Products",
+      "columns": ["product_id", "product_name", "unit_price"],
+      "rows": [
+        ["P03", "Bluetooth speaker", "$129.00"],
+        ["P07", "Coffee beans 1kg", "$24.95"],
+        ["P12", "Yoga mat", "$29.95"],
+        ["P15", "Desk lamp", "$45.00"]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "prompt": "Which product was bought in order 4002?",
+      "options": [
+        { "id": "a", "label": "Coffee beans 1kg" },
+        { "id": "b", "label": "Bluetooth speaker" },
+        { "id": "c", "label": "Yoga mat" },
+        { "id": "d", "label": "Desk lamp" }
+      ],
+      "hint": "Find 4002 in Orders, note its product_id, then find that product_id in Products."
+    },
+    {
+      "id": "q2",
+      "type": "text",
+      "prompt": "Which column links the two tables? Type its name.",
+      "hint": "It's the column that appears in both tables."
+    },
+    {
+      "id": "q3",
+      "type": "number",
+      "prompt": "What's the total value of order 4003, in dollars?",
+      "hint": "Look up the unit price for its product, then multiply by the quantity."
+    },
+    {
+      "id": "q4",
+      "type": "number",
+      "prompt": "How many packs of coffee beans were sold across all four orders?",
+      "hint": "Find coffee beans' product_id, then add up the quantity of every order with that id."
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "prompt": "Which Excel function does this kind of matching?",
+      "options": [
+        { "id": "a", "label": "SUM" },
+        { "id": "b", "label": "COUNTIF" },
+        { "id": "c", "label": "XLOOKUP (or VLOOKUP)" },
+        { "id": "d", "label": "AVERAGE" }
+      ],
+      "hint": "You're looking a value up in another table."
+    }
+  ]
+}

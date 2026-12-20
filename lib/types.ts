@@ -1,0 +1,68 @@
+// Shapes of the content files in content/. Keeping them in one place means
+// TypeScript warns us if a mission file is missing something.
+
+export type ChoiceOption = { id: string; label: string };
+
+export type Question = {
+  id: string;
+  type: "choice" | "number" | "text" | "sql";
+  prompt: string;
+  options?: ChoiceOption[];
+  hint: string;
+  /** SQL questions: text already in the editor when the question opens. */
+  starter?: string;
+};
+
+export type DataTableContent = { caption: string; columns: string[]; rows: string[][] };
+
+export type Mission = {
+  id: string;
+  title: string;
+  tier: number;
+  skills: string[];
+  scenario: string;
+  objective: string;
+  explanation: string[];
+  data?: DataTableContent;
+  /** Extra tables shown under the first one, e.g. a lookup table. */
+  moreData?: DataTableContent[];
+  /** Database tables the player can query in SQL questions. */
+  tables?: string[];
+  questions: Question[];
+};
+
+// Answer keys live in content/answer-keys/ and are only ever read on the server.
+export type AnswerKey =
+  | {
+      type: "choice";
+      correct: string;
+      wrongFeedback?: Record<string, string>;
+      explanation: string;
+    }
+  | {
+      type: "number";
+      correct: number;
+      tolerance?: number;
+      mistakes?: { value: number; feedback: string }[];
+      explanation: string;
+    }
+  | {
+      type: "text";
+      accepted: string[];
+      explanation: string;
+    }
+  | {
+      type: "sql";
+      /** A correct query. Its result is stored in content/answer-keys/sql-expected.json. */
+      solution: string;
+      /** true when the order of rows matters (ORDER BY missions). */
+      ordered?: boolean;
+      explanation: string;
+    };
+
+/** A query result: column names and rows of values. */
+export type QueryResult = { columns: string[]; rows: (string | number | null)[][] };
+
+export type MissionSummary = { id: string; title: string; objective: string; xp: number };
+
+export type Rank = { title: string; unlockedBy: string | null; message?: string };

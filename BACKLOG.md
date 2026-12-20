@@ -2,25 +2,25 @@
 
 Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Work top to bottom. P1 = must work, P2 = important, P3 = only if time. Anything new goes to [docs/LATER.md](docs/LATER.md) until v0.1 ships. Status lives in [PROGRESS.md](PROGRESS.md).
 
-## Milestone 0: Foundation (Fri 18 Dec)
+## Milestone 0: Foundation (Fri 18 Dec) ✅ done
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B01 | P1 | Install Node.js, Git, VS Code, GitHub Desktop | `node -v` prints a version |
 | B02 | P1 | Starter Next.js + TypeScript + Tailwind app in the repo | `npm run dev` shows the SoulMart welcome page |
 | B03 | P1 | Deploy to Vercel | Public URL loads |
 
-## Milestone 1: The smallest playable loop (19–21 Dec)
+## Milestone 1: The smallest playable loop (19–21 Dec) ✅ done 18 Dec
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B04 | P1 | Content format: `content/` JSON for career, company, missions (questions + explanations) and server-only answer keys | Mission 1 and 2 load from JSON |
 | B05 | P1 | Answer checker for multiple choice, number and short text, with tests | `npm test` passes |
 | B06 | P1 | Join flow: name + career select (Data Analyst only, others "Coming soon") | Saved in browser |
-| B07 | P1 | Mission map with locked/unlocked missions | Only next mission opens |
+| B07 | P1 | Mission map, all missions open, recommended next highlighted (D18) | Any mission opens; "Next up" shown |
 | B08 | P1 | Mission screen: scenario, objective, explanation, data table, question, feedback + hint | Acceptance criteria 5–7 in [BRIEF_REVIEW](docs/BRIEF_REVIEW.md) |
 | B09 | P1 | XP, level and replay-without-XP | Criteria 7–9 |
 | B10 | P1 | Missions 1–2 written and approved by Soul | Playable on live URL |
 
-## Milestone 2: Data and SQL (22–24 Dec)
+## Milestone 2: Data and SQL (22–24 Dec) ✅ built 19 Dec, in review
 | ID | P | Item | Done when |
 | --- | --- | --- | --- |
 | B11 | P1 | Python script that generates the SoulMart extract (fixed seed, Adelaide drop built in) | CSVs + SQL file committed |

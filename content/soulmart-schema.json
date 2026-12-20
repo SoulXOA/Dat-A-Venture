@@ -1,0 +1,18 @@
+{
+  "stores": {
+    "description": "SoulMart's 25 stores",
+    "columns": { "store_id": "number", "store_name": "text", "city": "text", "state": "text, e.g. SA" }
+  },
+  "products": {
+    "description": "The 40 products SoulMart sells",
+    "columns": { "product_id": "number", "product_name": "text", "category": "text, e.g. Electronics", "unit_price": "dollars" }
+  },
+  "customers": {
+    "description": "300 customers",
+    "columns": { "customer_id": "number", "first_name": "text", "city": "text", "state": "text", "joined_date": "YYYY-MM-DD" }
+  },
+  "orders": {
+    "description": "Every order in October and November 2026",
+    "columns": { "order_id": "number", "order_date": "YYYY-MM-DD", "customer_id": "number", "store_id": "number", "product_id": "number", "quantity": "number", "total": "dollars" }
+  }
+}

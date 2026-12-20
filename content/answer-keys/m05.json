@@ -1,0 +1,22 @@
+{
+  "q1": {
+    "type": "choice",
+    "correct": "b",
+    "wrongFeedback": {
+      "a": "Nothing in the query limits it to one row. You'll learn how to do that in Mission 7.",
+      "c": "Counting needs COUNT(), which comes later. SELECT * returns the data itself.",
+      "d": "FROM stores points at one table, the stores table."
+    },
+    "explanation": "* means every column, and with no filter you get every row: all 25 stores."
+  },
+  "q2": {
+    "type": "sql",
+    "solution": "SELECT * FROM stores",
+    "explanation": "SELECT * FROM stores returns all 25 stores with all 4 columns. That's how analysts take a first look at any new table."
+  },
+  "q3": {
+    "type": "sql",
+    "solution": "SELECT product_name, unit_price FROM products",
+    "explanation": "SELECT product_name, unit_price FROM products returns the 40 products with just the two columns Sarah asked for. Choosing columns keeps results readable."
+  }
+}
