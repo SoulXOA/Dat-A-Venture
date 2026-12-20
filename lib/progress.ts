@@ -16,6 +16,9 @@ export type Progress = {
   contract?: { id: string; rank: string };
 };
 
+/** Guests may play these missions; the rest need a free account (DECISIONS.md D5). */
+export const GUEST_MISSIONS = ["m01", "m02"];
+
 export type Avatar = "man" | "woman";
 export const avatars: Avatar[] = ["man", "woman"];
 

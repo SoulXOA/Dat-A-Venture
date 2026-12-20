@@ -3,12 +3,14 @@ import Link from "next/link";
 import { contracts, ladder, ranks } from "@/lib/content";
 import { levelProgress, titleForLevel } from "@/lib/levels";
 import { contractFor, currentRank, salaryFor, type Progress } from "@/lib/progress";
+import { useAccount } from "@/lib/use-progress";
 import { InternAvatar } from "./intern-avatar";
 
 // The strip at the top of the game: who you are, your rank, level and XP.
 export function PlayerBar({ progress }: { progress: Progress }) {
   const { level, into, needed, fraction } = levelProgress(progress.xp);
   const rank = currentRank(ranks, progress);
+  const account = useAccount();
   const salary = progress.contract ? salaryFor(ladder, rank, contractFor(contracts, progress)) : null;
   return (
     <header className="mb-8 rounded-2xl bg-ink p-5 text-white">
@@ -32,11 +34,19 @@ export function PlayerBar({ progress }: { progress: Progress }) {
           </p>
         </div>
       </div>
-      {progress.goal && (
-        <p className="mt-2 text-xs text-white/70">
-          Goal: <span className="font-semibold text-white">{progress.goal}</span>
-        </p>
-      )}
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-white/70">
+        <span>{progress.goal && <>Goal: <span className="font-semibold text-white">{progress.goal}</span></>}</span>
+        {account?.accountsEnabled &&
+          (account.signedIn ? (
+            <Link href="/account" className="font-semibold text-white hover:underline">
+              My account
+            </Link>
+          ) : (
+            <Link href="/account" className="rounded-full bg-ember px-3 py-1 font-semibold text-white">
+              Save my progress
+            </Link>
+          ))}
+      </div>
       <div className="mt-4 flex items-center justify-between text-sm">
         <span>
           Level {level} · {titleForLevel(level)}

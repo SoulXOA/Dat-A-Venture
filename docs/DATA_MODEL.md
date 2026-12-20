@@ -1,9 +1,11 @@
 # Data model
 
-Player data lives in Supabase (Postgres). Game content (careers, companies, missions, skills, achievements) lives in JSON files in `content/` and is referred to by text ids such as `m01` (see [DECISIONS.md](../DECISIONS.md) D7). Built in Milestone 4 (29–31 Dec); the long-term table list is in the [brief](PROJECT_BRIEF.md#11-database-design-long-term).
+Player data lives in Supabase (Postgres). Game content (careers, companies, missions, skills, achievements) lives in JSON files in `content/` and is referred to by text ids such as `m01` (see [DECISIONS.md](../DECISIONS.md) D7). Milestone 4 built the first five tables on 20 Dec ([migration](../supabase/migrations/20261220000000_accounts_and_progress.sql)); `DAILY_ACTIVITY`, `USER_ACHIEVEMENTS` and `EVENTS` come in Milestones 5–6; the long-term table list is in the [brief](PROJECT_BRIEF.md#11-database-design-long-term).
 
 ```mermaid
 erDiagram
+    PROFILES ||--o{ MISSION_PLAYS : starts
+    MISSION_PLAYS ||--o{ MISSION_ATTEMPTS : records
     PROFILES ||--o{ MISSION_ATTEMPTS : makes
     PROFILES ||--o{ MISSION_COMPLETIONS : earns
     PROFILES ||--o{ REWARD_TRANSACTIONS : receives
@@ -14,21 +16,36 @@ erDiagram
     PROFILES {
         uuid id PK "same as the sign-in user id"
         text display_name
-        text career_id "data_analyst"
+        text career_id "data-analyst"
+        text avatar "man or woman"
+        text goal "rung of the ladder"
+        text contract_id "guided, standard, stretch"
+        text contract_rank
         timestamptz created_at
+    }
+    MISSION_PLAYS {
+        uuid id PK
+        uuid user_id FK
+        text mission_id
+        timestamptz started_at
+        timestamptz completed_at "set once, by complete_play"
     }
     MISSION_ATTEMPTS {
         uuid id PK
         uuid user_id FK
+        uuid play_id FK
         text mission_id "from content JSON"
+        text question_id
         jsonb answer
         bool is_correct
+        bool revealed "Show answer used"
         timestamptz created_at
     }
     MISSION_COMPLETIONS {
         uuid user_id PK
         text mission_id PK
         timestamptz completed_at
+        int xp_awarded "never more than the mission's XP"
     }
     REWARD_TRANSACTIONS {
         uuid id PK
@@ -61,5 +78,6 @@ erDiagram
 - **No duplicate rewards:** `mission_completions` has primary key `(user_id, mission_id)` and `reward_transactions` is unique on `(user_id, source_key)`. The database itself refuses a second reward.
 - **Total XP** = `SUM(amount)` from `reward_transactions`. Level and rank are calculated from XP and completions, never typed in.
 - **Streaks** are not stored; they're calculated from `DAILY_ACTIVITY` with a "gaps and islands" SQL query. That query is a portfolio piece in itself.
-- **Row Level Security** on every table: a player can read only their own rows. Nothing that grants XP is writable from the browser; the server grades the answer and writes the attempt, completion and reward together.
+- **Row Level Security** on every table: a player can read only their own rows. Nothing that grants XP is writable from the browser; the server grades each answer and records it against a play, and the `complete_play` database function awards the XP for that play in one transaction (D24).
+- **XP for a play** = mission XP × (questions solved without Show answer ÷ questions). A play pays out once; a mission never pays more than its XP in total.
 - **Migrations** for every change, committed in `supabase/migrations/`.
