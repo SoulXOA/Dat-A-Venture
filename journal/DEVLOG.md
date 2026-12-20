@@ -48,6 +48,6 @@ Deployed it live on Vercel: https://analyst-quest-rose.vercel.app/
 - Secret keys and passwords stay out of the code and the chat. They live in Vercel as environment variables.
 - The security rules for player data are written in SQL, the language I'm learning.
 
-**How it felt:** Feels surreal to see my imagination coming to life. Looking forward to building more challenges and new chapters moving forward also deploying the final version of the application
+**How it felt:** I still can't believe the things I'm building as it feels surreal to see my imagination into reality. I am enjoying learning and playing on the journey itself, looking forward to completely deploying the final version of the application.
 
 **Next:** Boss battle "The Disappearing Revenue", daily streaks and badges.
