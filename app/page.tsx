@@ -1,6 +1,7 @@
 // The home page (the "/" address). Everything it shows about SoulMart and the
 // missions comes from content/chapter-1.json, not from this file, so missions
 // can be added or corrected without touching the code.
+import { OfficeBackdrop } from "@/components/office-backdrop";
 import { OfficeScene } from "@/components/office-scene";
 import { StartButton } from "@/components/start-button";
 import chapterOne from "@/content/chapter-1.json";
@@ -12,6 +13,7 @@ export default function Home() {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-5 py-10 sm:py-16">
+      <OfficeBackdrop />
       <header className="mb-10">
         <p className="text-sm font-semibold uppercase tracking-widest text-ember">Analyst Quest</p>
         <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">Day 1 at {company.name}</h1>

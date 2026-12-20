@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { InternAvatar } from "@/components/intern-avatar";
+import { OfficeBackdrop } from "@/components/office-backdrop";
 import { PlayerBar } from "@/components/player-bar";
 import { chapter, missionOrder, playableMissionIds, ranks } from "@/lib/content";
 import { avatars, needsOffer, recommendedNext } from "@/lib/progress";
@@ -77,6 +78,7 @@ export default function MapPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-5 py-8">
+      <OfficeBackdrop />
       <PlayerBar progress={progress} />
       <h1 className="font-display text-2xl font-semibold">
         Chapter {chapter.number}: {chapter.title}
