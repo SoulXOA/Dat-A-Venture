@@ -6,7 +6,7 @@ The acceptance tests from the brief (§19), plus the checks that protect rewards
 - **Unit:** `npm test` (Vitest). It covers grading, XP rules, levels, offers, badges, every mission's content and answer key, and that the SQL answers match the data.
 - **Database:** `supabase/tests/*.sql` on a local Postgres 16, with stand-ins for Supabase's roles (see [supabase/README.md](../supabase/README.md)).
 - **Browser (local):** Playwright in Chromium at phone width (390 px), against the built app. For account features the app talked to a local stand-in for Supabase's Auth and REST APIs, which ran every query as the real database role with Row Level Security. This stand-in is close to Supabase, but it isn't Supabase.
-- **Live site:** checks by Soul on https://analyst-quest-rose.vercel.app with the real Supabase project.
+- **Live site:** checks by Soul on https://dat-a-venture.vercel.app with the real Supabase project.
 
 Last full run: 20–21 Dec 2026, Milestones 1–6.
 
@@ -53,7 +53,7 @@ Last full run: 20–21 Dec 2026, Milestones 1–6.
 | Full screen-reader run-through (NVDA or VoiceOver) | ⏳ Not done yet |
 
 ## To check on the live site before announcing v0.1 (Soul)
-Tick each box when it's done on https://analyst-quest-rose.vercel.app, then commit this file.
+Tick each box when it's done on https://dat-a-venture.vercel.app, then commit this file.
 
 - [ ] All three database scripts have been run in Supabase (accounts, streaks, events)
 - [ ] Guest: play Mission 1, then the "Save my progress" button → sign-up email arrives → link opens your map with Mission 1's XP

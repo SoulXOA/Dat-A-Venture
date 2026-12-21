@@ -13,9 +13,10 @@ You do this once. It takes about 15 minutes. Until it's done, the live site keep
 
 ## 2. Tell Supabase where the app lives
 **Authentication → URL Configuration**:
-- **Site URL:** `https://analyst-quest-rose.vercel.app`
-- **Redirect URLs:** add these three:
-  - `https://analyst-quest-rose.vercel.app/**`
+- **Site URL:** `https://dat-a-venture.vercel.app`
+- **Redirect URLs:** add these four:
+  - `https://dat-a-venture.vercel.app/**`
+  - `https://analyst-quest-rose.vercel.app/**` (the old address, still live)
   - `https://*-soul-xoa.vercel.app/**` (preview links)
   - `http://localhost:3000/**` (your PC)
 

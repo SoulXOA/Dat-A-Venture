@@ -6,7 +6,7 @@
 > MVP v0.1 target: 4 Jan 2027. Follow along in the [build journal](journal/DEVLOG.md).
 
 <!-- When live, replace these with real links -->
-**Live app:** [analyst-quest-rose.vercel.app](https://analyst-quest-rose.vercel.app/) (early build; v0.1 on 4 Jan 2027) · **Walkthrough video:** [80 seconds, recorded on the live app](docs/video/walkthrough.mp4) · **Case study:** _coming Jan 2027_
+**Live app:** [dat-a-venture.vercel.app](https://dat-a-venture.vercel.app/) (early build; v0.1 on 4 Jan 2027) · **Walkthrough video:** [80 seconds, recorded on the live app](docs/video/walkthrough.mp4) · **Case study:** _coming Jan 2027_
 
 ---
 

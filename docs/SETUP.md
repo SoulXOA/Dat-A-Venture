@@ -29,7 +29,7 @@ Check it worked: open VS Code, choose **Terminal → New Terminal**, type `node 
 ## Step 2: Get the code onto your computer (15 min)
 
 1. Open GitHub Desktop and sign in with your GitHub account (SoulXOA).
-2. **File → Clone repository**, pick `SoulXOA/analyst-quest`, choose a folder such as `Documents/GitHub`, press **Clone**.
+2. **File → Clone repository**, pick `SoulXOA/Dat-A-Venture` (renamed from analyst-quest on 21 Dec), choose a folder such as `Documents/GitHub`, press **Clone**.
 3. Press **Open in Visual Studio Code**.
 
 > **New word, clone:** a full copy of the project on your computer, linked to GitHub so you can send changes back.
