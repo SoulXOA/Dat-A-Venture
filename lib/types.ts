@@ -11,12 +11,18 @@ export type Question = {
   hint: string;
   /** SQL questions: text already in the editor when the question opens. */
   starter?: string;
+  /** Casework: how an analyst approaches this step, shown above the question. */
+  guide?: string;
 };
 
 export type DataTableContent = { caption: string; columns: string[]; rows: string[][] };
 
 export type Mission = {
   id: string;
+  /** "case" for Casework; Chapter 1 missions leave it out. */
+  kind?: "case";
+  /** Who sends the brief, when it isn't the player's manager. */
+  from?: string;
   title: string;
   tier: number;
   skills: string[];
@@ -64,6 +70,14 @@ export type AnswerKey =
 export type QueryResult = { columns: string[]; rows: (string | number | null)[][] };
 
 export type MissionSummary = { id: string; title: string; objective: string; xp: number };
+
+export type CaseSummary = MissionSummary & {
+  level: string;
+  minutes: number;
+  skills: string[];
+  /** Who designed the case, credited on the Casework page. */
+  designer: string;
+};
 
 export type Rank = { title: string; unlockedBy: string | null; message?: string };
 

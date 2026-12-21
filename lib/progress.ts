@@ -23,7 +23,8 @@ export type Progress = {
 export type Streak = { current: number; longest: number; playedToday: boolean; freezeUsed: boolean };
 
 /** Guests may play these missions; the rest need a free account (DECISIONS.md D5). */
-export const GUEST_MISSIONS = ["m01", "m02"];
+// Casework's first case is open to guests too, so anyone can try a real case straight away.
+export const GUEST_MISSIONS = ["m01", "m02", "case01"];
 
 export type Avatar = "man" | "woman";
 export const avatars: Avatar[] = ["man", "woman"];

@@ -144,7 +144,7 @@ export default function JoinPage() {
           </div>
         </fieldset>
 
-        <button type="submit" className="rounded-full bg-ember px-6 py-3 font-semibold text-white">
+        <button type="submit" className="rounded-lg bg-ember px-6 py-3 font-semibold text-white">
           See my job offer
         </button>
       </form>

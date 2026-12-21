@@ -1,0 +1,19 @@
+{
+  "intro": "Casework drops you straight into a real-world business problem. No lesson first: you get a brief, the data and an analyst's guidance at every step, the way a senior colleague would talk you through it.",
+  "cases": [
+    {
+      "id": "case01",
+      "title": "The Loyalty Pilot",
+      "objective": "Pick the right state for a loyalty pilot, and defend the choice with data.",
+      "xp": 100,
+      "level": "Foundation",
+      "minutes": 15,
+      "skills": ["Framing the question", "COUNT and GROUP BY", "LEFT JOIN", "Sample size", "Recommendations"],
+      "designer": "Soul Sharma"
+    }
+  ],
+  "comingSoon": [
+    { "title": "The Stockout Problem", "objective": "Find which products run out, where, and what it costs." },
+    { "title": "The Price Rise", "objective": "Judge whether a 10% price rise on Home goods paid off." }
+  ]
+}

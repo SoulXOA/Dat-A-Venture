@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { InternAvatar } from "@/components/intern-avatar";
-import { OfficeBackdrop } from "@/components/office-backdrop";
+import { BadgeIcon } from "@/components/badge-icon";
 import { PlayerBar } from "@/components/player-bar";
 import { chapter, missionOrder, playableMissionIds, ranks } from "@/lib/content";
 import { avatars, needsOffer, recommendedNext } from "@/lib/progress";
@@ -80,7 +80,6 @@ export default function MapPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-5 py-8">
-      <OfficeBackdrop />
       <PlayerBar progress={progress} />
       <h1 className="font-display text-2xl font-semibold">
         Chapter {chapter.number}: {chapter.title}
@@ -118,7 +117,7 @@ export default function MapPage() {
                 key={a}
                 type="button"
                 onClick={() => save({ ...progress, avatar: a })}
-                className="flex items-center gap-2 rounded-full px-4 py-2 font-semibold ring-1 ring-ink/25 hover:ring-sky"
+                className="flex items-center gap-2 rounded-lg px-4 py-2 font-semibold ring-1 ring-ink/25 hover:ring-sky"
               >
                 <InternAvatar variant={a} size={36} />
                 {a === "man" ? "Man" : "Woman"}
@@ -180,7 +179,7 @@ export default function MapPage() {
                 <span className="text-right text-sm font-semibold">
                   <span className="block">{mission.xp} XP</span>
                   <span
-                    className={`block text-xs ${isNext ? (isBoss ? "text-ember" : "text-orange-800") : isBoss ? "text-white/80" : "text-ink/70"}`}
+                    className={`block text-xs ${isNext ? (isBoss ? "text-orange-300" : "text-orange-800") : isBoss ? "text-white/80" : "text-ink/70"}`}
                   >
                     {status}
                   </span>
@@ -204,8 +203,8 @@ export default function MapPage() {
                 key={badge.id}
                 className={`rounded-xl p-3 text-center ${has ? "bg-white ring-2 ring-sky" : "bg-white/60 text-ink/70 ring-1 ring-ink/10"}`}
               >
-                <span aria-hidden="true" className={`block text-3xl ${has ? "" : "opacity-40 grayscale"}`}>
-                  {badge.icon}
+                <span className="flex justify-center">
+                  <BadgeIcon id={badge.id} earned={has} />
                 </span>
                 <span className="mt-1 block font-semibold">{badge.title}</span>
                 <span className="block text-xs">{has ? "Earned" : badge.howTo}</span>

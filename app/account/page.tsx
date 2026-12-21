@@ -20,7 +20,7 @@ export default function AccountPage() {
 }
 
 const field = "mt-1 block w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink/25 focus:ring-2 focus:ring-sky focus:outline-none";
-const primary = "rounded-full bg-ember px-6 py-3 font-semibold text-white disabled:opacity-50";
+const primary = "rounded-lg bg-ember px-6 py-3 font-semibold text-white disabled:opacity-50";
 
 function Account() {
   const router = useRouter();
@@ -63,7 +63,7 @@ function Account() {
               router.push("/");
             })
           }
-          className="mt-6 rounded-full px-6 py-3 font-semibold ring-1 ring-ink/25 disabled:opacity-50"
+          className="mt-6 rounded-lg px-6 py-3 font-semibold ring-1 ring-ink/25 disabled:opacity-50"
         >
           Log out
         </button>
@@ -98,7 +98,7 @@ function Account() {
                 router.push("/");
               })
             }
-            className="mt-4 rounded-full bg-orange-800 px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="mt-4 rounded-lg bg-orange-800 px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
           >
             Delete my account
           </button>

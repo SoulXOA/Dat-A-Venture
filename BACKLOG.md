@@ -75,6 +75,10 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B28 | P2 | `events` tracking for the 6 MVP events | Rows appear in Supabase |
 | B29 | P1 | Run the full test plan (brief §19) and record results honestly | TEST_PLAN results committed |
 | B30 | P1 | Tag v0.1, update README links, record a 60-second demo | Tag pushed |
+| B46 | P1 | Rename to Dat-A Venture (D31) | ✅ 21 Dec |
+| B47 | P1 | Grown-up visual style and new home page with FAQ, data note, resources and disclaimer (D33) | ✅ 21 Dec |
+| B48 | P1 | Casework with one guided case, The Loyalty Pilot (D32) | ✅ 21 Dec |
+| B49 | P3 | Casework: The Stockout Problem and The Price Rise | After v0.1 |
 
 ## P3: only if time permits
 - More story between missions (Sarah's messages)

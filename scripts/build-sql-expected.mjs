@@ -14,7 +14,7 @@ export function runSolutions() {
   db.run(readFileSync(new URL("public/data/soulmart.sql", root), "utf8"));
   const out = {};
   const dir = new URL("content/answer-keys/", root);
-  for (const file of readdirSync(dir).filter((f) => /^(m|boss)\d+\.json$/.test(f)).sort()) {
+  for (const file of readdirSync(dir).filter((f) => /^(m|boss|case)\d+\.json$/.test(f)).sort()) {
     const keys = JSON.parse(readFileSync(new URL(file, dir), "utf8"));
     for (const [questionId, key] of Object.entries(keys)) {
       if (key.type !== "sql") continue;
