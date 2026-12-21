@@ -15,7 +15,7 @@ export default function Home() {
     <main className="mx-auto w-full max-w-3xl px-5 py-10 sm:py-16">
       <OfficeBackdrop />
       <header className="mb-10">
-        <p className="text-sm font-semibold uppercase tracking-widest text-ember">Dat-A Journey</p>
+        <p className="text-sm font-semibold uppercase tracking-widest text-ember">Dat-A Venture</p>
         <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">Day 1 at {company.name}</h1>
         <p className="mt-3 text-lg">
           Learn data analysis by doing the job. Start as a {career.startingRank}, solve real data

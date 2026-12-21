@@ -16,7 +16,7 @@ export function PlayerBar({ progress }: { progress: Progress }) {
     <header className="mb-8 rounded-2xl bg-ink p-5 text-white">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <Link href="/map" className="font-display text-lg font-bold text-sky hover:underline">
-          Dat-A Journey
+          Dat-A Venture
         </Link>
         <div className="flex items-center gap-3">
           {progress.avatar && (

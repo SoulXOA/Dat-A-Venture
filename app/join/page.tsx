@@ -36,7 +36,7 @@ export default function JoinPage() {
 
   return (
     <main className="mx-auto w-full max-w-xl px-5 py-12">
-      <p className="text-sm font-semibold uppercase tracking-widest text-ember">Dat-A Journey</p>
+      <p className="text-sm font-semibold uppercase tracking-widest text-ember">Dat-A Venture</p>
       <h1 className="mt-2 font-display text-3xl font-bold">Join {company.name}</h1>
 
       <form onSubmit={join} className="mt-8 space-y-8">

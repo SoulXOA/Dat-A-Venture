@@ -158,7 +158,7 @@ function screenTexture() {
     g.fillRect(0, 0, 640, 54);
     g.fillStyle = "#ffffff";
     g.font = "bold 28px system-ui, sans-serif";
-    g.fillText("Dat-A Journey · Chapter 1", 22, 37);
+    g.fillText("Dat-A Venture · Chapter 1", 22, 37);
     // The journey path
     g.strokeStyle = "#4fb3e8";
     g.lineWidth = 10;

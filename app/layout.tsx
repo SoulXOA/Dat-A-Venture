@@ -7,7 +7,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Dat-A Journey",
+  title: "Dat-A Venture",
   description: "Learn data analysis by doing the job: join SoulMart, solve real data missions, earn XP and get promoted.",
 };
 

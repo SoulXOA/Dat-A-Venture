@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Dat-A Journey brand colours. Use them in classes like bg-sky, text-ink, bg-ember. */
+/* Dat-A Venture brand colours. Use them in classes like bg-sky, text-ink, bg-ember. */
 @theme inline {
   --color-sky: #4fb3e8;
   --color-ink: #10223a;

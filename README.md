@@ -1,4 +1,4 @@
-# Dat-A Journey
+# Dat-A Venture
 
 **A game that teaches data analysis by putting you in the job.** You join SoulMart, a fictional Australian retailer, as a Data Intern. Your manager hands you real-world data problems, you solve them with spreadsheet thinking and then SQL on the company's data, and you earn XP and promotions to Junior Data Analyst and Data Analyst. A daily streak keeps you coming back, the way language apps do.
 
@@ -12,7 +12,7 @@
 
 ## Why I built this
 
-Most people learn data analysis from tutorials that never feel like the job. The job is messy tables, vague questions from colleagues, and turning numbers into a decision. Dat-A Journey teaches the skills in that order: you clean data before you build dashboards, and you write a recommendation before you get promoted to senior.
+Most people learn data analysis from tutorials that never feel like the job. The job is messy tables, vague questions from colleagues, and turning numbers into a decision. Dat-A Venture teaches the skills in that order: you clean data before you build dashboards, and you write a recommendation before you get promoted to senior.
 
 I'm switching careers into data analytics, so this project is also my portfolio: every feature is chosen to show a skill analyst teams hire for.
 
