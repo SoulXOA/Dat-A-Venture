@@ -38,6 +38,8 @@ Last full run: 20–21 Dec 2026, Milestones 1–6.
 | R6 | Daily Practice pays once a day | Database: second replay the same day → 0 | ✅ Pass |
 | R7 | Streak can't be faked | Days come from the database clock (Adelaide time); players can't write activity | ✅ Pass |
 | R8 | Events hold no personal data and can't be read by players | Database: only six event names, small properties, no read or write access for players | ✅ Pass |
+| R9 | Friends can sign up and log in without any email (D34) | Browser (local, 22 Dec): new sign-up lands signed in; an account stuck unconfirmed is refused with a wrong password and let in with the right one; signing up twice with one email is refused with a helpful message | ✅ Pass |
+| R10 | Forgot password resets safely | Browser (local, 22 Dec): the reset request gives the same answer whether or not the email exists; the link opened in a different browser leads to the new-password page; the old password stops working and the new one works; the same link can't be used twice; email links can only send players to pages on this site (unit test) | ✅ Pass (live emails need the SMTP setup in SUPABASE_SETUP step 3) |
 
 ## Accessibility (WCAG 2.2 AA target)
 

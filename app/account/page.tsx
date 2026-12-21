@@ -1,9 +1,10 @@
 "use client";
-// /account: create an account, log in, log out or delete the account.
+// /account: create an account, log in, reset a forgotten password, log out or
+// delete the account.
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState, useTransition } from "react";
-import { deleteAccount, signIn, signOut, signUp } from "@/app/account-actions";
+import { deleteAccount, requestPasswordReset, signIn, signOut, signUp } from "@/app/account-actions";
 import { clearGuestSave, guestSave, refreshPlayer, useAccount } from "@/lib/use-progress";
 
 export default function AccountPage() {
@@ -26,11 +27,18 @@ function Account() {
   const router = useRouter();
   const params = useSearchParams();
   const account = useAccount();
-  const [mode, setMode] = useState<"create" | "login">("create");
-  const [message, setMessage] = useState<string | null>(
-    params.get("error") === "confirm" ? "That confirmation link didn't work or has expired. Try logging in." : null,
+  const error = params.get("error");
+  const [mode, setMode] = useState<"create" | "login" | "forgot">(
+    error === "reset" || params.get("mode") === "forgot" ? "forgot" : error === "confirm" ? "login" : "create",
   );
-  const [checkEmail, setCheckEmail] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(
+    error === "reset"
+      ? "That reset link has expired, was already used, or was opened in a different browser. Ask for a new one below."
+      : error === "confirm"
+        ? "That link didn't work or has expired. Try logging in."
+        : null,
+  );
+  const [resetSent, setResetSent] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, startBusy] = useTransition();
 
@@ -112,18 +120,6 @@ function Account() {
     );
   }
 
-  if (checkEmail) {
-    return (
-      <>
-        <h1 className="mt-4 font-display text-3xl font-bold">Check your email</h1>
-        <p className="mt-3">
-          We&apos;ve sent a link to <strong>{checkEmail}</strong>. Click it to confirm your account, and you&apos;ll come
-          straight back to your map. It can take a minute; check your spam folder too.
-        </p>
-      </>
-    );
-  }
-
   const guest = guestSave();
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -132,6 +128,12 @@ function Account() {
     const email = String(form.get("email") ?? "").trim();
     const password = String(form.get("password") ?? "");
     startBusy(async () => {
+      if (mode === "forgot") {
+        const sent = await requestPasswordReset(email);
+        if (sent.ok) setResetSent(sent.message);
+        setMessage(sent.ok ? null : sent.message);
+        return;
+      }
       const result =
         mode === "create" ? await signUp(email, password, String(form.get("name") ?? ""), guestSave()) : await signIn(email, password);
       if (!result.ok) {
@@ -140,10 +142,6 @@ function Account() {
       }
       setMessage(null);
       if (mode === "create") clearGuestSave();
-      if (result.needsConfirmation) {
-        setCheckEmail(email);
-        return;
-      }
       await refreshPlayer();
       router.push("/map");
     });
@@ -151,14 +149,23 @@ function Account() {
 
   return (
     <>
-      <h1 className="mt-4 font-display text-3xl font-bold">{mode === "create" ? "Create your free account" : "Log in"}</h1>
+      <h1 className="mt-4 font-display text-3xl font-bold">
+        {mode === "create" ? "Create your free account" : mode === "login" ? "Log in" : "Reset your password"}
+      </h1>
       <p className="mt-2 text-ink/80">
         {mode === "create"
           ? guest
             ? "Save your progress and unlock every mission. Your character, offer and Missions 1–2 come with you."
             : "Save your progress and unlock every mission."
-          : "Welcome back. Your progress is waiting."}
+          : mode === "login"
+            ? "Welcome back. Your progress is waiting."
+            : "Enter the email you signed up with and we'll send you a link to choose a new password."}
       </p>
+      {resetSent && (
+        <p role="status" className="mt-4 rounded-xl bg-green-50 p-4 text-sm text-green-900 ring-1 ring-green-700/30">
+          {resetSent}
+        </p>
+      )}
 
       <form onSubmit={submit} className="mt-6 space-y-4">
         {mode === "create" && (
@@ -175,6 +182,7 @@ function Account() {
           </label>
           <input id="email" name="email" type="email" required autoComplete="email" className={field} />
         </div>
+        {mode !== "forgot" && (
         <div>
           <label htmlFor="password" className="font-semibold">
             Password
@@ -195,28 +203,42 @@ function Account() {
               At least 8 characters.
             </p>
           )}
+          {mode === "login" && (
+            <button
+              type="button"
+              onClick={() => {
+                setMode("forgot");
+                setMessage(null);
+              }}
+              className="mt-2 text-sm font-semibold text-ink underline"
+            >
+              Forgot password?
+            </button>
+          )}
         </div>
+        )}
         {message && (
           <p role="alert" className="text-sm text-orange-900">
             {message}
           </p>
         )}
         <button type="submit" disabled={busy} className={primary}>
-          {busy ? "Please wait…" : mode === "create" ? "Create my account" : "Log in"}
+          {busy ? "Please wait…" : mode === "create" ? "Create my account" : mode === "login" ? "Log in" : "Email me a reset link"}
         </button>
       </form>
 
       <p className="mt-6 text-sm">
-        {mode === "create" ? "Already have an account? " : "New here? "}
+        {mode === "create" ? "Already have an account? " : mode === "login" ? "New here? " : "Remembered it? "}
         <button
           type="button"
           onClick={() => {
-            setMode(mode === "create" ? "login" : "create");
+            setMode(mode === "create" ? "login" : mode === "login" ? "create" : "login");
             setMessage(null);
+            setResetSent(null);
           }}
           className="font-semibold text-ink underline"
         >
-          {mode === "create" ? "Log in" : "Create an account"}
+          {mode === "create" ? "Log in" : mode === "login" ? "Create an account" : "Back to log in"}
         </button>
       </p>
       <p className="mt-8 text-xs text-ink/70">
