@@ -121,7 +121,6 @@ I'm **Sorabh Sharma (Soul)**, based in Adelaide and moving into data analytics f
 
 - GitHub: [SoulXOA](https://github.com/SoulXOA)
 - Email: soulsharma24@gmail.com
-- Portfolio: _(link coming)_
 - LinkedIn: [sorabh-sharma](https://www.linkedin.com/in/sorabh-sharma/)
 - Portfolio: [sorabh-sharma.vercel.app](https://sorabh-sharma.vercel.app)
 
