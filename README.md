@@ -1,4 +1,4 @@
-# Analyst Quest
+# Dat-A Venture
 
 **A game that teaches data analysis by putting you in the job.** You join SoulMart, a fictional Australian retailer, as a Data Intern. Your manager hands you real-world data problems, you solve them with spreadsheet thinking and then SQL on the company's data, and you earn XP and promotions to Junior Data Analyst and Data Analyst. A daily streak keeps you coming back, the way language apps do.
 
@@ -12,7 +12,7 @@
 
 ## Why I built this
 
-Most people learn data analysis from tutorials that never feel like the job. The job is messy tables, vague questions from colleagues, and turning numbers into a decision. Analyst Quest teaches the skills in that order: you clean data before you build dashboards, and you write a recommendation before you get promoted to senior.
+Most people learn data analysis from tutorials that never feel like the job. The job is messy tables, vague questions from colleagues, and turning numbers into a decision. Dat-A Venture teaches the skills in that order: you clean data before you build dashboards, and you write a recommendation before you get promoted to senior.
 
 I'm switching careers into data analytics, so this project is also my portfolio: every feature is chosen to show a skill analyst teams hire for.
 
@@ -41,6 +41,10 @@ I'm switching careers into data analytics, so this project is also my portfolio:
 | Boss: *The Disappearing Revenue* | Find out what the data can and can't say about an 18% revenue drop | Comparison, evidence-based conclusions |
 
 Beat the boss to be promoted to Data Analyst. Chapter 2 (statistics, cohorts, recommendations) comes after v0.1.
+
+**Casework: real problems, worked step by step.** Skip the lessons and open a case straight away, no account needed. In *The Loyalty Pilot*, the Head of Marketing wants a loyalty pilot in one state; you frame the question, query customers and orders, weigh a high rate on a tiny sample, answer a colleague's push-back and write a recommendation that states its limits. Every step starts with "How an analyst approaches this".
+
+The home page also explains what you'll learn, how the data was made, an FAQ, and a [Resources](app/resources/page.tsx) page (SQL cheat sheet, analyst's glossary, interview practice), all written for this project.
 
 - **XP and levels** for every mission solved (once per mission: replays are practice), and a **promotion card** at each new rank.
 - **Daily streak**: finish a mission or a Daily Practice to keep it alive, with one streak freeze a week.

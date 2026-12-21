@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
-/* Analyst Quest brand colours. Use them in classes like bg-sky, text-ink, bg-ember. */
+/* Dat-A Venture brand colours. Use them in classes like bg-sky, text-ink, bg-ember. */
 @theme inline {
-  --color-sky: #4fb3e8;
-  --color-ink: #10223a;
-  --color-ember: #ff7a1a;
-  --color-mist: #eef7fd;
+  /* A calmer, professional palette (D33): deep navy, steel blue, burnt orange. */
+  --color-sky: #8fb0dc;
+  --color-ink: #0f1729;
+  --color-ember: #b3461a;
+  --color-mist: #f3f5f8;
+  --color-line: #dfe4ec;
   --font-sans: var(--font-inter);
-  --font-display: var(--font-outfit);
+  --font-display: var(--font-space-grotesk);
 }
 
 body {
@@ -15,26 +17,25 @@ body {
   color: var(--color-ink);
 }
 
-/* The intern walks: legs and arms swing from the hip and shoulder. */
-.aq-leg, .aq-arm {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
+/* A faint grid, like analysis paper, behind most pages. */
+.aq-grid {
+  background-image:
+    linear-gradient(to right, rgb(15 23 41 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 41 / 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
-/* .aq-walking is set by the walking prop; data-walking="true" by the map while it moves. */
-:is(.aq-walking, [data-walking="true"] svg) :is(.aq-leg-left, .aq-arm-right) {
-  animation: aq-swing 0.5s ease-in-out infinite alternate;
+.aq-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
-:is(.aq-walking, [data-walking="true"] svg) :is(.aq-leg-right, .aq-arm-left) {
-  animation: aq-swing 0.5s ease-in-out infinite alternate-reverse;
-}
-:is(.aq-walking, [data-walking="true"] svg) { animation: aq-bob 0.25s ease-in-out infinite alternate; }
-@keyframes aq-swing {
-  from { transform: rotate(-14deg); }
-  to { transform: rotate(14deg); }
-}
+
+/* The character bobs gently while it moves along the map. */
+:is(.aq-walking, [data-walking="true"] .aq-avatar) { animation: aq-bob 0.3s ease-in-out infinite alternate; }
 @keyframes aq-bob {
   from { transform: translateY(0); }
-  to { transform: translateY(-2px); }
+  to { transform: translateY(-3px); }
 }
 
 /* Respect people who ask their device for less motion (accessibility). */

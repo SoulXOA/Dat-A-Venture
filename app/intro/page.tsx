@@ -158,7 +158,7 @@ export default function IntroPage() {
   const startRank = career.startingRank;
   const card =
     "flex cursor-pointer items-center gap-3 rounded-xl bg-white p-3 ring-1 ring-ink/15 has-[:checked]:bg-mist has-[:checked]:ring-2 has-[:checked]:ring-sky has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ink";
-  const button = "rounded-full bg-ember px-6 py-3 font-semibold text-white hover:bg-ember/90 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  const button = "rounded-lg bg-ember px-6 py-3 font-semibold text-white hover:bg-ember/90 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink";
   const heading = "font-display text-xl font-bold outline-none sm:text-2xl";
 
   return (
@@ -182,7 +182,7 @@ export default function IntroPage() {
 
       <Link
         href="/join"
-        className="absolute top-3 right-3 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold shadow-sm ring-1 ring-ink/10 focus-visible:outline-3 focus-visible:outline-ink"
+        className="absolute top-3 right-3 rounded-lg bg-white/90 px-4 py-2 text-sm font-semibold shadow-sm ring-1 ring-ink/10 focus-visible:outline-3 focus-visible:outline-ink"
       >
         Skip the 3D intro
       </Link>
@@ -195,7 +195,7 @@ export default function IntroPage() {
         <section className="absolute inset-x-0 bottom-0 max-h-[58vh] overflow-y-auto rounded-t-3xl bg-white/95 p-5 shadow-[0_-8px_30px_rgba(16,34,58,0.15)] backdrop-blur sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-h-[80vh] sm:w-[26rem] sm:rounded-3xl">
           {step === "who" && (
             <form onSubmit={confirmWho} className="space-y-4">
-              <p className="text-sm font-semibold uppercase tracking-widest text-ember">Analyst Quest · Day 1</p>
+              <p className="text-sm font-semibold uppercase tracking-widest text-ember">Dat-A Venture · Day 1</p>
               <h1 ref={headingRef} tabIndex={-1} className={heading}>
                 Your first day starts here
               </h1>

@@ -15,9 +15,22 @@ export function PlayerBar({ progress }: { progress: Progress }) {
   return (
     <header className="mb-8 rounded-2xl bg-ink p-5 text-white">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <Link href="/map" className="font-display text-lg font-bold text-sky hover:underline">
-          Analyst Quest
-        </Link>
+        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+          <Link href="/" className="font-display text-lg font-bold tracking-tight">
+            Dat-A <span className="text-sky">Venture</span>
+          </Link>
+          <nav aria-label="Game" className="flex gap-4 text-sm text-white/80">
+            <Link href="/map" className="hover:text-white">
+              Missions
+            </Link>
+            <Link href="/casework" className="hover:text-white">
+              Casework
+            </Link>
+            <Link href="/resources" className="hover:text-white">
+              Resources
+            </Link>
+          </nav>
+        </div>
         <div className="flex items-center gap-3">
           {progress.avatar && (
             <span className="rounded-full bg-white/10 p-1">
@@ -43,7 +56,7 @@ export function PlayerBar({ progress }: { progress: Progress }) {
           )}
           {progress.streak && progress.streak.current > 0 && (
             <span className="ml-3 font-semibold text-white">
-              🔥 {progress.streak.current}-day streak{progress.streak.playedToday ? "" : " (play today to keep it)"}
+              {progress.streak.current}-day streak{progress.streak.playedToday ? "" : " (play today to keep it)"}
             </span>
           )}
         </span>
@@ -53,7 +66,7 @@ export function PlayerBar({ progress }: { progress: Progress }) {
               My account
             </Link>
           ) : (
-            <Link href="/account" className="rounded-full bg-ember px-3 py-1 font-semibold text-white">
+            <Link href="/account" className="rounded-lg bg-ember px-3 py-1 font-semibold text-white">
               Save my progress
             </Link>
           ))}

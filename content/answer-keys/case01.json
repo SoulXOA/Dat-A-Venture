@@ -1,0 +1,63 @@
+{
+  "q1": {
+    "type": "choice",
+    "correct": "b",
+    "wrongFeedback": {
+      "a": "Revenue shows where money is made today. It says nothing about sign-ups who haven't shopped yet, which is the pilot's goal.",
+      "c": "Store count is about SoulMart's footprint, not about customers who need a nudge.",
+      "d": "Product prices are the same everywhere, and they don't measure customer behaviour."
+    },
+    "explanation": "The goal is converting sign-ups into shoppers, so you measure sign-ups who haven't shopped. Matching the measure to the goal is the most important step in any analysis."
+  },
+  "q2": {
+    "type": "sql",
+    "solution": "SELECT state, COUNT(*) AS customers FROM customers GROUP BY state",
+    "explanation": "NSW has the most customers (57), then SA (54), VIC (53) and QLD (52). The ACT has only 12 and the NT 13. Remember those small numbers."
+  },
+  "q3": {
+    "type": "sql",
+    "solution": "SELECT c.state, COUNT(*) AS never_ordered FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_id IS NULL GROUP BY c.state",
+    "explanation": "Queensland has the most customers who have never ordered: 10. NSW, the biggest state, has only 5. Dana's gut feeling would have pointed the pilot at the wrong people."
+  },
+  "q4": {
+    "type": "number",
+    "correct": 25,
+    "tolerance": 0.1,
+    "mistakes": [
+      { "value": 3, "feedback": "That's the count. Divide it by the 12 customers, then multiply by 100." },
+      { "value": 0.25, "feedback": "Nearly: that's the fraction. Multiply by 100 to get a percentage." },
+      { "value": 400, "feedback": "That's 12 ÷ 3. Flip it: 3 ÷ 12 × 100." }
+    ],
+    "explanation": "3 ÷ 12 × 100 = 25%. It's the highest rate of any state. But it's only 3 people."
+  },
+  "q5": {
+    "type": "choice",
+    "correct": "b",
+    "wrongFeedback": {
+      "a": "The ACT's 25% is just 3 people. If one of them shops next week, the rate drops to 17%. A pilot there can't tell you much.",
+      "c": "Group size matters a lot: a rate built on 3 people can swing wildly by chance.",
+      "d": "You can compare them; that's what rates are for. You just have to weigh each rate by how many people sit behind it."
+    },
+    "explanation": "Queensland has the most inactive customers (10) and a rate almost as high (19.2%). A bigger group means more people to win back and a more trustworthy result."
+  },
+  "q6": {
+    "type": "choice",
+    "correct": "c",
+    "wrongFeedback": {
+      "a": "WA's figure is real, but it measures existing shoppers. Switching would abandon the goal you agreed in Step 1.",
+      "b": "Spend per person matters for other questions, like who gets VIP perks. Dismissing it would lose you the room.",
+      "d": "The number is right: WA's 23 buyers spent about $8,013 in total. The issue is that it answers a different question."
+    },
+    "explanation": "Acknowledge the number, then tie it back to the goal. WA's shoppers do spend the most, but WA has only 2 inactive sign-ups, so a loyalty pilot there has almost nobody to convert."
+  },
+  "q7": {
+    "type": "choice",
+    "correct": "c",
+    "wrongFeedback": {
+      "a": "NSW is the biggest market, but it has only 5 inactive sign-ups. This answers \"where is revenue?\", not the pilot's goal.",
+      "b": "19.2% is the share of inactive customers, not a revenue forecast. Nothing in the data predicts what the program will earn.",
+      "d": "Dana asked for one state. A pilot everywhere also leaves nothing to compare against."
+    },
+    "explanation": "Queensland, because it has the most sign-ups to convert, with the limits stated honestly. Comparing it with a similar state (a control group) is how the pilot will prove whether loyalty rewards work."
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "case01",
+  "kind": "case",
+  "title": "The Loyalty Pilot",
+  "tier": 2,
+  "skills": [
+    "problem-framing",
+    "sql-count",
+    "sql-group-by",
+    "sql-left-join",
+    "sample-size",
+    "data-storytelling"
+  ],
+  "scenario": "Hi, it's Dana Okafor, Head of Marketing. We've got budget to pilot a loyalty program in ONE state before we roll it out nationally. The goal is simple: turn people who signed up into people who actually shop. My gut says NSW because it's our biggest market, but the board wants a data-backed choice. Can you have a recommendation on my desk by Thursday?",
+  "objective": "Choose the state for a loyalty pilot, using customer and order data, and give a recommendation that says what the evidence supports and what it doesn't.",
+  "explanation": [
+    "**This is casework, not a lesson.** There's no single SQL trick to learn. Instead you'll work the problem the way an analyst does: pin down the question, pull the numbers, sanity-check them, then recommend.",
+    "Each step opens with **How an analyst approaches this**: read it before you answer. It's the thinking you'd hear from a senior colleague.",
+    "You'll query SoulMart's `customers` and `orders` tables. Every customer has a `state`. A customer who signed up but has never ordered has **no rows** in `orders`, which is exactly what a **LEFT JOIN** with `IS NULL` finds (Mission 10).",
+    "SoulMart's data covers **October and November 2026** only. Keep that in mind when you get to the recommendation."
+  ],
+  "tables": [
+    "customers",
+    "orders",
+    "stores"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "choice",
+      "guide": "Before touching data, translate the request into a measurable question. Dana's goal is turning sign-ups into shoppers. A state's size or revenue tells you where money is today, not where sign-ups are going to waste. Pick the measure that matches the goal, not the one that's easiest to pull.",
+      "prompt": "Step 1: Which measure best matches Dana's goal for the pilot?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Total revenue in each state"
+        },
+        {
+          "id": "b",
+          "label": "Customers in each state who signed up but have never ordered"
+        },
+        {
+          "id": "c",
+          "label": "Number of stores in each state"
+        },
+        {
+          "id": "d",
+          "label": "Average product price in each state"
+        }
+      ],
+      "hint": "The goal is turning sign-ups into shoppers. Which measure counts sign-ups who aren't shopping yet?"
+    },
+    {
+      "id": "q2",
+      "type": "sql",
+      "guide": "Start with the denominator. A raw count of inactive customers means little until you know how many customers each state has. Get the base numbers first, so you can turn later counts into rates.",
+      "prompt": "Step 2: How many customers does each state have? Show the state and the number of customers.",
+      "hint": "Group the customers table by state and COUNT the rows.",
+      "starter": "SELECT state, COUNT(*) AS customers\nFROM customers\n"
+    },
+    {
+      "id": "q3",
+      "type": "sql",
+      "guide": "Now find the people the pilot is for. You're looking for customers with no orders, so an inner JOIN would hide them. Keep every customer with a LEFT JOIN, then filter to the ones where nothing matched.",
+      "prompt": "Step 3: For each state, how many customers have never placed an order? Show the state and that count.",
+      "hint": "LEFT JOIN orders onto customers, keep rows WHERE o.order_id IS NULL, then GROUP BY c.state.",
+      "starter": "SELECT c.state, COUNT(*) AS never_ordered\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\n"
+    },
+    {
+      "id": "q4",
+      "type": "number",
+      "guide": "Counts favour big states. Rates let you compare fairly: inactive customers ÷ all customers × 100. Do it for the state that tops the rate table, and you'll see why the next step matters.",
+      "prompt": "Step 4: The ACT has 12 customers and 3 of them have never ordered. What percentage of ACT customers have never ordered?",
+      "hint": "3 ÷ 12 × 100."
+    },
+    {
+      "id": "q5",
+      "type": "choice",
+      "guide": "A high rate on a tiny base is fragile. One or two people changing their behaviour swings it wildly, and a pilot there won't tell you much about a national rollout. Weigh the rate against how many people sit behind it.",
+      "prompt": "Step 5: The ACT has the highest rate (25%, which is 3 of 12 customers). Queensland has 10 of 52 (19.2%). Which is the better pilot state, and why?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ACT: it has the highest rate, so the pilot will have the biggest effect"
+        },
+        {
+          "id": "b",
+          "label": "Queensland: it has the most inactive customers, and the larger group gives more reliable results"
+        },
+        {
+          "id": "c",
+          "label": "Either: rates are all that matter, the group size doesn't"
+        },
+        {
+          "id": "d",
+          "label": "Neither: you can't compare states that are different sizes"
+        }
+      ],
+      "hint": "How many real people sit behind the ACT's 25%? What would one of them shopping do to it?"
+    },
+    {
+      "id": "q6",
+      "type": "choice",
+      "guide": "Stakeholders will push back with numbers of their own. Don't dismiss them: check whether their number answers the goal you agreed in Step 1. A strong reply ties back to the goal and points out what the number leaves out.",
+      "prompt": "Step 6: Before the meeting, the finance lead says: \"Pick WA. WA shoppers spend the most per person, about $348 each.\" What's your best reply?",
+      "options": [
+        {
+          "id": "a",
+          "label": "\"Good point, let's switch to WA.\""
+        },
+        {
+          "id": "b",
+          "label": "\"Spend per person isn't relevant to anything.\""
+        },
+        {
+          "id": "c",
+          "label": "\"That's true of people who already shop. The pilot is about sign-ups who don't, and WA has only 2 of those.\""
+        },
+        {
+          "id": "d",
+          "label": "\"WA's figure must be wrong.\""
+        }
+      ],
+      "hint": "Go back to the goal: who is the pilot for? How many of them does WA have?"
+    },
+    {
+      "id": "q7",
+      "type": "choice",
+      "guide": "A good recommendation says what to do, why, and what you don't know yet. Two months of data can show where inactive sign-ups are. It can't promise what a loyalty program will do. Suggest how the pilot itself will prove it.",
+      "prompt": "Step 7: Which recommendation would you put on Dana's desk?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Pilot in NSW: it's our biggest market and has the most revenue"
+        },
+        {
+          "id": "b",
+          "label": "Pilot in Queensland: it will grow revenue there by 19.2%"
+        },
+        {
+          "id": "c",
+          "label": "Pilot in Queensland: it has the most sign-ups who've never ordered (10 of 52). Our data covers two months only, so compare it with a similar state to measure the real effect"
+        },
+        {
+          "id": "d",
+          "label": "Pilot in every state at once, so nobody misses out"
+        }
+      ],
+      "hint": "Which option answers the agreed goal, uses the evidence you found, and doesn't promise more than the data shows?"
+    }
+  ],
+  "from": "Dana Okafor, Head of Marketing"
+}

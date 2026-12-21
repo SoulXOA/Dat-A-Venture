@@ -11,7 +11,7 @@ export function StartButton() {
     <>
       <Link
         href={returning ? "/map" : "/intro"}
-        className="mt-5 inline-block rounded-full bg-ember px-6 py-3 font-semibold text-white hover:bg-ember/90 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="mt-5 inline-block rounded-lg bg-ember px-6 py-3 font-semibold text-white hover:bg-ember/90 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         {returning ? "Back to work" : "Start your first day"}
       </Link>

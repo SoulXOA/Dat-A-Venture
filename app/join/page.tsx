@@ -36,7 +36,7 @@ export default function JoinPage() {
 
   return (
     <main className="mx-auto w-full max-w-xl px-5 py-12">
-      <p className="text-sm font-semibold uppercase tracking-widest text-ember">Analyst Quest</p>
+      <p className="text-sm font-semibold uppercase tracking-widest text-ember">Dat-A Venture</p>
       <h1 className="mt-2 font-display text-3xl font-bold">Join {company.name}</h1>
 
       <form onSubmit={join} className="mt-8 space-y-8">
@@ -144,7 +144,7 @@ export default function JoinPage() {
           </div>
         </fieldset>
 
-        <button type="submit" className="rounded-full bg-ember px-6 py-3 font-semibold text-white">
+        <button type="submit" className="rounded-lg bg-ember px-6 py-3 font-semibold text-white">
           See my job offer
         </button>
       </form>

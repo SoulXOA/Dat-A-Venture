@@ -12,6 +12,7 @@ import m08 from "@/content/answer-keys/m08.json";
 import m09 from "@/content/answer-keys/m09.json";
 import m10 from "@/content/answer-keys/m10.json";
 import boss01 from "@/content/answer-keys/boss01.json";
+import case01 from "@/content/answer-keys/case01.json";
 import sqlExpected from "@/content/answer-keys/sql-expected.json";
 import type { AnswerKey, QueryResult } from "@/lib/types";
 
@@ -27,6 +28,7 @@ const keys: Record<string, Record<string, AnswerKey>> = {
   m09: m09 as Record<string, AnswerKey>,
   m10: m10 as Record<string, AnswerKey>,
   boss01: boss01 as Record<string, AnswerKey>,
+  case01: case01 as Record<string, AnswerKey>,
 };
 
 export function getAnswerKey(missionId: string, questionId: string): AnswerKey | undefined {

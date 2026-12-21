@@ -1,6 +1,6 @@
 # SoulMart sample data
 
-Fictional data for Analyst Quest's missions, made by [`scripts/generate_soulmart.py`](../scripts/generate_soulmart.py) with a fixed random seed, so it is the same every time. Nothing here is real.
+Fictional data for Dat-A Venture's missions, made by [`scripts/generate_soulmart.py`](../scripts/generate_soulmart.py) with a fixed random seed, so it is the same every time. Nothing here is real.
 
 | File | Rows | What it is |
 | --- | --- | --- |

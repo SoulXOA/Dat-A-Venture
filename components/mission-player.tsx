@@ -6,14 +6,15 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { completePlay, startPlay } from "@/app/account-actions";
 import { newBadges, type Badge } from "@/lib/badges";
 import { checkAnswer, checkSqlAnswer, revealAnswer } from "@/app/actions";
-import { company, contracts, missionOrder, ranks } from "@/lib/content";
+import { career, company, contracts, missionOrder, ranks } from "@/lib/content";
 import type { GradeResult } from "@/lib/grade";
 import { levelFromXp, titleForLevel } from "@/lib/levels";
-import { completeMission, contractFor, currentRank, earnedXp, GUEST_MISSIONS, type Progress } from "@/lib/progress";
+import { acceptOffer, completeMission, contractFor, currentRank, earnedXp, GUEST_MISSIONS, newProgress, type Progress } from "@/lib/progress";
 import { preloadDatabase, runQuery } from "@/lib/sql-runner";
 import type { Mission, QueryResult } from "@/lib/types";
 import { track } from "@/lib/track";
 import { setAccountProgress, useAccount, useProgress } from "@/lib/use-progress";
+import { BadgeIcon } from "./badge-icon";
 import { DataTable } from "./data-table";
 import { PlayerBar } from "./player-bar";
 import { QueryResultTable } from "./query-result";
@@ -56,10 +57,14 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
   const [isChecking, startChecking] = useTransition();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  // Not joined yet → join screen first.
+  const isCaseFile = mission.kind === "case";
+  // Not joined yet → the intro first. Casework is open to anyone straight away,
+  // so a newcomer gets a guest profile on the Guided contract instead (D32).
   useEffect(() => {
-    if (progress === null) router.replace("/intro");
-  }, [progress, router]);
+    if (progress !== null) return;
+    if (isCaseFile) save(acceptOffer(ranks, newProgress("Guest", career.id), contracts[0].id));
+    else router.replace("/intro");
+  }, [progress, router, isCaseFile, save]);
 
   // SQL missions: start downloading SoulMart's database straight away.
   const hasSql = mission.questions.some((q) => q.type === "sql");
@@ -81,7 +86,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
   const questionDone = result?.correct === true || isRevealed;
   const canReveal = !questionDone && wrongTries >= revealAfter;
   const isLast = qIndex === mission.questions.length - 1;
-  const nextMissionId = order[order.indexOf(mission.id) + 1];
+  const nextMissionId = order.includes(mission.id) ? order[order.indexOf(mission.id) + 1] : undefined;
 
   // SQL: run the query in the browser and show the result. Returns it, or null on an error.
   async function run(): Promise<QueryResult | null> {
@@ -225,14 +230,14 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
       <PlayerBar progress={progress} />
 
       <p className="text-sm font-semibold uppercase tracking-widest text-ember">
-        Mission {order.indexOf(mission.id) + 1} · {xp} XP
+        {isCaseFile ? "Casework" : `Mission ${order.indexOf(mission.id) + 1}`} · {xp} XP
       </p>
       <h1 className="mt-1 font-display text-3xl font-bold">{mission.title}</h1>
 
       {outcome ? (
         <section aria-labelledby="done" className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-sky/30">
           <h2 id="done" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-semibold">
-            Mission complete!
+            {isCaseFile ? "Case closed!" : "Mission complete!"}
           </h2>
           {outcome.xpGained > 0 ? (
             <p className="mt-2 text-3xl font-bold text-ember">+{outcome.xpGained} XP</p>
@@ -256,14 +261,12 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
           )}
           {outcome.streak !== undefined && outcome.streak > 0 && (
             <p className="mt-2">
-              🔥 {outcome.streak}-day streak. Come back tomorrow to keep it going.
+              {outcome.streak}-day streak. Come back tomorrow to keep it going.
             </p>
           )}
           {outcome.badges.map((badge) => (
             <p key={badge.id} className="mt-3 flex items-center gap-3 rounded-xl bg-mist p-3 ring-1 ring-sky">
-              <span aria-hidden="true" className="text-3xl">
-                {badge.icon}
-              </span>
+              <BadgeIcon id={badge.id} />
               <span>
                 <span className="block text-sm uppercase tracking-widest text-ink/70">New badge</span>
                 <span className="font-semibold">{badge.title}</span>
@@ -281,7 +284,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
               <span className="mt-1 block">
                 {company.manager}: &ldquo;{outcome.promotion.message ?? `Great work. You're promoted to ${outcome.promotion.title}!`}&rdquo;
               </span>
-              <Link href="/offer" className="mt-3 inline-block rounded-full bg-ember px-5 py-2 text-sm text-white">
+              <Link href="/offer" className="mt-3 inline-block rounded-lg bg-ember px-5 py-2 text-sm text-white">
                 See your new job offer
               </Link>
             </div>
@@ -297,19 +300,19 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
           )}
           <div className="mt-6 flex flex-wrap gap-3">
             {nextMissionId && (
-              <Link href={`/mission/${nextMissionId}`} className="rounded-full bg-ember px-6 py-3 font-semibold text-white">
+              <Link href={`/mission/${nextMissionId}`} className="rounded-lg bg-ember px-6 py-3 font-semibold text-white">
                 Next mission
               </Link>
             )}
-            <Link href="/map" className="rounded-full px-6 py-3 font-semibold ring-1 ring-ink/20">
-              Back to the map
+            <Link href={isCaseFile ? "/casework" : "/map"} className="rounded-lg px-6 py-3 font-semibold ring-1 ring-ink/20">
+              {isCaseFile ? "Back to Casework" : "Back to the map"}
             </Link>
           </div>
         </section>
       ) : !started ? (
         <section aria-label="Mission brief" className="mt-6 space-y-6">
           <div className="rounded-2xl bg-white p-6 ring-1 ring-sky/30">
-            <p className="text-sm font-semibold text-ink/70">From {company.manager}, your manager</p>
+            <p className="text-sm font-semibold text-ink/70">From {mission.from ?? `${company.manager}, your manager`}</p>
             <p className="mt-2 leading-relaxed">{mission.scenario}</p>
           </div>
           <div>
@@ -333,7 +336,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
                 Guests can play Missions 1 and 2. An account saves your progress on any device, and your first two missions
                 come with you.
               </p>
-              <Link href="/account" className="mt-4 inline-block rounded-full bg-ember px-6 py-3 font-semibold text-white">
+              <Link href="/account" className="mt-4 inline-block rounded-lg bg-ember px-6 py-3 font-semibold text-white">
                 Create my account
               </Link>
             </div>
@@ -342,7 +345,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
               type="button"
               onClick={start}
               disabled={isChecking || account === undefined}
-              className="rounded-full bg-ember px-6 py-3 font-semibold text-white disabled:opacity-50"
+              className="rounded-lg bg-ember px-6 py-3 font-semibold text-white disabled:opacity-50"
             >
               {isChecking ? "Starting…" : "Start the challenge"}
             </button>
@@ -356,8 +359,14 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
           {question.type === "sql" && mission.tables && <SchemaPanel tables={mission.tables} />}
           <form onSubmit={submit} className="rounded-2xl bg-white p-6 ring-1 ring-ink/10">
             <p className="text-sm text-ink/70">
-              Question {qIndex + 1} of {mission.questions.length}
+              {isCaseFile ? "Step" : "Question"} {qIndex + 1} of {mission.questions.length}
             </p>
+            {question.guide && (
+              <aside className="mt-3 rounded-xl border-l-4 border-sky bg-mist p-4 text-sm leading-relaxed">
+                <p className="font-semibold">How an analyst approaches this</p>
+                <p className="mt-1"><RichText text={question.guide} /></p>
+              </aside>
+            )}
             <h2 ref={headingRef} tabIndex={-1} className="mt-1 font-display text-xl font-semibold">
               {question.prompt}
             </h2>
@@ -405,7 +414,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
                     type="button"
                     onClick={() => startChecking(async () => void (await run()))}
                     disabled={!answer.trim() || isChecking}
-                    className="mt-3 rounded-full px-5 py-2 text-sm font-semibold ring-1 ring-ink/25 disabled:opacity-50"
+                    className="mt-3 rounded-lg px-5 py-2 text-sm font-semibold ring-1 ring-ink/25 disabled:opacity-50"
                   >
                     Run without checking
                   </button>
@@ -478,16 +487,16 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
                   type="button"
                   onClick={next}
                   disabled={isChecking}
-                  className="rounded-full bg-ember px-6 py-3 font-semibold text-white disabled:opacity-50"
+                  className="rounded-lg bg-ember px-6 py-3 font-semibold text-white disabled:opacity-50"
                 >
-                  {isChecking && isLast ? "Saving…" : isLast ? "Finish mission" : "Next question"}
+                  {isChecking && isLast ? "Saving…" : isLast ? (isCaseFile ? "Finish the case" : "Finish mission") : isCaseFile ? "Next step" : "Next question"}
                 </button>
               ) : (
                 <button
                   key="submit"
                   type="submit"
                   disabled={!answer.trim() || isChecking}
-                  className="rounded-full bg-ink px-6 py-3 font-semibold text-white disabled:opacity-50"
+                  className="rounded-lg bg-ink px-6 py-3 font-semibold text-white disabled:opacity-50"
                 >
                   {isChecking ? "Checking…" : result ? "Try again" : "Check answer"}
                 </button>
@@ -498,7 +507,7 @@ export function MissionPlayer({ mission, xp }: { mission: Mission; xp: number })
                   type="button"
                   onClick={showAnswer}
                   disabled={isChecking}
-                  className="ml-3 rounded-full px-5 py-3 text-sm font-semibold ring-1 ring-ink/25 disabled:opacity-50"
+                  className="ml-3 rounded-lg px-5 py-3 text-sm font-semibold ring-1 ring-ink/25 disabled:opacity-50"
                 >
                   Show answer (no XP)
                 </button>

@@ -50,7 +50,7 @@ export default function OfferPage() {
         </p>
         <p className="mt-2 text-ink/80">{current.summary}</p>
         <p className="mt-2 text-sm text-ink/70">You can choose a new contract at your next promotion.</p>
-        <Link href="/map" className="mt-6 inline-block rounded-full bg-ember px-6 py-3 font-semibold text-white">
+        <Link href="/map" className="mt-6 inline-block rounded-lg bg-ember px-6 py-3 font-semibold text-white">
           Back to the map
         </Link>
       </main>
@@ -114,7 +114,7 @@ export default function OfferPage() {
           <p className="mt-3 text-sm text-ink/70">
             XP is the same on every contract. Salaries are fictional game money, not real pay.
           </p>
-          <button type="submit" className="mt-5 rounded-full bg-ember px-6 py-3 font-semibold text-white">
+          <button type="submit" className="mt-5 rounded-lg bg-ember px-6 py-3 font-semibold text-white">
             Accept offer
           </button>
         </form>
