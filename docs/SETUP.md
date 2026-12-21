@@ -1,7 +1,7 @@
 # Setup and Build Day 1 plan
 
 **When:** Friday 18 Dec 2026, from 5 pm Adelaide time. **How long:** about 2 to 2½ hours, with a break.
-**Goal for tonight (Milestone 0):** the Analyst Quest starter page runs on your computer **and** is live on the internet at your own Vercel address.
+**Goal for tonight (Milestone 0):** the Dat-A Journey starter page runs on your computer **and** is live on the internet at your own Vercel address.
 
 You don't write code tonight. You install the tools, get the code Claude wrote onto your computer, run it, make one small change yourself, and publish it. Tick each box as you go.
 
@@ -83,7 +83,7 @@ From now on, every push to `main` updates the live site automatically.
 3. Commit and push both (Step 5 again).
 4. Send the Vercel link to Claude so it can go on the README and portfolio.
 
-Optional: a short LinkedIn post, "Day 2 of building Analyst Quest in public: the first page is live", with a phone screenshot.
+Optional: a short LinkedIn post, "Day 2 of building Dat-A Journey in public: the first page is live", with a phone screenshot.
 
 ---
 

@@ -195,7 +195,7 @@ export default function IntroPage() {
         <section className="absolute inset-x-0 bottom-0 max-h-[58vh] overflow-y-auto rounded-t-3xl bg-white/95 p-5 shadow-[0_-8px_30px_rgba(16,34,58,0.15)] backdrop-blur sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-h-[80vh] sm:w-[26rem] sm:rounded-3xl">
           {step === "who" && (
             <form onSubmit={confirmWho} className="space-y-4">
-              <p className="text-sm font-semibold uppercase tracking-widest text-ember">Analyst Quest · Day 1</p>
+              <p className="text-sm font-semibold uppercase tracking-widest text-ember">Dat-A Journey · Day 1</p>
               <h1 ref={headingRef} tabIndex={-1} className={heading}>
                 Your first day starts here
               </h1>

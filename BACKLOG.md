@@ -86,7 +86,7 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 - Admin page of event counts
 
 ## Final goal: a phone app in the stores (Soul, 20 Dec)
-The end goal is to package Analyst Quest as an app on Google Play and the Apple App Store for a wider audience. In order, after v0.1:
+The end goal is to package Dat-A Journey as an app on Google Play and the Apple App Store for a wider audience. In order, after v0.1:
 
 | ID | Step | Notes |
 | --- | --- | --- |

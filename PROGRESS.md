@@ -8,6 +8,7 @@ Where the build is right now. Update at the end of every session. Daily story an
 ## Completed
 | Date | What | Link |
 | --- | --- | --- |
+| 21 Dec | Renamed the product to **Dat-A Journey** (app, README, docs) | DECISIONS D31 |
 | 17 Dec | Repo, README, product spec, roadmap, data model, journal | first commit |
 | 18 Dec | Adopted master brief; review, decisions, backlog and this board | docs/PROJECT_BRIEF.md, docs/BRIEF_REVIEW.md |
 | 18 Dec | Starter Next.js app (SoulMart welcome page) | app/ |

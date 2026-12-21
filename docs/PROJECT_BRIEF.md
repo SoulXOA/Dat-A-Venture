@@ -1,5 +1,7 @@
 # Analyst Quest: Master Product and Development Brief
 
+> **Renamed 21 Dec 2026:** the product is now **Dat-A Journey** (see DECISIONS D31). This brief keeps its original wording.
+
 **Version:** 1.0 · **Founder:** Soul Sharma · **Category:** Gamified career learning platform
 **Initial platform:** Responsive web application · **Target MVP:** 4 January 2027
 
