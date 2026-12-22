@@ -1,5 +1,5 @@
 "use server";
-// Server Functions for accounts: sign up, log in, load and save progress,
+// Server Functions for accounts: sign up, log in, reset a password, load and save progress,
 // play missions with XP awarded by the database, and delete the account.
 // Every input comes from the browser, so every input is checked here.
 import { headers } from "next/headers";
@@ -43,8 +43,13 @@ const isEmail = (v: unknown): v is string => typeof v === "string" && /^[^\s@]+@
 const isPassword = (v: unknown): v is string => typeof v === "string" && v.length >= 8 && v.length <= 72;
 
 /**
- * Creates an account. A guest's name, character, goal, contract and
- * Missions 1–2 come with them.
+ * Creates an account and signs the player straight in. A guest's name,
+ * character, goal, contract and Missions 1–2 come with them.
+ *
+ * The account is created with the server key and marked as confirmed, so no
+ * "confirm your email" message is needed (DECISIONS.md D34). Supabase's
+ * built-in email only reaches the project team's own addresses, so friends
+ * never received those links and couldn't log in.
  */
 export async function signUp(email: unknown, password: unknown, name: unknown, guest: unknown): Promise<AuthResult> {
   if (!accountsEnabled()) return { ok: false, message: "Accounts aren't switched on yet." };
@@ -54,29 +59,27 @@ export async function signUp(email: unknown, password: unknown, name: unknown, g
   const fields = cleanProfileFields({ ...(guestProgress ?? {}), name: typeof name === "string" && name.trim() ? name : guestProgress?.name });
   if (!fields.display_name) return { ok: false, message: "Please tell us what to call you." };
 
-  const origin = (await headers()).get("origin") ?? "";
-  const supabase = await createUserClient();
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: { emailRedirectTo: `${origin}/auth/callback` },
-  });
-  if (error) return { ok: false, message: friendlyAuthError(error.message) };
-  // Supabase hides whether an email is already registered: it returns a user with no identities.
-  if (!data.user || data.user.identities?.length === 0) {
-    return { ok: false, message: "That email may already have an account. Try logging in instead." };
+  const admin = createAdminClient();
+  const { data, error } = await admin.auth.admin.createUser({ email: email.trim(), password, email_confirm: true });
+  if (error || !data.user) {
+    const m = (error?.message ?? "").toLowerCase();
+    if (m.includes("already") || m.includes("exists") || m.includes("registered")) {
+      return { ok: false, message: "That email already has an account. Log in instead, or use \"Forgot password?\"." };
+    }
+    return { ok: false, message: friendlyAuthError(error?.message ?? "") };
   }
 
-  const { error: profileError } = await createAdminClient()
-    .from("profiles")
-    .insert({ id: data.user.id, career_id: career.id, ...fields });
-  if (profileError) return { ok: false, message: "We couldn't set up your profile. Please try again." };
+  const { error: profileError } = await admin.from("profiles").insert({ id: data.user.id, career_id: career.id, ...fields });
+  if (profileError) {
+    await admin.auth.admin.deleteUser(data.user.id); // don't leave a half-made account behind
+    return { ok: false, message: "We couldn't set up your profile. Please try again." };
+  }
   if (guestProgress) await importGuestMissions(data.user.id, guestProgress);
-  // Not through trackEvent: the new player isn't signed in until they confirm their email.
-  await createAdminClient()
-    .from("events")
-    .insert({ user_id: data.user.id, name: "account_created", properties: { from_guest: Boolean(guestProgress) } });
-  return { ok: true, needsConfirmation: !data.session };
+  await admin.from("events").insert({ user_id: data.user.id, name: "account_created", properties: { from_guest: Boolean(guestProgress) } });
+
+  const { error: signInError } = await (await createUserClient()).auth.signInWithPassword({ email: email.trim(), password });
+  if (signInError) return { ok: false, message: "Your account is ready. Please log in." };
+  return { ok: true, needsConfirmation: false };
 }
 
 export async function signIn(email: unknown, password: unknown): Promise<AuthResult> {
@@ -85,9 +88,73 @@ export async function signIn(email: unknown, password: unknown): Promise<AuthRes
     return { ok: false, message: "Please enter your email and password." };
   }
   const supabase = await createUserClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  let { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+  // Players who signed up before D34 may be stuck waiting for a confirmation
+  // email that never came. Confirm them, then try once more: the password
+  // still has to be right for the second try to work.
+  if (error && isUnconfirmed(error) && (await confirmByEmail(email.trim()))) {
+    ({ error } = await supabase.auth.signInWithPassword({ email: email.trim(), password }));
+  }
   if (error) return { ok: false, message: friendlyAuthError(error.message) };
   return { ok: true, needsConfirmation: false };
+}
+
+function isUnconfirmed(error: { message: string; code?: string }): boolean {
+  return error.code === "email_not_confirmed" || error.message.toLowerCase().includes("not confirmed");
+}
+
+/** Marks an unconfirmed account as confirmed. Looks through the (small) user list. */
+async function confirmByEmail(email: string): Promise<boolean> {
+  const admin = createAdminClient();
+  const wanted = email.toLowerCase();
+  for (let page = 1; page <= 20; page++) {
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 200 });
+    if (error) return false;
+    const user = data.users.find((u) => u.email?.toLowerCase() === wanted);
+    if (user) {
+      if (user.email_confirmed_at) return false;
+      const { error: updateError } = await admin.auth.admin.updateUserById(user.id, { email_confirm: true });
+      return !updateError;
+    }
+    if (data.users.length < 200) return false;
+  }
+  return false;
+}
+
+/**
+ * Emails a password-reset link. Always answers the same way, so nobody can use
+ * it to find out which emails have accounts.
+ */
+export async function requestPasswordReset(email: unknown): Promise<{ ok: boolean; message: string }> {
+  if (!accountsEnabled()) return { ok: false, message: "Accounts aren't switched on yet." };
+  if (!isEmail(email)) return { ok: false, message: "Please enter a valid email address." };
+  const origin = (await headers()).get("origin") ?? "";
+  const supabase = await createUserClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+    redirectTo: `${origin}/auth/callback?next=/account/reset-password`,
+  });
+  if (error && /rate limit|too many/i.test(error.message)) {
+    return { ok: false, message: "Too many tries. Please wait a few minutes and try again." };
+  }
+  return {
+    ok: true,
+    message: "If that email has an account, a reset link is on its way. It can take a minute; check your spam folder too.",
+  };
+}
+
+/** Sets a new password for the player signed in by a reset link. */
+export async function updatePassword(password: unknown): Promise<{ ok: boolean; message: string }> {
+  if (!accountsEnabled()) return { ok: false, message: "Accounts aren't switched on yet." };
+  if (!isPassword(password)) return { ok: false, message: "Your password needs at least 8 characters." };
+  const supabase = await createUserClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { ok: false, message: "This reset link has expired. Please ask for a new one." };
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    if (/different from the old|same/i.test(error.message)) return { ok: false, message: "Please choose a password you haven't used here before." };
+    return { ok: false, message: friendlyAuthError(error.message) };
+  }
+  return { ok: true, message: "Your password has been changed." };
 }
 
 export async function signOut(): Promise<void> {
@@ -176,7 +243,6 @@ export async function trackEvent(name: unknown, properties: unknown, anonymousId
 function friendlyAuthError(message: string): string {
   const m = message.toLowerCase();
   if (m.includes("invalid login")) return "That email and password don't match. Please try again.";
-  if (m.includes("email not confirmed")) return "Please confirm your email first: check your inbox for our link.";
   if (m.includes("rate limit") || m.includes("too many")) return "Too many tries. Please wait a few minutes and try again.";
   if (m.includes("password")) return "Please choose a stronger password (at least 8 characters).";
   return "Something went wrong. Please try again.";

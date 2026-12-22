@@ -79,6 +79,7 @@ Prioritised MVP backlog for v0.1 (target **Mon 4 Jan 2027**, Adelaide time). Wor
 | B47 | P1 | Grown-up visual style and new home page with FAQ, data note, resources and disclaimer (D33) | ✅ 21 Dec |
 | B48 | P1 | Casework with one guided case, The Loyalty Pilot (D32) | ✅ 21 Dec |
 | B49 | P3 | Casework: The Stockout Problem and The Price Rise | After v0.1 |
+| B50 | P1 | Friends can log in again; "Forgot password?" by email (D34) | ✅ 22 Dec; reset emails need Soul's SMTP setup |
 
 ## P3: only if time permits
 - More story between missions (Sarah's messages)
