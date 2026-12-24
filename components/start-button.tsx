@@ -18,7 +18,7 @@ export function StartButton() {
       {account?.accountsEnabled && !account.signedIn && (
         <p className="mt-3 text-sm">
           Already have an account?{" "}
-          <Link href="/account" className="font-semibold underline">
+          <Link href="/account?mode=login" className="font-semibold underline">
             Log in
           </Link>
         </p>
