@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { InternAvatar } from "@/components/intern-avatar";
 import { StartButton } from "@/components/start-button";
+import { HeaderLogin } from "@/components/header-login";
 import { career, cases, casesComingSoon, chapter, company } from "@/lib/content";
 
 const nav = [
@@ -154,9 +155,12 @@ export default function Home() {
               </a>
             ))}
           </nav>
-          <a href="#start" className="rounded-lg bg-ember px-4 py-2 text-sm font-semibold text-white hover:bg-ember/90">
-            Start free
-          </a>
+          <div className="flex items-center gap-2">
+            <HeaderLogin />
+            <a href="#start" className="rounded-lg bg-ember px-4 py-2 text-sm font-semibold text-white hover:bg-ember/90">
+              Start free
+            </a>
+          </div>
         </div>
       </header>
 

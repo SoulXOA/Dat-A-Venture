@@ -29,7 +29,11 @@ function Account() {
   const account = useAccount();
   const error = params.get("error");
   const [mode, setMode] = useState<"create" | "login" | "forgot">(
-    error === "reset" || params.get("mode") === "forgot" ? "forgot" : error === "confirm" ? "login" : "create",
+    error === "reset" || params.get("mode") === "forgot"
+      ? "forgot"
+      : error === "confirm" || params.get("mode") === "login"
+        ? "login"
+        : "create",
   );
   const [message, setMessage] = useState<string | null>(
     error === "reset"
